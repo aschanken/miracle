@@ -9,7 +9,7 @@ import { forwardRef, memo, useEffect, useImperativeHandle, useLayoutEffect, useR
 import { Md } from '../../md'
 import { Icon } from '../../sigils'
 import { tick } from '../../phone'
-import { after, check, indentOf, isDone, isList, levelOf, newId, read, readLine, shift, turn, write, type Block, type BlockKind, type Doc } from './blocks'
+import { after, check, indentOf, isDone, isList, levelOf, newId, read, readLine, shift, turn, write, type Block, type BlockKind, type Doc } from './blockDoc'
 
 export interface BlocksHandle {
   /** Make the line the cursor is on a checklist item, a bullet, a heading… or plain again. */

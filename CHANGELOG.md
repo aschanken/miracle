@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Add
 ## Unreleased
 
 ### Release
+- The page-picture check no longer gives up when a browser hangs while starting inside its sandbox: the retry without the sandbox now has time to run.
+- Building from source on a Mac works: two files whose names differed only by a capital letter no longer confuse the build.
 - Personal details are kept out of the public copy: code comments and test fixtures no longer name the owner or family, and a private plugin reference moved to a private page, and the example plugin is now a generic one.
 
 ### Agents

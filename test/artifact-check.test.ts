@@ -759,7 +759,7 @@ describe('Real headless Chromium browser test', () => {
       )
       assert.equal(good.ok, true, `expected healthy page to pass, got: ${good.problems.join('; ')}`)
       assert.deepEqual(good.problems, [])
-      assert.ok(good.engine !== 'none')
+      assert.ok(good.engine !== 'none', `the browser did not run: ${(good as any).skipped ?? 'no reason given'}`)
       assert.ok(good.stats.textLength >= 40)
       assert.ok(good.stats.elements >= 4)
       assert.ok(Buffer.isBuffer(good.screenshot) && good.screenshot.length > 100)

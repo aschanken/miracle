@@ -737,8 +737,11 @@ function runInBrowser(target: PageTarget, opts: CheckRenderOpts = {}): Promise<R
           )
           // Absorb EACCES/ENOENT process errors so cleanup never emits unhandled 'error' events.
           proc.on('error', () => {})
-          const endpoint = await waitForDevToolsEndpoint(proc, deadline)
-          pageWsUrl = await findPageWsUrl(endpoint.host, endpoint.port, deadline)
+          // A sandboxed launch can hang instead of failing (seen on CI runners), so it gets at most half
+          // the time and the retry without the sandbox still has room to start.
+          const launchBy = noSandbox ? deadline : Math.min(deadline, Date.now() + Math.floor(timeoutMs / 2))
+          const endpoint = await waitForDevToolsEndpoint(proc, launchBy)
+          pageWsUrl = await findPageWsUrl(endpoint.host, endpoint.port, launchBy)
         } catch (err: any) {
           lastLaunchError = err instanceof Error ? err.message : String(err)
           continue

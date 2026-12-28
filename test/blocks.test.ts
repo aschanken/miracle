@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { after, check, countTasks, dropDone, isDone, read, readLine, shift, turn, uncheckAll, write } from '../web/src/views/orison/blocks.ts'
+import { after, check, countTasks, dropDone, isDone, read, readLine, shift, turn, uncheckAll, write } from '../web/src/views/orison/blockDoc.ts'
 
 const SAMPLES = [
   '',
