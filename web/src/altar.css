@@ -1,0 +1,294 @@
+/* The Altar's instrument (the Orrery), its candles, and how its cards answer.
+   Miracle's own look first; the plain look's answers are at the foot of each part. */
+
+/* ── the page ─────────────────────────────────────────────────────────── */
+.altar, .altar.still { grid-template-columns: minmax(0, 1fr) minmax(380px, 580px); gap: 44px; max-width: 1440px; }
+.altar-side { gap: 12px; }
+.altar-date { display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; gap: 4px 12px; margin: 0; font: 500 .72rem var(--label); letter-spacing: .1em; text-transform: uppercase; color: var(--bone-3); }
+.altar-date .script { flex: 0 1 auto; min-width: 0; } .altar-date .office { color: var(--ember); } .altar-date time { font: inherit; color: var(--bone-3); letter-spacing: inherit; }
+.altar-date .office::before, .altar-date time::before { content: '·'; margin-right: 14px; color: var(--bone-4); }
+.altar-head h1 { margin-top: 12px; }
+.threshold > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .threshold kbd { flex: none; font-style: normal; }
+html[data-skin="plain"] .altar-date .office { display: none; } html[data-skin="plain"] .altar-date time::before { content: none; }
+html[data-skin="plain"] .altar-date { text-transform: none; font: 500 .8rem var(--body); }
+
+/* ── the Orrery ───────────────────────────────────────────────────────── */
+/* It never grows taller than the window can show with its caption and the towers under it. */
+.seal-wrap { width: 100%; max-width: max(340px, min(100%, calc(100vh - 446px))); margin: 0 auto; }
+.orrery { position: absolute; inset: 0; --px: 0; --py: 0; }
+.or-plane { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.or-plane.p-far { transform: translate3d(calc(var(--px) * -8px), calc(var(--py) * -8px), 0); }
+.or-plane.p-mid { transform: translate3d(calc(var(--px) * -4px), calc(var(--py) * -4px), 0); }
+.or-plane.p-near { transform: translate3d(calc(var(--px) * 5px), calc(var(--py) * 5px), 0); }
+.or-layer.seal, .or-layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.or-layer [role="button"] { pointer-events: auto; cursor: pointer; outline: none; }
+.or-layer .or-hit { fill: transparent; stroke: none; pointer-events: all; }
+/* The rings turn as whole layers: the compositor moves them and nothing is painted again. */
+/* (Each layer turns as an HTML box about its own middle. A rotation set inside the SVG would lean on the view-box origin, which browsers do not agree on.) */
+.or-notch { position: absolute; inset: 0; transition: transform .9s cubic-bezier(.3, 1.4, .4, 1); }
+.or-plane.p-far svg { animation: turn 240s linear infinite; } .or-plane.p-mid > svg { animation: turn 180s linear infinite reverse; }
+.or-plane.p-near > svg { animation: turn 1500s linear infinite; } .orrery:hover .p-near > svg, .orrery:focus-within .p-near > svg { animation-play-state: paused; }
+
+/* the fire behind the Seal */
+.firmament { position: absolute; inset: -9%; width: 118%; height: 118%; pointer-events: none; opacity: 0; transition: opacity 1.6s; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 96%); mask-image: radial-gradient(closest-side, #000 52%, transparent 96%); }
+.firmament.lit { opacity: 1; }
+.seal-wrap:has(.firmament.lit)::before { animation: none; opacity: .5; }
+
+/* the Hours: a prayer rope of the last day */
+.or-rope { stroke: var(--bone-4); stroke-width: 1.2; stroke-dasharray: 2 6; }
+.or-night { stroke: color-mix(in srgb, var(--blood) 17%, transparent); stroke-width: 22; stroke-linecap: butt; }
+.or-tick { stroke: var(--bone-4); stroke-width: 1.2; } .or-tick.long { stroke: var(--bone-3); stroke-width: 1.8; }
+.or-sun { stroke: var(--gilt); stroke-width: 1.6; } .or-sun circle { fill: var(--void); } .or-moon { fill: var(--bone-3); stroke: var(--void); stroke-width: 3; paint-order: stroke; }
+.or-away { stroke: var(--ember); stroke-width: 2.2; opacity: .8; stroke-dasharray: 1; animation: or-draw 1.4s var(--ease) .5s both; }
+.or-bead .or-knot { fill: var(--bone-2); stroke: var(--void); stroke-width: 3; opacity: calc(1 - var(--age) * .62); transition: transform .18s var(--ease), stroke .18s; transform-box: fill-box; transform-origin: center; }
+.or-bead.b-ember .or-knot { fill: var(--ember); } .or-bead.b-gilt .or-knot { fill: var(--gilt); } .or-bead.b-faint .or-knot { fill: var(--bone-4); }
+.or-bead:hover .or-knot, .or-bead:focus-visible .or-knot, .or-bead.picked .or-knot { transform: scale(1.7); stroke: var(--bright); stroke-width: 1.4; opacity: 1; }
+.or-bead { animation: or-in .5s both; animation-delay: calc(.5s + (1 - var(--age)) * .9s); }
+.or-now path { stroke: var(--ember); stroke-width: 1.6; } .or-now .or-gem { fill: var(--ember); stroke: var(--void); stroke-width: 2; }
+
+/* the Seal */
+.or-etch path[pathLength] { stroke-dasharray: 1; animation: or-draw 1.5s cubic-bezier(.5, 0, .2, 1) both; } .or-etch path.thin { animation-delay: .25s; } .or-etch path.faint { animation-delay: .45s; } .or-etch path.star { animation-delay: .6s; }
+.or-etch circle, .or-etch .wingbone { animation: or-in 1.2s .5s both; }
+@keyframes or-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes or-in { from { opacity: 0; } }
+.orrery .seal-node { animation: or-in .5s both; animation-delay: calc(.55s + var(--i) * 55ms); }
+.orrery .seal-node.picked .halo { fill: color-mix(in srgb, var(--bone) 16%, transparent); } .orrery .seal-node.picked .answer { stroke: var(--bone-2); stroke-width: 1.2; }
+.orrery .seal-label { animation: or-in .8s 1.1s both; font-size: 26px; } .orrery .seal-label.small { font-size: 20px; }
+.or-thread { stroke: var(--ember); stroke-width: 2.4; stroke-dasharray: 9 15; animation: or-flow .9s linear infinite; opacity: .9; }
+@keyframes or-flow { to { stroke-dashoffset: -24; } }
+.orrery.thinking .or-etch .star { stroke: var(--ember); }
+
+/* the four Watchtowers, in the corners */
+.or-quarter .or-frame { fill: color-mix(in srgb, var(--pitch) 86%, transparent); stroke: var(--seam); stroke-width: 1.4; transition: stroke .2s; }
+.or-quarter:hover .or-frame, .or-quarter:focus-visible .or-frame, .or-quarter.picked .or-frame { stroke: var(--bone-3); }
+.or-quarter.q-down .or-frame { stroke: var(--blood); } .or-quarter.q-warn .or-frame { stroke: color-mix(in srgb, var(--gilt) 60%, var(--seam)); }
+.or-gauge .g-track, .or-quarter > .g-track { stroke: var(--char); stroke-width: 6; } .or-quarter > .g-track { stroke-dasharray: 2 8; stroke-width: 1.4; }
+.or-gauge .g-fill { stroke: var(--bone-2); stroke-width: 6; animation: or-fill 1.3s var(--ease) .5s both; transition: stroke-dasharray .8s var(--ease); }
+@keyframes or-fill { from { stroke-dasharray: 0 var(--c); } }
+.or-gauge.w-warn .g-fill { stroke: var(--gilt); } .or-gauge.w-down .g-fill { stroke: var(--ember); }
+.or-pip { fill: var(--bone-2); stroke: none; } .or-pip.w-warn { fill: var(--gilt); } .or-pip.w-down { fill: var(--ember); animation: breathe .9s infinite; } .or-pip.w-unknown { fill: none; stroke: var(--bone-4); stroke-width: 1.6; }
+.or-quarter .or-glyph { stroke: var(--bone-3); stroke-width: 1.3px; vector-effect: non-scaling-stroke; transition: stroke .2s; } .or-quarter:hover .or-glyph, .or-quarter.picked .or-glyph { stroke: var(--bone); }
+.or-quarter { animation: or-in .7s .3s both; }
+
+/* errands in flight */
+.or-track { stroke: color-mix(in srgb, var(--bone) 13%, transparent); stroke-width: 1.2; stroke-dasharray: 1 10; }
+.or-wheel .or-hit { transition: fill .2s; } .or-wheel:hover .or-hit, .or-wheel:focus-visible .or-hit, .or-wheel.picked .or-hit { fill: color-mix(in srgb, var(--bone) 11%, transparent); }
+.or-wheel.ow-blocked .or-hit { fill: color-mix(in srgb, var(--blood) 22%, transparent); } .or-wheel .ophan { color: var(--bone-2); } .or-wheel .o-working { color: var(--ember); } .or-wheel .o-review_ready { color: var(--gilt); }
+.or-wheel .o-track { stroke: var(--bone-4); } .or-wheel { animation: or-in .6s .9s both; }
+.or-wheel.kin .or-hit { fill: color-mix(in srgb, var(--bone) 16%, transparent); } .or-wheel.kin { outline: none; }
+
+/* what the hand rests on, said in two lines */
+.or-caption { margin: 0; min-height: 4.1em; padding: 0 6px; display: grid; gap: 3px; align-content: start; text-align: center; }
+.or-caption b { font: 500 .8rem var(--display); letter-spacing: .14em; color: var(--bone-3); transition: color .15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.or-caption b em { font: italic .82rem var(--body); letter-spacing: 0; color: var(--ember); margin-left: .7em; }
+.or-caption > span { font: italic .84rem/1.42 var(--body); color: var(--bone-4); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: balance; }
+.or-caption.on b { color: var(--bright); } .or-caption.on > span { color: var(--bone-2); font-style: normal; }
+.seal-inspect.hour > div { flex: 1; min-width: 0; } .seal-inspect.hour h3 { justify-content: space-between; } .seal-inspect.hour .feed { padding: 4px 0 0; } .seal-inspect.hour .feed-line > * { padding: .25em 0; }
+.seal-inspect .ophan { flex: none; } .seal-inspect h3 { gap: .2em .6em; }
+
+/* the towers, read as words, each with its measure under it */
+.tile { position: relative; } .tile.gauged { padding-bottom: 6px; margin-bottom: 3px; }
+.tile u { position: absolute; left: 15px; right: 0; bottom: 1px; height: 2px; background: var(--char); overflow: hidden; }
+.tile u::after { content: ''; position: absolute; inset: 0; background: var(--bone-3); transform-origin: left; transform: scaleX(var(--f)); transition: transform .8s var(--ease); }
+.tile.w-warn u::after { background: var(--gilt); } .tile.w-down u::after { background: var(--ember); }
+.tower { transition: background .2s; } .tower.hot { background: var(--ash-2); } .tower.hot h4 { color: var(--bone); }
+
+/* ── the plain look draws the same figure without the ornament ── */
+html[data-skin="plain"] .seal-wrap { aspect-ratio: 1; background: var(--card); border: 1px solid var(--seam); border-radius: var(--r); box-shadow: var(--lift); }
+html[data-skin="plain"] .or-layer { stroke: var(--seam); }
+html[data-skin="plain"] .or-map circle, html[data-skin="plain"] .or-map path { stroke: var(--seam); stroke-width: 1.5; } html[data-skin="plain"] .or-map path { stroke-dasharray: 3 7; }
+html[data-skin="plain"] .seal-node .dot { fill: var(--gilt); stroke: var(--card); stroke-width: 4; } html[data-skin="plain"] .seal-node.s-warn .dot { fill: var(--warn); } html[data-skin="plain"] .seal-node.s-down .dot { fill: var(--danger); }
+html[data-skin="plain"] .seal-node.s-busy .dot { fill: var(--blood); } html[data-skin="plain"] .seal-node.s-busy .halo { fill: color-mix(in srgb, var(--blood) 22%, transparent); } html[data-skin="plain"] .seal-node.s-down .halo { fill: color-mix(in srgb, var(--danger) 25%, transparent); }
+html[data-skin="plain"] .seal-node.s-unknown .dot { fill: var(--card); stroke: var(--bone-4); stroke-width: 2; }
+html[data-skin="plain"] .orrery .seal-label { font: 600 25px var(--body); fill: var(--bone-2); stroke: var(--card); } html[data-skin="plain"] .orrery .seal-label.small { font-size: 21px; font-weight: 500; }
+html[data-skin="plain"] .or-rope { stroke: var(--seam); stroke-dasharray: none; stroke-width: 2; } html[data-skin="plain"] .or-night { stroke: color-mix(in srgb, var(--bone) 5%, transparent); }
+html[data-skin="plain"] .or-sun { stroke: var(--warn); } html[data-skin="plain"] .or-sun circle { fill: var(--card); } html[data-skin="plain"] .or-moon { fill: var(--bone-4); stroke: var(--card); }
+html[data-skin="plain"] .or-away, html[data-skin="plain"] .or-now path { stroke: var(--blood); } html[data-skin="plain"] .or-now .or-gem { fill: var(--blood); stroke: var(--card); }
+html[data-skin="plain"] .or-bead .or-knot { fill: var(--bone-3); stroke: var(--card); } html[data-skin="plain"] .or-bead.b-ember .or-knot { fill: var(--blood); } html[data-skin="plain"] .or-bead.b-gilt .or-knot { fill: var(--gilt); }
+html[data-skin="plain"] .or-bead:hover .or-knot, html[data-skin="plain"] .or-bead.picked .or-knot { stroke: var(--bone); }
+html[data-skin="plain"] .or-quarter .or-frame { fill: var(--ash-2); stroke: var(--seam); } html[data-skin="plain"] .or-quarter.q-down .or-frame { stroke: var(--danger); }
+html[data-skin="plain"] .or-gauge .g-fill { stroke: var(--blood); } html[data-skin="plain"] .or-gauge.w-warn .g-fill { stroke: var(--warn); } html[data-skin="plain"] .or-gauge.w-down .g-fill { stroke: var(--danger); }
+html[data-skin="plain"] .or-pip { fill: var(--gilt); } html[data-skin="plain"] .or-pip.w-warn { fill: var(--warn); } html[data-skin="plain"] .or-pip.w-down { fill: var(--danger); }
+html[data-skin="plain"] .or-thread { stroke: var(--blood); } html[data-skin="plain"] .or-track { stroke: var(--seam); stroke-dasharray: none; }
+html[data-skin="plain"] .or-wheel .o-working { color: var(--blood); } html[data-skin="plain"] .or-wheel.ow-blocked .or-hit { fill: color-mix(in srgb, var(--danger) 18%, transparent); }
+html[data-skin="plain"] .or-caption b { font: 600 .86rem var(--body); } html[data-skin="plain"] .or-caption b em { color: var(--bone-3); font-weight: 400; }
+html[data-skin="plain"] .tile u { border-radius: 2px; } html[data-skin="plain"] .tile u::after { background: var(--blood); } html[data-skin="plain"] .tile.w-warn u::after { background: var(--warn); } html[data-skin="plain"] .tile.w-down u::after { background: var(--danger); }
+
+/* ── the votive rack ──────────────────────────────────────────────────── */
+.votives { margin: 16px 0 0; max-width: 640px; }
+.votive-rack { position: relative; display: flex; align-items: flex-end; height: 100px; padding: 0 10px; border-bottom: 1px solid var(--seam); box-shadow: 0 5px 0 -4px color-mix(in srgb, var(--bone) 12%, transparent); }
+.votive-rack canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.votive, .votive:hover:not(:disabled), .votive:disabled { background: none; border: 0; border-radius: 0; opacity: 1; }
+.votive { flex: 0 1 40px; min-width: 16px; height: 100%; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0; position: relative; cursor: pointer; animation: rise .45s var(--ease) both; animation-delay: calc(var(--i) * 50ms); }
+.votive.gap { margin-left: 16px; } .votive:active:not(:disabled) { transform: none; }
+.votive .wax { display: block; width: 12px; height: calc(13px + 44px * var(--wax)); border-radius: 2px 2px 0 0; background: linear-gradient(90deg, var(--bone-4), var(--bone) 38%, var(--bone-2) 64%, var(--bone-4)); box-shadow: inset 0 3px 3px -2px color-mix(in srgb, var(--bright) 55%, transparent); transition: height .8s var(--ease), opacity .8s, filter .15s; }
+.votive .wick { display: block; width: 1.5px; height: 4px; background: var(--bone-4); }
+.votive .flame { display: block; width: 8px; height: 13px; margin-bottom: -1px; border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%; background: var(--ember); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--ember) 55%, transparent); }
+.votives.live .flame { visibility: hidden; height: 20px; }
+.votive.v-grave .wax { width: 13px; background: linear-gradient(90deg, #3d0a08, var(--blood) 38%, #8a1c16 64%, #3d0a08); box-shadow: inset 0 3px 3px -2px var(--rose); } .votive.v-grave .flame { background: var(--blood); }
+.votive.v-review .wax { background: linear-gradient(90deg, #5e4a1c, var(--gilt) 38%, #a88a3e 64%, #5e4a1c); } .votive.v-review .flame { background: var(--gilt); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--gilt) 55%, transparent); }
+.votive.v-finding .wax { width: 8px; opacity: .8; } .votive.v-finding .flame { background: var(--bone-2); width: 6px; height: 10px; box-shadow: 0 0 10px 1px color-mix(in srgb, var(--bone) 40%, transparent); }
+.votive::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 26px; height: 2px; margin-left: -13px; background: var(--ember); transform: scaleX(0); transition: transform .18s var(--ease); }
+.votive:hover::after, .votive.hot::after, .votive:focus-visible::after { transform: none; } .votive:hover .wax, .votive.hot .wax { filter: brightness(1.2); } .votive:focus-visible { outline: 0; }
+.votive.v-review::after { background: var(--gilt); } .votive.v-finding::after { background: var(--bone-2); }
+.votive.out { pointer-events: none; } .votive.out .wax { opacity: .22; } .votive.out .flame { opacity: 0; }
+.votive .v-chip { display: none; }
+.votive-say { margin: 7px 0 0; min-height: 1.5em; display: flex; gap: .8em; align-items: baseline; font-size: .84rem; color: var(--bone-3); white-space: nowrap; overflow: hidden; }
+.votive-say b { flex: none; font: 500 .72rem var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--ember); } .votive-say b.v-review { color: var(--gilt); } .votive-say b.v-finding { color: var(--bone-2); }
+.votive-say > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--bone); } .votive-say .hint { font-style: italic; color: var(--bone-4); } .votive-say time { flex: none; }
+/* the plain look: the same list as a row of chips */
+/* The plain look keeps a docket where the candles stand: every waiting thing on one sheet, two to a line, each with its age. */
+html[data-skin="plain"] .votive-rack { height: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 0; padding: 0; border: 1px solid var(--seam); border-radius: var(--r); background: var(--card); box-shadow: var(--lift); overflow: hidden; }
+html[data-skin="plain"] .votive, html[data-skin="plain"] .votive:hover:not(:disabled) { max-width: none; min-width: 0; height: auto; flex-direction: row; justify-content: flex-start; margin: 0 0 -1px; padding: 9px 14px; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--seam) 70%, transparent); border-radius: 0; background: none; animation: none; }
+html[data-skin="plain"] .votive:nth-child(odd of .votive) { border-right: 1px solid color-mix(in srgb, var(--seam) 70%, transparent); }
+html[data-skin="plain"] .votive:hover:not(:disabled), html[data-skin="plain"] .votive.hot { background: color-mix(in srgb, var(--blood) 6%, transparent); }
+html[data-skin="plain"] .votive:focus-visible { outline: 2px solid var(--blood); outline-offset: -2px; }
+html[data-skin="plain"] .votive :is(.flame, .wick, .wax), html[data-skin="plain"] .votive::after, html[data-skin="plain"] .votive-say { display: none; }
+html[data-skin="plain"] .votive .v-chip { display: flex; align-items: center; gap: 9px; min-width: 0; width: 100%; font-size: .86rem; color: var(--bone); } html[data-skin="plain"] .v-chip > span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } html[data-skin="plain"] .v-chip time { color: var(--bone-4); }
+@media (max-width: 860px) { html[data-skin="plain"] .votive-rack { grid-template-columns: minmax(0, 1fr); } html[data-skin="plain"] .votive:nth-child(odd of .votive) { border-right: 0; } }
+html[data-skin="plain"] .votive .icon { color: var(--blood); } html[data-skin="plain"] .votive.v-grave .icon { color: var(--danger); } html[data-skin="plain"] .votive.v-review .icon { color: var(--gilt); } html[data-skin="plain"] .votive.v-finding .icon { color: var(--bone-3); }
+html[data-skin="plain"] .votive.out { opacity: .35; }
+
+/* ── the cards ────────────────────────────────────────────────────────── */
+/* Options stand in even columns: every button in a row is the same height, every consequence starts on one line. */
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 19rem)); gap: 5px 12px; }
+.option { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 5px; max-width: none; align-content: start; }
+.option > button { width: 100%; height: 100%; text-align: left; } .option > button > span { min-width: 0; text-wrap: balance; }
+/* None of the options: a line of your own under them, quieter than they are. */
+.pet-reply { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: end; margin: 20px 0 14px; padding-top: 14px; border-top: 1px solid var(--seam); max-width: 68ch; }
+.pet-reply label, .pet-reply small { grid-column: 1 / -1; } .pet-reply label { font-size: .95rem; color: var(--bone-2); } .pet-reply small { font-size: .84rem; line-height: 1.4; color: var(--bone-3); }
+.pet-reply textarea { width: 100%; min-width: 0; min-height: 2.6rem; max-height: 40vh; resize: none; overflow-y: auto; margin: 0; } .pet-reply button { min-height: 2.6rem; white-space: nowrap; }
+.petition { container-type: inline-size; }
+@container (max-width: 25rem) { .pet-reply { grid-template-columns: minmax(0, 1fr); } .pet-reply button { justify-self: start; } }
+.petition .warn { align-items: flex-start; } .petition .warn svg { flex: none; margin-top: .28em; }
+/* What cannot be undone glows without being repainted every frame. */
+.petition.grave { animation: rise .3s var(--ease) both; box-shadow: 0 0 0 1px color-mix(in srgb, var(--blood) 45%, transparent), 0 0 70px color-mix(in srgb, var(--blood) 16%, transparent); }
+[data-waits].kin { outline: 1px solid var(--bone-3); outline-offset: 3px; }
+/* Answered: the card burns away from the choice you pressed. */
+@property --burn { syntax: '<length>'; inherits: true; initial-value: 0px; }
+html:not([data-skin="plain"]) .petition.leaving {
+  animation: petition-burn .62s cubic-bezier(.45, 0, .85, .55) both;
+  background-image: radial-gradient(circle at var(--bx, 20%) var(--by, 80%), transparent calc(var(--burn) - 1px), var(--ember) var(--burn), color-mix(in srgb, var(--ember) 30%, transparent) calc(var(--burn) + 14px), transparent calc(var(--burn) + 70px)), linear-gradient(180deg, var(--ash), var(--pitch));
+  -webkit-mask-image: radial-gradient(circle at var(--bx, 20%) var(--by, 80%), transparent calc(var(--burn) - 34px), #000 var(--burn)); mask-image: radial-gradient(circle at var(--bx, 20%) var(--by, 80%), transparent calc(var(--burn) - 34px), #000 var(--burn));
+}
+@keyframes petition-burn { from { --burn: 0px; } to { --burn: 1150px; } }
+.review-head small.second-look, .review .reader-line { display: flex; gap: 7px; align-items: baseline; margin-top: 3px; } .review-head small.second-look { color: var(--ember); }
+.review-head small.second-look svg, .review .reader-line svg { flex: none; transform: translateY(2px); } .review-head small > span { min-width: 0; }
+
+/* nothing waits: three things worth doing */
+.at-rest { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 0 0 26px; }
+.rest-rite { display: flex; gap: 14px; align-items: center; text-align: left; padding: 16px 18px; animation: rise .4s var(--ease) both; } .rest-rite:nth-child(2) { animation-delay: 60ms; } .rest-rite:nth-child(3) { animation-delay: 120ms; }
+.rest-rite .sigil { color: var(--bone-4); transition: color .2s; } .rest-rite:hover .sigil { color: var(--ember); }
+.rest-rite > span { display: grid; gap: 2px; min-width: 0; } .rest-rite b { display: flex; gap: 8px; align-items: center; font: 500 .86rem var(--display); letter-spacing: .08em; } .rest-rite small { font-style: italic; }
+html[data-skin="plain"] .rest-rite .sigil { display: none; }
+
+@media (max-width: 1180px) { .altar, .altar.still { grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); gap: 30px; } }
+@media (max-width: 860px) {
+  .altar, .altar.still { grid-template-columns: minmax(0, 1fr); } .seal-wrap { max-width: 460px; }
+  .options { grid-template-columns: minmax(0, 1fr); } .threshold kbd { display: none; }
+  .outside li { grid-template-columns: minmax(0, 1fr) auto; } .outside li > div { grid-column: 1 / -1; } .outside li > button { justify-self: start; } .outside li a { white-space: normal; }
+  .altar-date { gap: 2px 12px; flex-wrap: wrap; } .votive { flex-basis: 34px; } .votive-say { font-size: .8rem; }
+}
+@media (hover: none) { .threshold kbd { display: none; } }
+@media (prefers-reduced-motion: reduce) { .or-plane svg.or-layer { animation: none !important; } }
+html[data-rite="quiet"] .or-plane svg.or-layer, html[data-rite="quiet"] .or-thread { animation: none; }
+
+/* ── the door: the Seal stands behind it ──────────────────────────────── */
+.gate { position: relative; overflow: hidden auto; }
+.gate-seal { position: absolute; left: 50%; top: 50%; width: min(132vh, 132vw, 1320px); aspect-ratio: 1; transform: translate(-50%, -50%); --px: 0; --py: 0; pointer-events: none; opacity: .66; transition: opacity 1.2s; animation: fade-in 1.6s both; }
+.gate-seal.opening { opacity: .95; } .gate-seal .firmament { inset: 6%; width: 88%; height: 88%; }
+.gate-panel { position: relative; z-index: 1; background: color-mix(in srgb, var(--pitch) 93%, transparent); box-shadow: 0 0 0 1px var(--shade), 0 20px 70px 6px var(--void), 0 0 120px color-mix(in srgb, var(--blood) 16%, transparent); }
+
+/* ── Visual Seal Assay & Rich Checkpoint Badges ──────────────────────── */
+.petition.pet-dynamo { border-left-color: var(--gilt); }
+.petition.pet-doctor { border-left-color: var(--ember); }
+.pet-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-left: 10px; padding: 2px 8px;
+  border-radius: 2px; border: 1px solid currentColor;
+  font: 600 .6rem var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  vertical-align: .1em;
+}
+.pet-badge.pb-dynamo {
+  color: var(--gilt);
+  background: color-mix(in srgb, var(--gilt) 11%, transparent);
+}
+.pet-badge.pb-doctor {
+  color: var(--ember);
+  background: color-mix(in srgb, var(--ember) 11%, transparent);
+}
+html[data-skin="plain"] .pet-badge {
+  border-radius: 99px;
+  font-family: var(--body);
+  letter-spacing: .03em !important;
+  text-transform: none;
+}
+
+.review .va-summary.r-pass { color: var(--gilt); }
+.seal-visual-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 10px 0 12px;
+  align-items: start;
+}
+/* The picture and what was made of it stand side by side only where both have room, whatever page they are on. */
+.seal-card, .review-body { container-type: inline-size; }
+@container (min-width: 620px) { .seal-visual-wrap.has-assay { grid-template-columns: minmax(200px, 1.05fr) minmax(280px, 1fr); } }
+.seal-visual-wrap .seal-shot {
+  margin: 0;
+  max-width: none;
+}
+.visual-assay {
+  padding: 11px 14px;
+  border: 1px solid var(--seam);
+  border-left: 3px solid var(--bone-3);
+  background: color-mix(in srgb, var(--ash) 82%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: .95rem;
+}
+.visual-assay.va-pass { border-left-color: var(--gilt); }
+.visual-assay.va-doubt { border-left-color: var(--heed); }
+.visual-assay.va-fail { border-left-color: var(--bad); }
+.va-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.va-head b {
+  font: 500 .8rem var(--label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+.va-head small {
+  font: 400 .7rem var(--mono);
+  color: var(--bone-4);
+}
+.va-badge {
+  font: 600 .6rem var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.va-badge.vb-pass { color: var(--gilt); }
+.va-badge.vb-doubt { color: var(--heed); }
+.va-badge.vb-fail { color: var(--on-blood); background: var(--bad); border-color: var(--bad); }
+.va-issues {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 4px;
+  color: var(--bone-2);
+}
+.va-issues li::marker { color: var(--heed); }
+.visual-assay.va-fail .va-issues li::marker { color: var(--bad); }
+.va-clean { margin: 0; font-size: .85rem; }
+html[data-skin="plain"] .visual-assay { border-radius: var(--r-s); }
+html[data-skin="plain"] .va-badge { border-radius: 99px; }
+html[data-skin="plain"] .va-head b { font: 600 .82rem var(--body); text-transform: none; }

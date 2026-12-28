@@ -1,0 +1,31 @@
+id: ops
+name: Host Ops
+description: Local infrastructure telemetry (CPU, RAM, disk, NVIDIA GPU/VRAM), service & port radar, Tailscale mesh status, and cross-workspace Git radar with an interactive MCP App mission deck.
+tier: 3
+rail:
+  label: Ops
+  glyph: terminal
+settings:
+  - key: workspaceDir
+    label: Workspace root
+    description: Directory scanned by ops.workspaces for git repositories (defaults to the parent folder of this Miracle workspace).
+    type: string
+    default: ""
+  - key: hubUrl
+    label: Miracle URL
+    description: Local loopback URL probed by ops.services for Miracle health.
+    type: string
+    default: "http://127.0.0.1:7440"
+  - key: talentUrl
+    label: Talent URL
+    description: Local loopback URL probed by ops.services for Talent inference router health. Not probed when the hub does not use Talent, or when blank.
+    type: string
+    default: "http://127.0.0.1:7420"
+  - key: llamaUrl
+    label: llama.cpp URL
+    description: Local loopback URL probed by ops.services for llama-server readiness.
+    type: string
+    default: "http://127.0.0.1:8091"
+mcp:
+  command: node
+  args: [server.mjs]

@@ -1,0 +1,255 @@
+/* The plain look. The same components and the same stylesheet as Miracle's own face; this file only answers
+   differently where the look differs. Three parts: the colours and type (tokens), the ornaments taken off,
+   and the plain look's own way of showing that work was handed over (the ticket). Everything is under
+   html[data-skin="plain"], so it costs nothing when the skin is not worn.
+
+   Keeping it in line: a new screen written with the theme's tokens (--bone, --seam, --blood…) is already
+   plain here. Only add to this file when a screen draws an ornament of its own. */
+
+/* The plain look is the same house by daylight. Its colours are the icon painter's minerals on a chalk ground:
+   lapis for what you can press, malachite for what is well, ochre for what wants a look, cinnabar for what is wrong.
+   Names are set in Spectral, the face both looks share; everything you operate is set in Instrument Sans. */
+/* ── tokens: lapis night ─────────────────────────────────────────────── */
+html[data-skin="plain"] {
+  --void: #0b0d18; --pitch: #0f1220; --ash: #151829; --char: #232842; --seam: #2a3050;
+  --bone: #eceefa; --bone-2: #c0c5de; --bone-3: #9197b6; --bone-4: #6e7494;
+  --blood: #4a60e2; --ember: #9aa9ff; --gilt: #45bf92;
+  --danger: #f0654f; --warn: #e3a440; --leaf: #d9b45a;
+  --shade: #000; --on-blood: #fff; --bright: #fff; --on-blood-soft: #fff; --rose: #c3ccff;
+  --deep: #080a13; --pitch-2: #12152a; --pitch-3: #0e1120; --ash-2: #1a1e33; --ash-3: #171a2e; --char-2: #2a3050; --iris: #1b2142; --gilt-dark: #12301f; --gilt-darker: #0f2219;
+  --field: #0c0e1b; --card: #141729; --lift: 0 1px 0 color-mix(in srgb, #fff 5%, transparent) inset;
+  --float: 0 2px 6px #0006, 0 28px 70px -20px #000;
+  --display: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --label: var(--body); --head: 'Spectral', Georgia, serif;
+  --r: 14px; --r-s: 9px;
+  color-scheme: dark;
+}
+/* ── tokens: chalk ───────────────────────────────────────────────────── */
+html[data-skin="plain"][data-shade="light"] {
+  --void: #f3f3ee; --pitch: #fbfbf8; --ash: #fdfdfb; --char: #e8e8e1; --seam: #dadad1;
+  --bone: #14172a; --bone-2: #3a3e55; --bone-3: #636880; --bone-4: #82869b;
+  --blood: #2438a6; --ember: #2438a6; --gilt: #19785a;
+  --danger: #bf3a24; --warn: #9a6200; --leaf: #b08a2e;
+  --shade: #3a3f66; --on-blood: #fff; --bright: #080a18; --on-blood-soft: #fff; --rose: #2438a6;
+  --deep: #ebebe5; --pitch-2: #f7f7f3; --pitch-3: #f9f9f5; --ash-2: #f1f1ec; --ash-3: #f5f5f0; --char-2: #deded6; --iris: #e3e6f6; --gilt-dark: #dff0e8; --gilt-darker: #ecf6f1;
+  --field: #ffffff; --card: #fdfdfb; --lift: 0 1px 0 #fff inset, 0 1px 2px color-mix(in srgb, #14172a 6%, transparent);
+  --float: 0 2px 6px color-mix(in srgb, #14172a 8%, transparent), 0 24px 60px -20px color-mix(in srgb, #14172a 30%, transparent);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  html[data-skin="plain"][data-shade="auto"] {
+    --void: #f3f3ee; --pitch: #fbfbf8; --ash: #fdfdfb; --char: #e8e8e1; --seam: #dadad1;
+    --bone: #14172a; --bone-2: #3a3e55; --bone-3: #636880; --bone-4: #82869b;
+    --blood: #2438a6; --ember: #2438a6; --gilt: #19785a;
+    --danger: #bf3a24; --warn: #9a6200; --leaf: #b08a2e;
+    --shade: #3a3f66; --on-blood: #fff; --bright: #080a18; --on-blood-soft: #fff; --rose: #2438a6;
+    --deep: #ebebe5; --pitch-2: #f7f7f3; --pitch-3: #f9f9f5; --ash-2: #f1f1ec; --ash-3: #f5f5f0; --char-2: #deded6; --iris: #e3e6f6; --gilt-dark: #dff0e8; --gilt-darker: #ecf6f1;
+    --field: #ffffff; --card: #fdfdfb; --lift: 0 1px 0 #fff inset, 0 1px 2px color-mix(in srgb, #14172a 6%, transparent);
+    --float: 0 2px 6px color-mix(in srgb, #14172a 8%, transparent), 0 24px 60px -20px color-mix(in srgb, #14172a 30%, transparent);
+    color-scheme: light;
+  }
+}
+
+/* ── type and ground ─────────────────────────────────────────────────── */
+html[data-skin="plain"] body { background: var(--void); background-image: none; font: 400 15.5px/1.55 var(--body); font-variant-numeric: normal; }
+html[data-skin="plain"] .view:has(> .page) { background-image: none; }
+html[data-skin="plain"] *:not(.md *) { font-style: normal !important; letter-spacing: 0 !important; }
+html[data-skin="plain"] ::placeholder { font-style: normal; }
+/* small capital labels keep a little air */
+html[data-skin="plain"] :is(h4, .eyebrow, .rule, .state, dt, legend, .who, .palette-list .group, .word, summary h4, .lens button, .tab-n):not(.md *) { letter-spacing: .045em !important; }
+html[data-skin="plain"] :is(h1, h2, h3) { font-weight: 650; letter-spacing: -.012em; }
+html[data-skin="plain"] h1 { font-size: 1.7rem; } html[data-skin="plain"] h2 { font-size: 1.2rem; } html[data-skin="plain"] h3 { font-size: 1.02rem; }
+html[data-skin="plain"] h4 { font: 600 .74rem var(--body); letter-spacing: .02em !important; text-transform: none; }
+/* names of places and the things you are asked: the serif both looks share */
+html[data-skin="plain"] :is(.page-head h1, .altar-head h1, .petition h2, .empty h3, .list-pane .page-head h1, .ph-head h1, .ph-hello h1) { font-family: var(--head); font-weight: 600; letter-spacing: -.015em !important; color: var(--bone); text-shadow: none; }
+html[data-skin="plain"] .page-head h1 { font-size: 2rem; } html[data-skin="plain"] .altar-head h1 { font-size: clamp(2rem, 3vw, 2.7rem); line-height: 1.08; }
+html[data-skin="plain"] .page-head { background: none; padding-bottom: 0; }
+html[data-skin="plain"] .head-mark { width: 46px; height: 46px; border-radius: 13px; border: 0; background: color-mix(in srgb, var(--blood) 11%, transparent); box-shadow: none; } html[data-skin="plain"] .head-mark::after { content: none; }
+html[data-skin="plain"] .head-mark .icon { color: var(--blood); }
+html[data-skin="plain"] ::selection { background: color-mix(in srgb, var(--blood) 35%, transparent); color: var(--bone); }
+html[data-skin="plain"] a { text-decoration-color: color-mix(in srgb, var(--blood) 60%, transparent); }
+html[data-skin="plain"] a:hover { color: var(--ember); }
+html[data-skin="plain"] :focus-visible { outline: 2px solid var(--blood); outline-offset: 2px; }
+html[data-skin="plain"] code { border-radius: 5px; } html[data-skin="plain"] kbd { border-radius: 5px; background: var(--ash); }
+html[data-skin="plain"] .red { color: var(--warn); }
+
+/* ── ornaments, off ──────────────────────────────────────────────────── */
+html[data-skin="plain"] :is(.script, .rubric, .tm-script, .ring-script, .rail-plain, .plain-tag:not(.always), .aether, .hold-hint, .candle) { display: none !important; }
+html[data-skin="plain"] .term[data-plain]::after { content: none !important; }
+html[data-skin="plain"] .term { border-bottom-color: transparent; text-decoration: none; }
+html[data-skin="plain"].sealing::before, html[data-skin="plain"].sealing::after, html[data-skin="plain"].sealing body::before, html[data-skin="plain"].sealing body::after { display: none !important; }
+html[data-skin="plain"] .rail::after, html[data-skin="plain"] .plaque::before, html[data-skin="plain"] .plaque::after { content: none; }
+
+/* ── controls ────────────────────────────────────────────────────────── */
+html[data-skin="plain"] button { border-radius: var(--r-s); background: var(--card); letter-spacing: 0; font-weight: 500; transition: background .12s, border-color .12s, box-shadow .12s, transform .08s var(--ease); }
+html[data-skin="plain"] button:hover:not(:disabled) { background: var(--char); border-color: var(--bone-4); }
+html[data-skin="plain"] button.primary { background: var(--blood); border-color: var(--blood); color: #fff; font-weight: 600; text-shadow: none; box-shadow: 0 1px 0 color-mix(in srgb, #fff 18%, transparent) inset, 0 1px 2px color-mix(in srgb, var(--blood) 50%, transparent); }
+html[data-skin="plain"] button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--blood) 86%, var(--bright)); border-color: color-mix(in srgb, var(--blood) 86%, var(--bright)); }
+html[data-skin="plain"] button.primary:active:not(:disabled) { box-shadow: none; }
+html[data-skin="plain"] button.ghost { background: transparent; border-color: transparent; }
+html[data-skin="plain"] button.ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--bone) 8%, transparent); border-color: transparent; }
+html[data-skin="plain"] :is(input, select, textarea):not([type=checkbox], [type=radio], [type=range]) { border-radius: var(--r-s); }
+html[data-skin="plain"] :is(input, select, textarea):not([type=checkbox], [type=radio], [type=range]) { background-color: var(--field); }
+/* fields that sit bare inside something that is already a field */
+html[data-skin="plain"] :is(textarea.page, .palette-input input, .lib-search input, .capture input, .note-search input, .note-meta input, .sharpen input) { background: none; }
+html[data-skin="plain"] :is(.lib-search, .note-search, .capture) { background: var(--field); border: 1px solid var(--seam); border-radius: var(--r-s); }
+html[data-skin="plain"] :is(.lib-search, .note-search, .capture):focus-within { border-color: var(--blood); box-shadow: 0 0 0 2px color-mix(in srgb, var(--blood) 30%, transparent); }
+html[data-skin="plain"] :is(.lib-search, .note-search, .capture, .palette-input) input:focus { outline: 0; }
+html[data-skin="plain"] :is(input, select, textarea):focus { outline: 0; border-color: var(--blood); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blood) 18%, transparent); }
+html[data-skin="plain"] :is(textarea.page, .palette-input input, .lib-search input, .capture input, .note-search input, .note-meta input, .sharpen input, .blocks textarea, .line textarea):focus { box-shadow: none; }
+html[data-skin="plain"] .chip { letter-spacing: 0; background: color-mix(in srgb, var(--bone) 4%, transparent); }
+html[data-skin="plain"] .chip:hover { border-color: var(--blood); }
+html[data-skin="plain"] .state { border-radius: 99px; letter-spacing: .04em; font-family: var(--body); border-color: color-mix(in srgb, currentColor 40%, transparent); }
+html[data-skin="plain"] :is(.st-blocked, .st-failed) { background: none; border-color: transparent; color: inherit; }
+html[data-skin="plain"] .state:is(.st-blocked, .st-failed) { background: var(--danger); border-color: var(--danger); color: #fff; }
+html[data-skin="plain"] .row:is(.st-blocked, .st-failed) { background: color-mix(in srgb, var(--danger) 7%, transparent); box-shadow: inset 3px 0 var(--danger); }
+html[data-skin="plain"] .row[class*="st-"] { color: var(--bone); }
+html[data-skin="plain"] .count { border-radius: 99px; } html[data-skin="plain"] .count.red { background: var(--blood); }
+html[data-skin="plain"] .switch { border-radius: 99px; } html[data-skin="plain"] .switch i { border-radius: 50%; } html[data-skin="plain"] .switch.on { background: var(--blood); border-color: var(--blood); }
+
+/* ── panels ──────────────────────────────────────────────────────────── */
+/* a card lies flat on the chalk with a hairline round it; only what floats over the page casts a shadow */
+html[data-skin="plain"] .plaque { background: var(--card); border: 1px solid var(--seam); outline: 0; border-radius: var(--r); box-shadow: var(--lift); }
+html[data-skin="plain"] .petition { border-left: 1px solid var(--seam); } html[data-skin="plain"] .petition.grave { border-color: color-mix(in srgb, var(--danger) 45%, var(--seam)); box-shadow: var(--lift), 0 0 0 4px color-mix(in srgb, var(--danger) 7%, transparent); }
+html[data-skin="plain"] .petition header, html[data-skin="plain"] .eyebrow { font: 500 .8rem var(--body); text-transform: none; letter-spacing: 0 !important; }
+html[data-skin="plain"] .rule { font: 600 .84rem var(--body); text-transform: none; color: var(--bone-2); margin-top: 1.9rem; }
+html[data-skin="plain"] .rule::before { content: none; } html[data-skin="plain"] .rule::after { background: var(--seam); }
+html[data-skin="plain"] .empty { border: 1px dashed var(--seam); border-radius: var(--r); padding: 40px 20px; }
+html[data-skin="plain"] .empty .sigil { display: none; }
+html[data-skin="plain"] .toast { border-radius: 99px; box-shadow: var(--float); font-weight: 500; padding: .5em 1.2em; }
+html[data-skin="plain"] .toast.error { background: var(--danger); color: #fff; } html[data-skin="plain"] .toast.seal { background: var(--gilt); color: #fff; border-color: var(--gilt); }
+html[data-skin="plain"] .palette { border-radius: 16px; outline: 0; border-color: var(--seam); overflow: hidden; box-shadow: var(--float); background: var(--card); }
+html[data-skin="plain"] .veil { background: color-mix(in srgb, var(--shade) 28%, transparent); backdrop-filter: blur(3px); }
+html[data-skin="plain"] .palette-list li { border-radius: var(--r-s); } html[data-skin="plain"] .palette-list li.sel { background: color-mix(in srgb, var(--blood) 16%, transparent); color: var(--bone); box-shadow: none; }
+html[data-skin="plain"] .palette-list .group { font: 600 .68rem var(--body); text-transform: none; }
+
+/* ── shell ───────────────────────────────────────────────────────────── */
+html[data-skin="plain"] .rail { background: var(--void); border-right-color: transparent; }
+html[data-skin="plain"] .rail-mark { color: var(--blood); }
+html[data-skin="plain"] .rail-item { font: 550 .68rem var(--body); margin: 0 8px; border-radius: 11px; padding: 8px 0 6px; }
+html[data-skin="plain"] .rail-item:hover { background: color-mix(in srgb, var(--bone) 6%, transparent); } html[data-skin="plain"] .rail-item:hover .icon { transform: none; }
+html[data-skin="plain"] .rail-item.on { background: var(--card); color: var(--blood); box-shadow: 0 0 0 1px var(--seam), var(--lift); }
+html[data-skin="plain"] .rail-item.on .icon { color: var(--ember); filter: none; } html[data-skin="plain"] .rail-item.on::before { content: none; }
+html[data-skin="plain"] .rail-item .count { right: 8px; top: 2px; }
+html[data-skin="plain"] .pulse { background: var(--danger); } html[data-skin="plain"] .pulse.live { background: var(--gilt); box-shadow: none; animation: none; }
+html[data-skin="plain"] .lintel { background: var(--void); border-bottom: 0; padding-top: 6px; padding-bottom: 2px; }
+/* the room is a sheet laid on the desk: the rail and the top strip are the desk */
+html[data-skin="plain"] .shell:not(.phone) .view { background-color: var(--pitch); border: 1px solid var(--seam); border-bottom: 0; border-right: 0; border-radius: 18px 0 0 0; }
+html[data-skin="plain"] .demo-flag { font: 500 .72rem var(--body); letter-spacing: 0; border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent); color: var(--warn); border-radius: 99px; background: transparent; }
+html[data-skin="plain"] .page-head .sub { color: var(--bone-3); }
+html[data-skin="plain"] .tabs a { letter-spacing: 0; font: 500 .88rem var(--body); text-transform: none; }
+
+/* ── the answer a place gives: a ring that opens and fades ───────────── */
+html[data-skin="plain"] .struck { animation: plain-struck .7s var(--ease); }
+@keyframes plain-struck { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--strike, var(--blood)) 45%, transparent); transform: scale(.96); } 35% { transform: scale(1.04); } 100% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--strike, var(--blood)) 0%, transparent); transform: none; } }
+html[data-skin="plain"] .struck-ember { --strike: var(--blood); } html[data-skin="plain"] .struck-gilt { --strike: var(--gilt); } html[data-skin="plain"] .struck-bone { --strike: var(--bone-3); } html[data-skin="plain"] .struck-blood { --strike: var(--danger); }
+
+/* ── the ticket: work leaving your hands ─────────────────────────────── */
+.ticket { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; display: inline-flex; align-items: center; gap: 7px; max-width: 280px; padding: 6px 12px 6px 9px; border-radius: 9px; background: var(--blood); color: #fff; font: 600 .8rem/1.2 var(--body); white-space: nowrap; box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--blood) 80%, transparent), 0 2px 8px color-mix(in srgb, var(--shade) 30%, transparent); will-change: transform, opacity; }
+.ticket span { overflow: hidden; text-overflow: ellipsis; } .ticket svg { flex: none; }
+.ticket.dot { padding: 0; width: 14px; height: 14px; border-radius: 50%; }
+.ticket.ok { background: var(--gilt); box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--gilt) 80%, transparent); }
+.ticket.quiet { background: var(--card); color: var(--bone); border: 1px solid var(--seam); }
+.ping { position: fixed; left: 0; top: 0; z-index: 89; pointer-events: none; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 2px solid var(--blood); will-change: transform, opacity; }
+.ping.ok { border-color: var(--gilt); } .ping.soft { border-color: var(--bone-3); }
+html[data-skin="plain"] .leaving-plain { transition: opacity .3s, transform .3s var(--ease); opacity: .25; transform: scale(.985); }
+
+/* ── hold to confirm: the button fills ───────────────────────────────── */
+html[data-skin="plain"] .hold { padding: .55em 1.1em; border-radius: var(--r-s); }
+html[data-skin="plain"] .hold svg { display: none; }
+html[data-skin="plain"] .hold::after { background: var(--blood); opacity: .32; }
+html[data-skin="plain"] .hold.danger { border-color: var(--blood); }
+html[data-skin="plain"] .hold.sealed { background: var(--gilt); border-color: var(--gilt); color: #fff; }
+
+/* ── Home: the status board stands where the Seal of Miracle does ────── */
+html[data-skin="plain"] .seal-wrap { aspect-ratio: auto; } html[data-skin="plain"] .seal-wrap::before { content: none; }
+.board { padding: 14px 16px 16px; } .board > header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; } .board h4 { margin: 0; font-size: .72rem; text-transform: uppercase; color: var(--bone-3); } .board-grid + h4 { margin: 14px 0 8px; }
+.board-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px; }
+html[data-skin="plain"] .board-tile { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; align-items: center; text-align: left; padding: 7px 10px; background: var(--ash-2); border-color: transparent; }
+html[data-skin="plain"] .board-tile:hover { border-color: var(--seam); background: var(--char); }
+.board-tile i { width: 8px; height: 8px; border-radius: 50%; background: var(--gilt); grid-row: 1 / 3; } .board-tile span { font-weight: 600; font-size: .86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .board-tile small { grid-column: 2; font-size: .72rem; color: var(--bone-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-tile.s-busy i { background: var(--blood); animation: breathe 1.2s infinite; } .board-tile.s-warn i { background: var(--warn); } .board-tile.s-down i { background: var(--danger); } .board-tile.s-unknown i { background: none; border: 1.5px solid var(--bone-4); }
+html[data-skin="plain"] .seal-caption { display: none; }
+html[data-skin="plain"] .towers { border-radius: var(--r); overflow: hidden; } html[data-skin="plain"] .tile i { border-radius: 50%; transform: none; background: var(--gilt); }
+html[data-skin="plain"] .w-warn i { background: var(--warn); } html[data-skin="plain"] .w-down i { background: var(--danger); box-shadow: none; } html[data-skin="plain"] .w-down b { color: var(--danger); } html[data-skin="plain"] .w-unknown i { background: none; }
+
+/* ── the model indicator ─────────────────────────────────────────────── */
+.gauge { position: relative; display: inline-grid; place-items: center; color: var(--bone-3); } .gauge svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; display: block; }
+.gauge .track { opacity: .35; } .gauge .arc { opacity: 0; } .gauge .core { fill: currentColor; stroke: none; opacity: .6; }
+.gauge.busy { color: var(--blood); } .gauge.busy .arc { opacity: 1; transform-origin: 12px 12px; animation: turn .9s linear infinite; } .gauge.busy .core { opacity: 1; }
+.gauge .count { position: absolute; top: -6px; right: -10px; }
+
+/* ── small things each room draws for itself ─────────────────────────── */
+html[data-skin="plain"] .sigil { display: none !important; }
+html[data-skin="plain"] .plain-tag.always { font: 400 .78rem var(--body); color: var(--bone-4); margin-left: .8em; vertical-align: 0; }
+html[data-skin="plain"] .warn { color: var(--warn); }
+html[data-skin="plain"] .count.red { color: #fff; }
+html[data-skin="plain"] .set-nav a b { font: 600 .9rem var(--body); } html[data-skin="plain"] .set-row.changed .set-text label::before { content: '● '; color: var(--blood); }
+
+/* gauges: the plain look's summit and lamp */
+.gauge-track { fill: none; stroke: var(--seam); stroke-width: 4; } .gauge-fill { fill: none; stroke: var(--gilt); stroke-width: 4; stroke-linecap: round; transition: stroke-dasharray .6s var(--ease); }
+.gauge-n { font: 600 9px var(--body) !important; fill: var(--bone) !important; text-transform: none !important; }
+.vg-dial .gauge-track, .vg-dial .gauge-fill { stroke-width: 7; } .vg-dial .gauge-fill { stroke: var(--blood); }
+.dial-light { stroke: none; fill: var(--bone-4); } .dl-ready { fill: var(--gilt); } .dl-work { fill: var(--blood); animation: breathe 1.3s ease-in-out infinite; } .dl-wait { fill: var(--warn); } .dl-off, .dl-rest { fill: none; stroke: var(--bone-4); stroke-width: 2; }
+.vg-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gilt); justify-self: center; align-self: start; margin-top: 7px; }
+.vg-office.off .vg-dot { background: none; border: 1.5px solid var(--bone-4); } .vg-office.running .vg-dot { background: var(--blood); animation: breathe 1.2s infinite; }
+html[data-skin="plain"] .kin { outline: 1px solid color-mix(in srgb, var(--blood) 60%, transparent); outline-offset: 2px; }
+html[data-skin="plain"] .frieze .hill { display: none; }
+html[data-skin="plain"] .struck-bone { --strike: var(--blood); }
+html[data-skin="plain"] .handed, html[data-skin="plain"] button.primary.handed { background: var(--gilt); border-color: var(--gilt); color: #fff; box-shadow: none; transition: background .15s; }
+
+/* ── go-to (g): the rooms as a plain grid ────────────────────────────── */
+html[data-skin="plain"] .compass-rose { display: none; }
+html[data-skin="plain"] .compass { aspect-ratio: auto; width: min(560px, 94vw); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 22px 18px 16px; background: var(--card); border: 1px solid var(--seam); border-radius: 14px; box-shadow: var(--lift); }
+html[data-skin="plain"] .compass-room { position: relative; left: auto; top: auto; width: auto; margin: 0; transform: none; border-radius: var(--r-s); background: var(--ash-2); border-color: transparent; padding: 14px 4px 10px; }
+html[data-skin="plain"] .compass-room:hover, html[data-skin="plain"] .compass-room.on { border-color: var(--blood); color: var(--bone); }
+html[data-skin="plain"] .compass-room b { font: 600 .8rem var(--body); } html[data-skin="plain"] .compass-room small { display: none; }
+html[data-skin="plain"] :is(.compass-room, .compass-foot) kbd { color: var(--blood); border-color: var(--seam); background: var(--card); }
+html[data-skin="plain"] .compass-foot { position: static; grid-column: 1 / -1; justify-content: flex-start; margin-top: 2px; } html[data-skin="plain"] .compass-foot a { border-radius: var(--r-s); background: none; } html[data-skin="plain"] .compass-foot b { font: 600 .8rem var(--body); }
+@media (max-width: 520px) { html[data-skin="plain"] .compass { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* no illuminated initials */
+html[data-skin="plain"] .feed-text::first-letter { color: inherit; font: inherit; }
+html[data-skin="plain"] .md.page > p:first-of-type::first-letter, html[data-skin="plain"] .prose .md > p:first-of-type::first-letter { color: inherit; font: inherit; float: none; padding: 0; }
+html[data-skin="plain"] .md.page, html[data-skin="plain"] textarea.page { font-family: var(--body); }
+html[data-skin="plain"] .compass-foot a:last-child small { display: none; }
+/* render check: a failure is a danger, not the accent */
+html[data-skin="plain"] .viewer header .check-tab.bad { color: var(--danger); border-color: var(--danger); }
+html[data-skin="plain"] .viewer header .check-tab.ok { color: var(--gilt); }
+html[data-skin="plain"] .check-problems li::marker { color: var(--danger); }
+html[data-skin="plain"] .icon-card .check-bad { color: var(--danger); }
+html[data-skin="plain"] .viewer header .share-tab.open, html[data-skin="plain"] .icon-card .shared-out { color: var(--warn); border-color: var(--warn); }
+html[data-skin="plain"] .share-link code { border-color: var(--seam); background: var(--field); border-radius: var(--r-s); }
+html[data-skin="plain"] .subs.share .share-fail { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 8%, transparent); border-radius: 0 var(--r-s) var(--r-s) 0; }
+html[data-skin="plain"] .share-link.pending code { background: none; border-style: dashed; } html[data-skin="plain"] .share-pulse { background: var(--warn); }
+html[data-skin="plain"] .share-own .share-wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 8%, transparent); border-radius: 0 var(--r-s) var(--r-s) 0; }
+html[data-skin="plain"] .capture .chip.today { margin: 0 6px 0 0; }
+/* errand reports: a doubt is a warning and a failure a danger, never the accent */
+html[data-skin="plain"] { --bad: var(--danger); --heed: var(--warn); }
+html[data-skin="plain"] .reader li em, html[data-skin="plain"] .replay li em, html[data-skin="plain"] .replay-why > span { font: 600 .66rem var(--body); letter-spacing: .04em; }
+html[data-skin="plain"] .reader, html[data-skin="plain"] .progress-blocked, html[data-skin="plain"] .seal-shot, html[data-skin="plain"] .term-host { border-radius: var(--r-s); } html[data-skin="plain"] .reader { border-radius: 0; }
+html[data-skin="plain"] .progress-bar i { border-radius: 99px; background: linear-gradient(90deg, var(--blood) calc(var(--f) * 100%), var(--char) 0); } html[data-skin="plain"] .progress-doing i.on { background: var(--blood); }
+html[data-skin="plain"] .delta header b, html[data-skin="plain"] .delta-ops li em { font: 600 .7rem var(--body); letter-spacing: .03em; } html[data-skin="plain"] .delta.proposed { border-radius: var(--r-s); }
+html[data-skin="plain"] .cost-facts dt, html[data-skin="plain"] .cost-table th, html[data-skin="plain"] .fold-into label span { font: 600 .7rem var(--body); letter-spacing: .03em; }
+html[data-skin="plain"] .cost-bars i { background: var(--blood); border-radius: 3px 3px 0 0; opacity: .8; } html[data-skin="plain"] .cost-bars li:hover i { opacity: 1; background: var(--blood); }
+html[data-skin="plain"] .spend-bar i { border-radius: 99px; background: linear-gradient(90deg, var(--blood) calc(var(--f) * 100%), var(--char) 0); } html[data-skin="plain"] .vg-draft, html[data-skin="plain"] .vg-draft-diff pre { border-radius: var(--r-s); }
+
+/* ── signs ── */
+html[data-skin="plain"] .signbook { border-radius: 14px; outline: 0; box-shadow: var(--lift); } html[data-skin="plain"] .signbook li { border-radius: var(--r-s); } html[data-skin="plain"] .signbook li b { font: 600 .66rem var(--body); text-transform: none; }
+html[data-skin="plain"] .signbook li.on { color: var(--gilt); background: color-mix(in srgb, var(--gilt) 12%, transparent); } html[data-skin="plain"] .signs-grid .sign-glyph { color: var(--blood); } html[data-skin="plain"] .signs-grid b { font: 600 .92rem var(--body); }
+
+/* ── docked side panel (Pulse & instruments) ── */
+html[data-skin="plain"] .studio-bezel { outline: 0; border-color: var(--seam); border-radius: var(--r); background: var(--card); box-shadow: var(--lift); padding: 0; }
+html[data-skin="plain"] .studio-bezel::before, html[data-skin="plain"] .studio-bezel::after { content: none; }
+html[data-skin="plain"] .studio-frame { border: 0; border-radius: var(--r); }
+html[data-skin="plain"] .studio-mark { border-radius: var(--r-s); border-color: var(--seam); background: var(--card); color: var(--blood); }
+html[data-skin="plain"] .studio-eyebrow { font: 600 .66rem var(--body); letter-spacing: .04em !important; }
+html[data-skin="plain"] .studio-titles b { font: 650 .98rem var(--body); }
+html[data-skin="plain"] .studio-chip .studio-tag { font-family: var(--body); font-weight: 600; color: var(--blood); }
+
+/* Model sources: flat boxes, no stripe on the test reply, ordinary labels */
+html[data-skin="plain"] .src-reply { border-left: 0; border-radius: var(--r-s); padding-left: 12px; } html[data-skin="plain"] .src-reply q { font-style: normal; }
+html[data-skin="plain"] .src-form { border-radius: var(--r-s); background: color-mix(in srgb, var(--bone) 3%, transparent); }
+html[data-skin="plain"] .src-form label > span, html[data-skin="plain"] .src-tag { letter-spacing: 0; }
+html[data-skin="plain"] .src-none h3 { font-size: 1.15rem; }

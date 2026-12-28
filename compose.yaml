@@ -1,0 +1,25 @@
+# Miracle with Docker:   docker compose up -d --build
+# Setup code:            docker compose exec miracle miracle setup-code
+services:
+  miracle:
+    build: .
+    image: miracle
+    restart: unless-stopped
+    init: true
+    ports:
+      # This computer only. See docs/INSTALL.md before letting other devices in.
+      - "127.0.0.1:7440:7440"
+    volumes:
+      - miracle-data:/data
+      # A folder of code you want Miracle to work on (it must be writable by user id 1000):
+      # - ${HOME}/code:/code
+    extra_hosts:
+      # Lets the container reach model servers on the computer it runs on (needed on Linux).
+      - "host.docker.internal:host-gateway"
+    # A model source can be given here, or added in Miracle under Settings, Model sources.
+    # environment:
+    #   OPENAI_BASE_URL: http://host.docker.internal:11434/v1   # Ollama on this computer
+    #   OPENAI_API_KEY: ""                                      # for online services
+
+volumes:
+  miracle-data:

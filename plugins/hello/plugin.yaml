@@ -1,0 +1,8 @@
+id: hello
+name: Hello
+description: Reference tier-2 MCP plugin
+tier: 2
+mcp:
+  command: node
+  args: [server.mjs]
+  env: {}

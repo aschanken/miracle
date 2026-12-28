@@ -1,0 +1,102 @@
+/* Orison at a desk: the navigator (Desk.tsx). Shelves, the list, and the prayer rope they fold into.
+   A phone never loads these rules into view: the desk is only drawn above 860px. */
+.split.orison.desk { grid-template-columns: auto minmax(0, 1fr); }
+.navigator { position: relative; display: flex; flex-direction: column; min-width: 0; height: 100%; border-right: 1px solid var(--seam); overflow: hidden; transition: width .24s var(--ease); }
+.desk.resizing { user-select: none; cursor: col-resize; } .desk.resizing .navigator { transition: none; }
+.navigator .page-head { flex: none; padding: 20px 12px 0 18px; margin-bottom: 14px; gap: 10px; } .navigator .page-head h1 { font-size: 1.5rem; white-space: nowrap; } .navigator .page-head > .icon { flex: none; }
+.navigator .page-head .icon-btn { flex: none; } .navigator .nav-fold { color: var(--bone-3); }
+.nav-cols { flex: 1; min-height: 0; display: flex; }
+.nav-grip { position: absolute; top: 0; right: 0; width: 6px; height: 100%; cursor: col-resize; z-index: 5; } .nav-grip:hover, .desk.resizing .nav-grip { background: linear-gradient(90deg, transparent 60%, var(--ember)); }
+
+.desk button.bare, .desk button.bare:hover:not(:disabled) { background: none; border: 0; border-radius: 0; padding: 0; letter-spacing: 0; font-weight: inherit; box-shadow: none; transform: none; }
+
+/* ── the shelves ─────────────────────────────────────────────────────── */
+.nav-shelf { width: 196px; flex: none; overflow-y: auto; padding: 0 6px 30px 10px; border-right: 1px dashed var(--seam); scrollbar-width: thin; animation: shelf-in .22s var(--ease); }
+@keyframes shelf-in { from { opacity: 0; transform: translateX(-10px); } }
+.spots, .spots ul { list-style: none; margin: 0; padding: 0; }
+.spot { display: flex; align-items: center; gap: 2px; height: 28px; padding: 0 4px 0 8px; border-radius: 3px; color: var(--bone-2); position: relative; }
+.spot:hover { background: color-mix(in srgb, var(--bone) 5%, transparent); color: var(--bone); }
+.spot.on { background: color-mix(in srgb, var(--blood) 16%, transparent); color: var(--bright); box-shadow: inset 2px 0 var(--ember); }
+.spot.over { background: color-mix(in srgb, var(--ember) 18%, transparent); outline: 1px dashed var(--ember); outline-offset: -1px; color: var(--bright); }
+.desk .spot button.pl-main { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; text-align: left; color: inherit; font-size: .88rem; cursor: pointer; }
+.spot .pl-main .icon { flex: none; color: var(--bone-3); } .spot.on .pl-main .icon { color: var(--ember); }
+.spot .pl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spot > em { font: 500 .66rem var(--mono); font-style: normal; color: var(--bone-4); padding: 0 4px; flex: none; } .spot > em.due { color: var(--ember); }
+.spot .tw, .shelf-head .tw { width: 14px; height: 20px; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--bone-4); } .desk button.tw { transform: rotate(-90deg); transition: transform .15s var(--ease); cursor: pointer; } .desk button.tw.open { transform: none; } .desk button.tw:hover { color: var(--bone); }
+.desk .spot button.pl-more { display: none; padding: 0 3px; color: var(--bone-3); height: 100%; cursor: pointer; } .desk .spot button.pl-more:hover { color: var(--bone); }
+.spot:hover .pl-more, .spot:focus-within .pl-more { display: inline-flex; align-items: center; } .spot.book:hover > em, .spot.tag:hover > em, .spot.book:focus-within > em, .spot.tag:focus-within > em { display: none; }
+.spot .hash { width: 14px; flex: none; text-align: center; font: 500 .82rem var(--mono); color: var(--bone-4); } .spot.on .hash { color: var(--ember); }
+.spot.kind .knot { width: 12px; height: 12px; margin: 0 1px; flex: none; } .spot.kind .knot::after { inset: 2px; }
+.spot.kind.on { background: color-mix(in srgb, var(--bone) 9%, transparent); box-shadow: inset 2px 0 var(--bone-2); }
+.spot.book[draggable='true'] { cursor: grab; }
+.shelf-head { display: flex; align-items: center; gap: 2px; padding: 16px 4px 4px 8px; } .over-head .shelf-head { outline: 1px dashed var(--ember); }
+.shelf-head small { flex: 1; font: 500 .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--bone-4); cursor: pointer; }
+.desk button.shelf-add { color: var(--bone-3); padding: 2px 4px; cursor: pointer; } .desk button.shelf-add:hover { color: var(--ember); }
+.desk button.shelf-clear { font: 500 .62rem var(--mono); color: var(--ember); padding: 0 4px; cursor: pointer; }
+.shelf-none { font-size: .78rem; line-height: 1.45; color: var(--bone-4); font-style: italic; padding: 2px 8px 4px 24px; } .shelf-none b { font-style: normal; color: var(--bone-3); }
+.desk button.linkish { color: var(--bone-2); text-decoration: underline; cursor: pointer; font: inherit; display: inline; }
+.spots.put-away { margin-top: 16px; padding-top: 8px; border-top: 1px dashed var(--seam); }
+.nav-shelf.dragging .spot.book, .nav-shelf.dragging .put-away .spot { outline: 1px dotted color-mix(in srgb, var(--bone-3) 60%, transparent); outline-offset: -1px; }
+.nav-naming { flex: 1; min-width: 0; height: 22px; padding: 0 .4em; font-size: .86rem; margin-left: 6px; }
+
+/* ── the list ────────────────────────────────────────────────────────── */
+.nav-list { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
+.nav-list > .rows { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 60px; }
+.nav-list .note-search { margin: 0 12px 8px 14px; } .nav-list .capture { margin: 0 12px 6px 14px; gap: 9px; }
+.trail { display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 2px 8px 5px 14px; border-bottom: 1px solid color-mix(in srgb, var(--seam) 55%, transparent); }
+.trail .trail-shelves { padding: .25em; margin-left: -5px; color: var(--bone-3); }
+.crumbs { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-size: .86rem; } .crumbs > b { font-weight: 600; }
+.crumbs i { color: var(--bone-4); font-style: normal; margin-right: 6px; }
+.desk .crumbs button.bare { color: var(--bone-3); cursor: pointer; } .desk .crumbs button.bare:hover { color: var(--bone); } .desk .crumbs button.here { color: var(--bone); font-weight: 600; }
+.desk .crumbs button.facet, .desk .crumbs button.facet:hover:not(:disabled) { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--seam); border-radius: 99px; padding: 0 .55em; font-size: .74rem; color: var(--bone-2); line-height: 1.6; }
+.desk .crumbs button.facet:hover:not(:disabled) { border-color: var(--ember); color: var(--bone); } .facet .knot { width: 9px; height: 9px; } .facet .knot::after { inset: 1.5px; } .facet .icon { color: var(--bone-4); }
+.trail-count { font: 500 .66rem var(--mono); font-style: normal; color: var(--bone-4); }
+.trail .trail-view { font-size: .74rem; padding: .15em .45em; gap: 4px; color: var(--bone-3); white-space: nowrap; }
+.nav-list .rope::before { left: 21px; }
+.nav-list .row { padding: 9px 12px 9px 14px; gap: 10px; user-select: none; }
+.nrow { position: relative; }
+.desk button.bead { position: absolute; left: 7px; top: 8px; width: 29px; height: 25px; z-index: 2; display: flex; align-items: center; justify-content: center; color: transparent; cursor: pointer; }
+.bead::before { content: ''; position: absolute; width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid transparent; transition: background .12s, border-color .12s; } .bead .icon { position: relative; }
+.desk button.bead:hover { color: var(--bone-2); } .bead:hover::before { border-color: var(--bone-2); background: var(--void); }
+.desk .nrow.sel button.bead { color: var(--void); } .nrow.sel .bead::before { background: var(--bone); border-color: var(--bone); }
+.nrow.sel .row { background: color-mix(in srgb, var(--bone) 7%, transparent); }
+.rows.dense .row { padding-top: 5px; padding-bottom: 5px; } .rows.dense .bead { top: 4px; } .rows.dense .row b { font-weight: 500; }
+.stretch { padding: 12px 14px 3px 38px; } .stretch small { font: 500 .6rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--bone-4); }
+.rows > li.stretch { animation: none; }
+.bulk { position: absolute; left: 10px; right: 10px; bottom: 12px; z-index: 4; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 1px; padding: 5px 5px 5px 12px; background: var(--pitch); border: 1px solid var(--bone-4); border-radius: 3px; box-shadow: 0 12px 34px color-mix(in srgb, var(--shade) 65%, transparent); animation: rise .16s var(--ease); }
+.bulk b { flex: 1 0 auto; font-size: .82rem; white-space: nowrap; } .bulk button { flex: none; font-size: .8rem; padding: .3em .4em; gap: 4px; white-space: nowrap; }
+
+/* ── menus ───────────────────────────────────────────────────────────── */
+.nav-pop { position: fixed; z-index: 92; min-width: 214px; max-width: 300px; display: flex; flex-direction: column; padding: 5px; background: var(--pitch); border: 1px solid var(--seam); border-radius: 3px; box-shadow: 0 14px 40px color-mix(in srgb, var(--shade) 60%, transparent); animation: rise .12s var(--ease); }
+.nav-pop button, .nav-pop button:hover:not(:disabled) { display: flex; align-items: center; gap: 9px; width: 100%; border: 0; background: none; box-shadow: none; text-align: left; padding: .45em .7em; border-radius: 2px; color: var(--bone-2); font-size: .88rem; font-weight: inherit; letter-spacing: 0; }
+.nav-pop button:hover:not(:disabled), .nav-pop button:focus-visible { background: color-mix(in srgb, var(--bone) 8%, transparent); color: var(--bone); }
+.nav-pop button.danger, .nav-pop button.danger:hover:not(:disabled) { color: var(--ember); } .nav-pop button .icon { flex: none; color: var(--bone-3); } .nav-pop button.danger .icon { color: var(--ember); }
+.nav-pop hr { width: 100%; border: 0; border-top: 1px dashed var(--seam); margin: 4px 0; }
+.nav-pop .pop-title { font: 500 .62rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--bone-4); padding: 5px 9px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-pop .no-icon { width: 14px; flex: none; }
+.nav-choose input { width: 100%; margin: 2px 0 5px; padding: .35em .6em; font-size: .88rem; }
+.nav-choose-list { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; } .nav-choose-list em { margin-left: auto; color: var(--bone-4); font-size: .74rem; font-style: normal; } .nav-choose-list small { padding: 6px 9px; color: var(--bone-4); font-style: italic; }
+.nav-choose-list button.fresh { color: var(--bone); border-top: 1px dashed var(--seam); border-radius: 0; margin-top: 3px; }
+
+/* ── folded away: the prayer rope ────────────────────────────────────── */
+.rope-spine { width: 46px; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 16px 0 10px; animation: shelf-in .22s var(--ease); }
+.rope-spine .icon-btn { padding: .35em; } .rope-spine .spine-open { margin-bottom: 4px; }
+.beads { list-style: none; margin: 8px 0 0; padding: 4px 0 8px; flex: 1; min-height: 0; width: 100%; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; align-items: center; } .beads::-webkit-scrollbar { display: none; }
+.beads li { position: relative; padding: 2px 0; } .beads li::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed var(--seam); } .beads li.gap { padding-top: 14px; }
+.beads a { position: relative; z-index: 1; display: flex; padding: 3px 12px; transition: transform .14s var(--ease); } .beads a .knot { width: 13px; height: 13px; } .beads a .knot::after { inset: 2.5px; }
+.beads a:hover, .beads a:focus-visible { transform: scale(1.35); outline: none; }
+.beads a.on .knot { border-color: var(--ember); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ember) 28%, transparent); } .beads a.on .knot::after { background: var(--blood); }
+.spine-count { font: 500 .62rem var(--mono); color: var(--bone-4); }
+.rope-tip { position: fixed; z-index: 92; transform: translateY(-50%); max-width: 340px; display: flex; flex-direction: column; padding: 5px 11px 6px; background: var(--pitch); border: 1px solid var(--seam); border-left: 2px solid var(--ember); box-shadow: 0 10px 30px color-mix(in srgb, var(--shade) 60%, transparent); pointer-events: none; animation: rise .1s var(--ease); }
+.rope-tip b { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .rope-tip small { font: 500 .64rem var(--mono); color: var(--bone-4); }
+/* With the navigator folded the page may run wider. */
+.desk.fold-rope .editor :is(textarea.page, .md.page, .purpose, .note-meta, .toolbar, .note-foot, .remind-panel, .busy-line, .recordings, .shared-line, .share-panel, .hunch) { max-width: min(104ch, 100%); }
+
+/* ── the plain look ──────────────────────────────────────────────────── */
+html[data-skin="plain"] .desk button.bare, html[data-skin="plain"] .desk button.bare:hover:not(:disabled) { background: none; border: 0; box-shadow: none; }
+html[data-skin="plain"] .desk .crumbs button.facet, html[data-skin="plain"] .desk .crumbs button.facet:hover:not(:disabled) { border: 1px solid var(--seam); border-radius: 99px; }
+html[data-skin="plain"] .spot { border-radius: var(--r-s); } html[data-skin="plain"] .spot.on { box-shadow: none; background: color-mix(in srgb, var(--blood) 14%, transparent); }
+html[data-skin="plain"] .nav-pop, html[data-skin="plain"] .bulk, html[data-skin="plain"] .rope-tip { border-radius: var(--r); background: var(--card); } html[data-skin="plain"] .nav-pop button, html[data-skin="plain"] .nav-pop button:hover:not(:disabled) { background: none; border: 0; } html[data-skin="plain"] .nav-pop button:hover:not(:disabled) { background: color-mix(in srgb, var(--bone) 8%, transparent); }
+html[data-skin="plain"] .nav-shelf { border-right-style: solid; }
+
+@media print { .navigator { display: none !important; } }

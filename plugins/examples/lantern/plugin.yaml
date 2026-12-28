@@ -1,0 +1,23 @@
+id: lantern
+name: Lantern
+description: Lantern service link and health watchtower. Set its address in Settings.
+tier: 1
+rail:
+  label: Lantern
+  glyph: activity
+settings:
+  - key: url
+    label: Health check URL
+    description: Full URL Miracle checks to see if Lantern is up. Leave blank to keep it off.
+    type: string
+    default: ""
+  - key: adminUrl
+    label: Admin URL
+    description: Address of Lantern's admin page, kept here for reference.
+    type: string
+    default: ""
+watch:
+  - id: lantern
+    label: Lantern
+    url: "${settings.url}"
+    group: plugins

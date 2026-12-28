@@ -1,0 +1,113 @@
+/* What a new install shows: the first-run walk (views/FirstRun.tsx) and the agents of Settings (views/Agents.tsx).
+   Written with the theme's tokens, so both looks wear it; the few places the plain look differs are at the end. */
+
+/* ── the first-run walk ──────────────────────────────────────────────── */
+.firstrun { position: fixed; inset: 0; z-index: 58; display: grid; place-items: center; padding: 28px; background: color-mix(in srgb, var(--void) 90%, transparent); backdrop-filter: blur(7px); outline: 0; animation: fade-in .2s var(--ease, ease); }
+.fr-panel { width: min(1000px, 100%); height: min(740px, 100%); display: grid; grid-template-columns: 236px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); background: var(--pitch); box-shadow: 0 30px 90px var(--shade); }
+.fr-side { display: flex; flex-direction: column; gap: 22px; padding: 30px 16px 18px 20px; border-right: 1px solid var(--seam); background: color-mix(in srgb, var(--void) 55%, var(--pitch)); min-height: 0; }
+.fr-brand h2 { font-size: 1.5rem; line-height: 1.1; } .fr-brand p { margin: 8px 0 0; color: var(--bone-3); font-size: .88rem; }
+.fr-steps { list-style: none; margin: 0 0 0 -8px; padding: 0; display: grid; gap: 2px; }
+.fr-steps button { width: 100%; display: flex; align-items: flex-start; gap: 12px; padding: 9px 8px; border: 0; background: none; text-align: left; white-space: normal; color: var(--bone-3); border-radius: 3px; }
+.fr-steps button:hover { background: color-mix(in srgb, var(--bone) 5%, transparent); color: var(--bone); }
+.fr-steps i { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--bone-4); border-radius: 50%; font: 500 .76rem/1 var(--label); font-style: normal; color: var(--bone-3); margin-top: 1px; }
+.fr-steps span { display: grid; gap: 1px; min-width: 0; } .fr-steps b { font-weight: 600; font-size: .95rem; } .fr-steps small { color: var(--bone-4); font-size: .78rem; line-height: 1.3; }
+.fr-steps .on button { color: var(--bone); } .fr-steps .on i { background: var(--blood); border-color: var(--blood); color: var(--on-blood); }
+.fr-steps .done i { border-color: var(--gilt); color: var(--gilt); } .fr-steps .done i .icon { stroke-width: 2.4; }
+.fr-close { margin-top: auto; align-self: flex-start; color: var(--bone-3); }
+.fr-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.fr-head { position: relative; padding: 30px 34px 4px; }
+.fr-head h3 { font-size: 1.55rem; line-height: 1.15; } .fr-head p { margin: 8px 0 0; color: var(--bone-2); max-width: 64ch; }
+.fr-count { display: none; font: 500 .74rem var(--label); letter-spacing: .08em; color: var(--bone-4); margin-bottom: 6px; }
+.fr-x { display: none; position: absolute; top: 12px; right: 12px; }
+.fr-body { overflow: auto; overscroll-behavior: contain; padding: 18px 34px 26px; display: flex; flex-direction: column; gap: 14px; }
+.fr-body > * { flex: none; }
+.fr-foot { display: flex; align-items: center; gap: 8px; padding: 14px 34px; border-top: 1px solid var(--seam); } .fr-foot .spacer { flex: 1; }
+.fr-say { margin: 0; color: var(--bone-3); font-size: .9rem; max-width: 72ch; } .fr-say b { color: var(--bone); font-weight: 600; } .fr-say button.link { color: var(--ember); }
+.fr-lead { margin: 0; color: var(--bone); font-size: 1.02rem; max-width: 68ch; }
+.fr-none { padding: 18px 22px; } .fr-none b { font-weight: 600; } .fr-none p { margin: 6px 0 0; color: var(--bone-2); max-width: 64ch; }
+.fr-body .looks { margin-bottom: 0; }
+.fr-body .agent-list.plaque { padding: 2px 22px; }
+
+.fr-which { padding: 16px 22px 18px; display: grid; gap: 12px; }
+.fr-which h4 { margin: 0; }
+.fr-which label { display: grid; gap: 4px; min-width: 0; align-content: start; } .fr-which label > span { font: 500 .74rem var(--label); letter-spacing: .06em; color: var(--bone-3); }
+.fr-which select { width: 100%; min-width: 0; } .fr-which label small { color: var(--bone-4); font-size: .8rem; }
+.fr-one { max-width: 440px; } .fr-four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+
+.fr-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.fr-ways section { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.fr-ways h4 { margin: 0; display: flex; align-items: center; gap: 10px; font: 600 1.02rem var(--body); letter-spacing: 0; color: var(--bone); text-transform: none; }
+.fr-ways p { margin: 0; color: var(--bone-2); font-size: .93rem; } .fr-ways ol { margin: 0; padding-left: 1.25em; color: var(--bone-2); font-size: .93rem; display: grid; gap: 4px; }
+.fr-ways code { white-space: nowrap; } .fr-ways a { color: var(--ember); font-size: .9rem; text-underline-offset: 3px; } .fr-ways p + a, .fr-ways ol + a { margin-top: auto; padding-top: 6px; }
+
+/* ── agents ──────────────────────────────────────────────────────────── */
+.agents { padding: 4px 22px 8px; } .agent-default { border-bottom: 1px solid color-mix(in srgb, var(--seam) 55%, transparent) !important; }
+.agent-default select { width: 100%; min-width: 0; }
+.agent-h { margin: 18px 0 0; font: 500 .74rem var(--label); letter-spacing: .08em; color: var(--bone-3); }
+.agent-list { list-style: none; margin: 0; padding: 0; }
+.agent { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: start; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, var(--seam) 55%, transparent); }
+.agent-list > .agent:last-child { border-bottom: 0; }
+.agent-what { display: grid; gap: 4px; min-width: 0; justify-items: start; }
+.agent-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .agent-name b { font-size: 1.04rem; font-weight: 600; margin-right: 2px; }
+.agent-what small { color: var(--bone-3); font-size: .86rem; } .agent-what small span { color: var(--bone-4); }
+.agent.absent .agent-name b { color: var(--bone-3); }
+.agent-cmd { font: 400 .8rem var(--mono); color: var(--bone-3); background: none; padding: 0; overflow-wrap: anywhere; }
+.agent-model { display: flex; align-items: center; gap: 10px; margin-top: 4px; } .agent-model span { font: 500 .74rem var(--label); letter-spacing: .06em; color: var(--bone-3); }
+.agent-model input { width: min(280px, 60vw); padding: .25em .55em; font: 400 .84rem var(--mono); }
+.agent-acts { display: flex; align-items: center; gap: 2px; } .agent-acts .switch { margin-left: 8px; } .agent-acts button.red { color: var(--ember); } .agent-acts button { white-space: nowrap; }
+.agent > form { grid-column: 1 / -1; }
+.agent-away { border-top: 1px solid color-mix(in srgb, var(--seam) 55%, transparent); }
+.agent-away > summary { padding: 13px 0; font: 500 .92rem var(--body); letter-spacing: 0; color: var(--bone-2); } .agent-away > summary span { margin-left: 6px; color: var(--bone-4); font-size: .84rem; }
+.agent-away .agent-list { border-top: 1px solid color-mix(in srgb, var(--seam) 55%, transparent); }
+.agent-away .agent-say { margin: 10px 0 12px; }
+.agent-say { margin: 0 0 14px; color: var(--bone-3); font-size: .9rem; max-width: 74ch; }
+.agent-foot { margin-top: 16px; }
+.agent-add { padding: 18px 22px; }
+.agent-tabs { display: inline-flex; } .agent-tabs + div { margin-top: 16px; animation: rise .18s var(--ease, ease); }
+.agent-form label small, .src-form label small { color: var(--bone-4); font-size: .8rem; }
+.reg-find { margin: 0 0 4px; padding: 3px 12px 3px 12px; } .reg-find input { font-size: 1rem; } .reg-find small { color: var(--bone-4); font-size: .8rem; white-space: nowrap; }
+.reg-list { list-style: none; margin: 0; padding: 0; }
+.reg-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; align-items: center; padding: 13px 0; border-bottom: 1px solid color-mix(in srgb, var(--seam) 55%, transparent); } .reg-list li:last-child { border-bottom: 0; }
+.reg-what { display: grid; gap: 3px; min-width: 0; } .reg-what p { margin: 0; color: var(--bone-2); font-size: .92rem; max-width: 72ch; overflow-wrap: anywhere; }
+.reg-what small { display: flex; flex-wrap: wrap; gap: 2px 16px; color: var(--bone-4); font-size: .82rem; } .reg-what small a { color: var(--ember); text-underline-offset: 3px; }
+.reg-ver { font: 400 .76rem var(--mono); color: var(--bone-4); }
+.reg-done { display: inline-flex; align-items: center; gap: 5px; color: var(--gilt); font-size: .86rem; white-space: nowrap; }
+
+/* ── a copy the installer made: how it is updated ────────────────────── */
+.svc-installed { padding: 13px 16px; border: 1px solid var(--seam); background: color-mix(in srgb, var(--bone) 3%, transparent); }
+.svc-installed b { font-weight: 600; } .svc-installed p { margin: 5px 0 0; color: var(--bone-2); font-size: .93rem; }
+
+/* ── the plain look ──────────────────────────────────────────────────── */
+html[data-skin="plain"] .fr-panel { overflow: hidden; box-shadow: var(--float); }
+html[data-skin="plain"] .fr-side { background: var(--void); }
+html[data-skin="plain"] .fr-brand h2, html[data-skin="plain"] .fr-head h3 { font-family: var(--head); font-weight: 600; letter-spacing: -.015em !important; }
+html[data-skin="plain"] .fr-head h3 { font-size: 1.6rem; } html[data-skin="plain"] .fr-brand h2 { font-size: 1.45rem; }
+html[data-skin="plain"] .fr-steps button { border-radius: var(--r-s); }
+html[data-skin="plain"] .svc-installed { border-radius: var(--r-s); }
+html[data-skin="plain"] .reg-find { border-radius: var(--r-s); border-color: var(--seam); }
+html[data-skin="plain"] .agent-tabs { border-radius: var(--r-s); overflow: hidden; }
+
+@media (max-width: 760px) {
+  .firstrun { padding: 0; backdrop-filter: none; background: var(--pitch); }
+  .fr-panel { width: 100%; height: 100%; grid-template-columns: minmax(0, 1fr); border: 0; outline: 0; border-radius: 0 !important; box-shadow: none !important; }
+  .fr-panel::before, .fr-panel::after { content: none; }
+  .fr-side { display: none; }
+  .fr-count { display: block; } .fr-x { display: inline-flex; }
+  .fr-head { padding: calc(18px + env(safe-area-inset-top)) 52px 2px 18px; } .fr-head h3 { font-size: 1.3rem; }
+  .fr-body { padding: 14px 18px 20px; }
+  .fr-foot { padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); } .fr-foot button { min-height: 42px; }
+  .fr-four, .fr-ways { grid-template-columns: minmax(0, 1fr); }
+  .fr-ways code { white-space: normal; overflow-wrap: anywhere; }
+  .agents, .agent-add { padding-left: 16px; padding-right: 16px; }
+  .agent-acts { flex-wrap: wrap; justify-content: flex-end; }
+  .reg-list li { grid-template-columns: minmax(0, 1fr); } .reg-list li > button, .reg-done { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { .firstrun, .agent-tabs + div { animation: none; } }
+.agent-tabs button.on:hover { background: var(--bone); color: var(--void); }
+html[data-skin="plain"] .agent-tabs button { text-transform: none; font-size: .86rem; letter-spacing: 0 !important; padding: .5em 1.1em; }
+html[data-skin="plain"] .fr-ways h4 { font: 600 1.02rem var(--body); color: var(--bone); }
+html[data-skin="plain"] .agent-tabs button.on, html[data-skin="plain"] .agent-tabs button.on:hover { background: var(--iris); color: var(--bone) !important; font-weight: 600; }
+@media (max-width: 760px) {
+  .agent:has(.agent-acts .ghost) { grid-template-columns: minmax(0, 1fr); }
+  .agent:has(.agent-acts .ghost) .agent-acts { justify-content: flex-start; margin-left: -.6em; } .agent:has(.agent-acts .ghost) .agent-acts .switch { margin-left: auto; }
+}

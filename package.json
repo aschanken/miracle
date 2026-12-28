@@ -1,0 +1,51 @@
+{
+  "name": "miracle",
+  "version": "0.1.0",
+  "description": "Miracle: a self-hosted personal infrastructure hub. Thin core, every feature a plugin.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "miracle": "bin/miracle.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n hub,web -c red,white \"MIRACLE_DEV=1 tsx watch server/index.ts\" \"vite --config web/vite.config.ts\"",
+    "build": "vite build --config web/vite.config.ts",
+    "start": "tsx server/index.ts",
+    "seed": "tsx scripts/seed.ts",
+    "agent-login": "tsx scripts/agent-login.ts",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^2.15.0",
+    "@hono/node-server": "^1.13.7",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "hono": "^4.6.14",
+    "tsx": "^4.19.2",
+    "yaml": "^2.6.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/cormorant-unicase": "^5.3.1",
+    "@fontsource/spectral": "^5.3.1",
+    "@fontsource/spectral-sc": "^5.3.1",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "concurrently": "^9.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "zustand": "^5.0.2"
+  }
+}

@@ -1,0 +1,12 @@
+# Secret scanning (gitleaks). The default rules, minus the test files that hold made-up
+# keys on purpose to prove Miracle hides them.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake secrets used by redaction tests"
+paths = [
+  '''^test/library-redact\.test\.ts$''',
+  '''^test/atlas\.test\.ts$''',
+  '''^test/atlas-reading\.test\.ts$''',
+]

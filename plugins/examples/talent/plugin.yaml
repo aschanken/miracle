@@ -1,0 +1,33 @@
+id: talent
+name: Talent
+description: Local inference harness, VRAM, doctor verdict, and llama.cpp control (example template — copy to plugins/local/talent/)
+tier: 3
+panel: /plugins/talent/panel/
+rail:
+  label: Talent
+  glyph: flame
+settings:
+  - key: url
+    label: Talent address
+    description: Where Talent answers on this machine.
+    type: string
+    default: "http://TALENT_HOST:7420"
+mcp:
+  command: node
+  args: [server.mjs]
+  env:
+    TALENT_URL: "${settings.url}"
+watch:
+  - id: talent
+    label: Talent
+    url: "${settings.url}/api/health"
+    group: plugins
+secrets:
+  - name: TALENT_TOKEN
+    required: false
+    description: Optional bearer token if Talent sits behind an auth proxy.
+gated:
+  - load_model
+  - stop
+  - restart
+  - fit_context

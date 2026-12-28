@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Talent</title>
+<style>
+  :root {
+    --bg: #0a0908;
+    --bone: #efe6d2;
+    --dim: #a89e8b;
+    --rule: #2e2a25;
+    --red: #b3261e;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; border-radius: 0; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--bone);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.45;
+    color-scheme: dark;
+    scrollbar-color: #3a342e var(--bg);
+  }
+  body { padding: 16px 18px 24px; max-width: 980px; margin: 0 auto; }
+  h1, h2, h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .head-left { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .head h1 { font-size: 24px; }
+  .phase {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 2px 7px;
+    border: 1px solid var(--rule);
+    color: var(--dim);
+  }
+  .phase.ready { border-color: var(--bone); color: var(--bone); }
+  .phase.warn { border-color: var(--red); color: var(--bone); }
+  .phase.down { border-color: var(--red); background: var(--red); color: var(--bone); }
+  .head-right { display: flex; align-items: center; gap: 10px; color: var(--dim); font-size: 11px; }
+
+  .banner {
+    margin-top: 12px;
+    padding: 8px 10px;
+    border: 1px solid var(--rule);
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .banner.show { display: flex; }
+  .banner.err { border-color: var(--red); color: var(--bone); }
+  .banner.err b { color: var(--red); }
+  .banner.confirm { border-color: var(--red); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    border-bottom: 1px solid var(--rule);
+  }
+  .cell {
+    padding: 12px 12px 12px 0;
+    border-right: 1px solid var(--rule);
+    min-width: 0;
+  }
+  .cell:last-child { border-right: none; padding-right: 0; }
+  .cell + .cell { padding-left: 12px; }
+  @media (max-width: 680px) {
+    .cell { border-right: none; border-bottom: 1px solid var(--rule); padding: 12px 0 !important; }
+    .cell:last-child { border-bottom: none; }
+  }
+  .eyebrow {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+    margin-bottom: 6px;
+  }
+  .big {
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--bone);
+    word-break: break-word;
+  }
+  .sub { color: var(--dim); font-size: 12px; margin-top: 3px; word-break: break-word; }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .stat-row span { color: var(--dim); }
+
+  .bar-track {
+    height: 8px;
+    border: 1px solid var(--rule);
+    margin: 8px 0 6px;
+    background: var(--bg);
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--bone);
+    width: 0%;
+    transition: width 150ms linear;
+  }
+  .bar-fill.hot { background: var(--red); }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+  .selected-info { font-size: 12px; color: var(--dim); min-width: 0; }
+  .selected-info b { color: var(--bone); font-weight: 600; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--bone);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    padding: 6px 12px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  button:hover:not(:disabled) { border-color: var(--bone); }
+  button:focus-visible { outline: 1px solid var(--bone); outline-offset: 2px; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button.primary { border-color: var(--bone); background: var(--bone); color: var(--bg); font-weight: 600; }
+  button.primary:hover:not(:disabled) { background: var(--bg); color: var(--bone); }
+  button.danger { border-color: var(--red); color: var(--bone); }
+  button.danger:hover:not(:disabled) { background: var(--red); color: var(--bone); }
+
+  .section { margin-top: 16px; }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 { font-size: 16px; }
+  input[type="search"] {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--bone);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    padding: 5px 8px;
+    width: 240px;
+    max-width: 100%;
+  }
+  input[type="search"]:focus { outline: none; border-color: var(--bone); }
+
+  .profiles {
+    border: 1px solid var(--rule);
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  .prof {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: start;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg);
+    color: var(--bone);
+  }
+  .prof:last-child { border-bottom: none; }
+  .prof:hover { background: #141210; }
+  .prof.sel { background: #191613; }
+  .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-top: 4px;
+    border: 1px solid var(--dim);
+  }
+  .prof.sel .dot { border-color: var(--bone); background: var(--bone); }
+  .prof.active .dot { border-color: var(--red); }
+  .prof.active.sel .dot { background: var(--red); border-color: var(--red); }
+  .prof-id { font-weight: 600; word-break: break-word; }
+  .prof-note { color: var(--dim); font-size: 11px; margin-top: 2px; word-break: break-word; }
+  .tags { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  .tag {
+    font-size: 10px;
+    padding: 1px 5px;
+    border: 1px solid var(--rule);
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .tag.lit { border-color: var(--red); color: var(--bone); }
+
+  .findings { margin-top: 6px; padding-left: 0; list-style: none; }
+  .findings li {
+    padding: 5px 0;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+  }
+  .findings li .sev {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 6px;
+    color: var(--dim);
+  }
+  .findings li .sev.fault, .findings li .sev.warn { color: var(--red); }
+  .empty { padding: 14px; color: var(--dim); text-align: center; }
+</style>
+</head>
+<body>
+  <header class="head">
+    <div class="head-left">
+      <h1>Talent</h1>
+      <span id="phase" class="phase">connecting</span>
+      <span id="route" class="sub"></span>
+    </div>
+    <div class="head-right">
+      <span id="updated"></span>
+      <button id="refreshBtn" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <div id="errBanner" class="banner err" role="alert">
+    <div><b>Error:</b> <span id="errText"></span></div>
+    <button id="dismissErr" type="button">Dismiss</button>
+  </div>
+
+  <div id="confirmBanner" class="banner confirm" role="region" aria-label="Confirm engine action">
+    <div id="confirmText"></div>
+    <div class="btns">
+      <button id="confirmGo" type="button" class="danger">Confirm</button>
+      <button id="confirmCancel" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <section class="grid" aria-label="Engine and GPU status">
+    <div class="cell">
+      <span class="eyebrow">Loaded Model</span>
+      <div id="modelId" class="big">—</div>
+      <div id="activeProf" class="sub"></div>
+      <div class="stat-row"><span>Context</span><b id="ctxVal">—</b></div>
+      <div class="stat-row"><span>Speed</span><b id="speedVal">—</b></div>
+    </div>
+
+    <div class="cell">
+      <span class="eyebrow">GPU &amp; VRAM</span>
+      <div id="vramVal" class="big">—</div>
+      <div class="bar-track"><div id="vramBar" class="bar-fill"></div></div>
+      <div id="gpuMeta" class="sub"></div>
+      <div id="vramParts" class="sub"></div>
+    </div>
+
+    <div class="cell">
+      <span class="eyebrow">Doctor</span>
+      <div id="docVerdict" class="big">—</div>
+      <div id="docMeta" class="sub"></div>
+      <ul id="docFindings" class="findings"></ul>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Engine controls">
+    <div class="selected-info" id="selectedInfo">Select a profile below to load, or stop llama.cpp.</div>
+    <div class="btns">
+      <button id="loadBtn" type="button" class="primary">Load</button>
+      <button id="restartBtn" type="button">Restart</button>
+      <button id="stopBtn" type="button" class="danger">Stop</button>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Model profiles">
+    <div class="section-head">
+      <h2>Profiles <span id="profCount" class="sub"></span></h2>
+      <input id="filterInput" type="search" placeholder="Filter profiles…" autocomplete="off" />
+    </div>
+    <div id="profiles" class="profiles" role="listbox" aria-label="Model profiles">
+      <div class="empty">Loading profiles…</div>
+    </div>
+  </section>
+
+<script>
+(() => {
+  const inFrame = window.parent && window.parent !== window
+  let seq = 0
+  const pending = new Map()
+
+  if (inFrame) {
+    window.addEventListener('message', (ev) => {
+      if (ev.source !== window.parent) return
+      const msg = ev.data
+      if (!msg || typeof msg !== 'object' || !msg.id) return
+      const entry = pending.get(msg.id)
+      if (!entry) return
+      pending.delete(msg.id)
+      clearTimeout(entry.timer)
+      if (msg.ok) entry.resolve(msg.result)
+      else entry.reject(new Error(msg.error || 'Tool call failed'))
+    })
+  }
+
+  function callTool(name, args, timeoutMs = 15000) {
+    if (!inFrame) {
+      return fetch('/api/tools/' + encodeURIComponent(name) + '/call', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ input: args || {} }),
+      }).then(async (res) => {
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status))
+        return data.result
+      })
+    }
+    const id = 'p_' + (++seq) + '_' + Math.random().toString(36).slice(2, 7)
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        pending.delete(id)
+        reject(new Error('No answer from the Miracle panel bridge.'))
+      }, timeoutMs)
+      pending.set(id, { resolve, reject, timer })
+      window.parent.postMessage({ type: 'tool', name, args: args || {}, id }, '*')
+    })
+  }
+
+  const $ = (id) => document.getElementById(id)
+  const state = {
+    status: null,
+    profiles: [],
+    selectedProfile: null,
+    busy: false,
+    confirmAction: null,
+  }
+
+  function showError(msg) {
+    $('errText').textContent = msg
+    $('errBanner').classList.add('show')
+  }
+  function clearError() {
+    $('errBanner').classList.remove('show')
+  }
+  function askConfirm(text, fn) {
+    state.confirmAction = fn
+    $('confirmText').textContent = text
+    $('confirmBanner').classList.add('show')
+  }
+  function clearConfirm() {
+    state.confirmAction = null
+    $('confirmBanner').classList.remove('show')
+  }
+
+  function fmtCtx(n) {
+    if (!n || !Number.isFinite(n)) return '—'
+    if (n >= 1024 && n % 1024 === 0) return (n / 1024) + 'k'
+    return n >= 1000 ? Math.round(n / 1000) + 'k' : String(n)
+  }
+
+  function fmtGiB(mib) {
+    if (mib == null || !Number.isFinite(mib)) return '—'
+    return (mib / 1024).toFixed(1)
+  }
+
+  function setButtonsDisabled(disabled) {
+    $('loadBtn').disabled = disabled
+    $('restartBtn').disabled = disabled
+    $('stopBtn').disabled = disabled
+    $('refreshBtn').disabled = disabled
+  }
+
+  function renderStatus() {
+    const s = state.status
+    if (!s) return
+    const llama = s.llama || {}
+    const phase = llama.phase || (s.ok ? 'ready' : 'down')
+    const phaseEl = $('phase')
+    phaseEl.textContent = phase
+    phaseEl.className = 'phase ' + (phase === 'ready' ? 'ready' : (phase === 'crashed' || phase === 'down' ? 'down' : 'warn'))
+
+    $('route').textContent = s.route?.active ? ('engine: ' + s.route.active) : (s.server ? ('engine: ' + s.server) : '')
+    $('updated').textContent = new Date().toLocaleTimeString()
+
+    $('modelId').textContent = s.model?.id || llama.alias || (phase === 'stopped' ? 'Stopped' : '—')
+    $('activeProf').textContent = llama.profile ? ('profile: ' + llama.profile) : ''
+
+    const nCtx = llama.ctx?.nCtx || s.model?.loadedContext
+    const activeSlot = Array.isArray(llama.slots) ? llama.slots.find((sl) => sl.busy) : null
+    $('ctxVal').textContent = nCtx
+      ? (activeSlot?.ctxUsed ? (fmtCtx(activeSlot.ctxUsed) + ' / ' + fmtCtx(nCtx)) : fmtCtx(nCtx))
+      : '—'
+
+    const sp = llama.speed
+    if (sp && (sp.tgTps != null || sp.ppTps != null)) {
+      const parts = []
+      if (sp.tgTps != null) parts.push(Number(sp.tgTps).toFixed(1) + ' tok/s')
+      if (sp.ppTps != null) parts.push('pp ' + Math.round(sp.ppTps))
+      if (sp.processing > 0) parts.push(sp.processing + ' busy')
+      $('speedVal').textContent = parts.join(' · ')
+    } else {
+      $('speedVal').textContent = Array.isArray(s.running) && s.running.length ? (s.running.length + ' running') : 'idle'
+    }
+
+    const gpu = s.gpu
+    if (gpu && gpu.vramUsedMiB != null && gpu.vramTotalMiB) {
+      const pct = Math.min(100, Math.round((gpu.vramUsedMiB / gpu.vramTotalMiB) * 100))
+      $('vramVal').textContent = fmtGiB(gpu.vramUsedMiB) + ' / ' + fmtGiB(gpu.vramTotalMiB) + ' GiB (' + pct + '%)'
+      const bar = $('vramBar')
+      bar.style.width = pct + '%'
+      const hot = (gpu.spill && gpu.spill.level && gpu.spill.level !== 'off') || pct >= 93
+      bar.className = 'bar-fill' + (hot ? ' hot' : '')
+      const meta = []
+      if (gpu.name) meta.push(gpu.name)
+      if (gpu.utilPct != null) meta.push(gpu.utilPct + '% util')
+      if (gpu.tempC != null) meta.push(gpu.tempC + '°C')
+      if (gpu.powerW != null) meta.push(gpu.powerW + 'W')
+      if (gpu.spill && gpu.spill.level && gpu.spill.level !== 'off') meta.push('SPILL ' + gpu.spill.level)
+      $('gpuMeta').textContent = meta.join(' · ')
+      $('vramParts').textContent = Array.isArray(gpu.parts) && gpu.parts.length
+        ? gpu.parts.map((p) => p.label + ' ' + fmtGiB(p.mib) + 'G').join(' · ')
+        : ''
+    } else {
+      $('vramVal').textContent = '—'
+      $('vramBar').style.width = '0%'
+      $('gpuMeta').textContent = 'No GPU reading'
+      $('vramParts').textContent = ''
+    }
+
+    const doc = s.doctor || s.systems
+    if (doc) {
+      const faults = doc.faults || 0
+      const warns = doc.warns || 0
+      $('docVerdict').textContent = faults ? (faults + ' fault' + (faults === 1 ? '' : 's'))
+        : warns ? (warns + ' warning' + (warns === 1 ? '' : 's'))
+        : 'All clear'
+      $('docMeta').textContent = 'worst: ' + (doc.worst || 'ok')
+      const ul = $('docFindings')
+      ul.replaceChildren()
+      const findings = Array.isArray(doc.findings) ? doc.findings.slice(0, 4) : []
+      for (const f of findings) {
+        const li = document.createElement('li')
+        const sev = document.createElement('span')
+        sev.className = 'sev ' + (f.severity || 'info')
+        sev.textContent = f.severity || 'info'
+        li.append(sev, document.createTextNode(f.title || f.id))
+        if (f.evidence) {
+          const ev = document.createElement('div')
+          ev.className = 'sub'
+          ev.textContent = f.evidence
+          li.append(ev)
+        }
+        ul.append(li)
+      }
+    }
+
+    renderSelection()
+  }
+
+  function renderSelection() {
+    const active = state.status?.llama?.profile || null
+    const chosen = state.selectedProfile
+    const el = $('selectedInfo')
+    el.replaceChildren()
+    if (chosen) {
+      el.append(document.createTextNode('Selected: '))
+      const b = document.createElement('b')
+      b.textContent = chosen
+      el.append(b)
+      if (chosen === active) el.append(document.createTextNode(' (active)'))
+    } else if (active) {
+      el.append(document.createTextNode('Active: '))
+      const b = document.createElement('b')
+      b.textContent = active
+      el.append(b)
+    } else {
+      el.textContent = 'Select a profile below to load, or stop llama.cpp.'
+    }
+    $('loadBtn').textContent = chosen && chosen !== active ? 'Load selected' : 'Load'
+  }
+
+  function renderProfiles() {
+    const q = $('filterInput').value.trim().toLowerCase()
+    const list = state.profiles.filter((p) =>
+      !q || p.id.toLowerCase().includes(q) || (p.note && p.note.toLowerCase().includes(q))
+    )
+    $('profCount').textContent = '(' + list.length + (list.length !== state.profiles.length ? ' / ' + state.profiles.length : '') + ')'
+    const box = $('profiles')
+    box.replaceChildren()
+    if (!list.length) {
+      const empty = document.createElement('div')
+      empty.className = 'empty'
+      empty.textContent = state.profiles.length ? 'No matching profiles.' : 'No profiles reported by Talent.'
+      box.append(empty)
+      return
+    }
+    for (const p of list) {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.role = 'option'
+      const sel = state.selectedProfile === p.id
+      btn.setAttribute('aria-selected', sel ? 'true' : 'false')
+      btn.className = 'prof' + (sel ? ' sel' : '') + (p.active ? ' active' : '')
+      btn.addEventListener('click', () => {
+        state.selectedProfile = p.id
+        renderSelection()
+        renderProfiles()
+      })
+
+      const dot = document.createElement('span')
+      dot.className = 'dot'
+
+      const body = document.createElement('div')
+      const idEl = document.createElement('div')
+      idEl.className = 'prof-id'
+      idEl.textContent = p.id
+      body.append(idEl)
+      if (p.note) {
+        const noteEl = document.createElement('div')
+        noteEl.className = 'prof-note'
+        noteEl.textContent = p.note
+        body.append(noteEl)
+      }
+
+      const tags = document.createElement('div')
+      tags.className = 'tags'
+      if (p.active) {
+        const t = document.createElement('span')
+        t.className = 'tag lit'
+        t.textContent = 'active'
+        tags.append(t)
+      }
+      if (p.ctx) {
+        const t = document.createElement('span')
+        t.className = 'tag'
+        t.textContent = fmtCtx(p.ctx)
+        tags.append(t)
+      }
+      if (p.vision) {
+        const t = document.createElement('span')
+        t.className = 'tag'
+        t.textContent = 'vision'
+        tags.append(t)
+      }
+      if (p.spec) {
+        const t = document.createElement('span')
+        t.className = 'tag'
+        t.textContent = p.spec
+        tags.append(t)
+      }
+
+      btn.append(dot, body, tags)
+      box.append(btn)
+    }
+  }
+
+  async function refresh(withModels = false) {
+    try {
+      const status = await callTool('talent.status', {})
+      state.status = status
+      if (withModels || !state.profiles.length) {
+        const m = await callTool('talent.models', {})
+        state.profiles = Array.isArray(m?.profiles) ? m.profiles : []
+        if (!state.selectedProfile && m?.activeProfile) state.selectedProfile = m.activeProfile
+        renderProfiles()
+      }
+      renderStatus()
+    } catch (err) {
+      showError(err?.message || String(err))
+    }
+  }
+
+  async function runGated(toolName, args) {
+    clearConfirm()
+    clearError()
+    state.busy = true
+    setButtonsDisabled(true)
+    try {
+      await callTool(toolName, args, 120000)
+      await refresh(true)
+    } catch (err) {
+      showError(err?.message || String(err))
+    } finally {
+      state.busy = false
+      setButtonsDisabled(false)
+    }
+  }
+
+  $('refreshBtn').addEventListener('click', () => { clearError(); void refresh(true) })
+  $('dismissErr').addEventListener('click', clearError)
+  $('confirmCancel').addEventListener('click', clearConfirm)
+  $('confirmGo').addEventListener('click', () => { if (state.confirmAction) void state.confirmAction() })
+  $('filterInput').addEventListener('input', renderProfiles)
+
+  $('loadBtn').addEventListener('click', () => {
+    const profile = state.selectedProfile || state.status?.llama?.profile || undefined
+    const label = profile ? ('Load profile “' + profile + '” in llama.cpp? This may interrupt live runs.') : 'Start llama.cpp on its current profile?'
+    askConfirm(label, () => runGated('talent.load_model', profile ? { profile, start: true, confirm: 'interrupts' } : {}))
+  })
+
+  $('restartBtn').addEventListener('click', () => {
+    askConfirm('Restart llama.cpp? Live runs will pause while the model reloads.', () =>
+      runGated('talent.restart', { confirm: 'interrupts' })
+    )
+  })
+
+  $('stopBtn').addEventListener('click', () => {
+    askConfirm('Stop llama.cpp and free GPU VRAM? Live runs will fail until an engine starts.', () =>
+      runGated('talent.stop', { confirm: 'interrupts' })
+    )
+  })
+
+  void refresh(true)
+  setInterval(() => {
+    if (!document.hidden && !state.busy) void refresh(false)
+  }, 10000)
+})()
+</script>
+</body>
+</html>

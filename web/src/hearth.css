@@ -1,0 +1,315 @@
+/* The Hearth: the shared room for the two people who live in this hub.
+   Built strictly on Miracle's tokens (--void, --ash, --bone, --blood, --ember, --gilt) so both Rite and Plain wear it cleanly. */
+
+.hearth { max-width: 1080px; margin: 0 auto; padding: 28px 32px 72px; }
+@media (max-width: 720px) { .hearth { padding: 18px 14px 64px; } }
+
+/* Accent tokens for personal medallions */
+.person-dot, .medallion {
+  --p-col: var(--gilt);
+}
+[data-pcolor="gilt"], [data-pcolor="amber"] { --p-col: var(--gilt); }
+[data-pcolor="ember"], [data-pcolor="crimson"] { --p-col: var(--ember); }
+[data-pcolor="rose"] { --p-col: #d97b88; }
+[data-pcolor="sage"] { --p-col: #7aa884; }
+[data-pcolor="sky"], [data-pcolor="cobalt"] { --p-col: #6d9dc5; }
+[data-pcolor="plum"] { --p-col: #a57bb5; }
+
+.medallion {
+  width: 42px; height: 42px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; position: relative;
+  font: 600 1.05rem var(--display); letter-spacing: .04em;
+  color: var(--bone);
+  background: color-mix(in srgb, var(--p-col) 20%, var(--ash));
+  border: 1.5px solid color-mix(in srgb, var(--p-col) 68%, var(--seam));
+  box-shadow: 0 0 18px -6px color-mix(in srgb, var(--p-col) 55%, transparent);
+}
+.medallion.sm { width: 26px; height: 26px; font-size: .74rem; }
+.medallion i.presence {
+  position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--bone-4); border: 2px solid var(--pitch);
+}
+.medallion i.presence.on {
+  background: var(--gilt);
+  box-shadow: 0 0 8px var(--gilt);
+}
+
+/* Household presence banner */
+.hearth-people {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 14px;
+}
+.person-card {
+  padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start;
+}
+.person-body { flex: 1; min-width: 0; }
+.person-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.person-head h3 { font-size: 1.12rem; }
+.person-about { font-size: .86rem; color: var(--bone-3); margin: 2px 0 6px; }
+.person-status { font-size: .92rem; color: var(--bone-2); margin: 4px 0 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.person-status-form { display: flex; gap: 6px; margin-top: 6px; }
+.person-status-form input { flex: 1; padding: .32em .6em; font-size: .88rem; }
+
+/* Sparks */
+.sparks-unseen {
+  padding: 13px 16px; margin-bottom: 14px;
+  border-color: color-mix(in srgb, var(--gilt) 60%, var(--seam));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gilt) 13%, var(--ash)), var(--pitch));
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.sparks-unseen ul { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px; }
+.sparks-unseen li { display: flex; align-items: baseline; gap: 8px; }
+.spark-bar {
+  padding: 11px 15px; margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.spark-bar .eyebrow { font: 600 .7rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--bone-3); margin-right: 4px; }
+.spark-custom { display: inline-flex; gap: 6px; flex: 1; min-width: 190px; }
+.spark-custom input { flex: 1; padding: .28em .6em; font-size: .85rem; }
+
+/* Section bar with action button */
+.hearth-sec-head { display: flex; align-items: center; gap: 10px; }
+
+/* Composers */
+.hearth-compose { padding: 18px 20px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 11px; }
+.hearth-compose label { display: flex; flex-direction: column; gap: 4px; }
+.hearth-compose label > span { font: 600 .72rem var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--bone-3); }
+.hearth-opts-edit { display: flex; flex-direction: column; gap: 6px; }
+.hearth-opt-row { display: flex; gap: 6px; align-items: center; }
+.hearth-opt-row input { flex: 1; }
+.hearth-compose-acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+
+/* Concord & Ask cards */
+.hearth-cards { display: flex; flex-direction: column; gap: 14px; }
+.concord-card { padding: 18px 20px; }
+.concord-card.waiting-me { border-color: color-mix(in srgb, var(--ember) 65%, var(--seam)); }
+.concord-card header, .parcel-card header {
+  display: flex; align-items: center; gap: 8px; justify-content: space-between; margin-bottom: 8px;
+}
+.concord-card h3, .parcel-card h3 { font-size: 1.18rem; margin-bottom: 6px; }
+.concord-keys {
+  display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; font-size: .83rem; color: var(--bone-3);
+}
+.key-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 99px; border: 1px solid var(--seam); background: var(--pitch);
+}
+.key-pill.turned { border-color: color-mix(in srgb, var(--gilt) 65%, var(--seam)); color: var(--gilt); }
+.concord-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.choice-pill {
+  padding: .45em .9em; border-radius: 3px; border: 1px solid var(--seam); background: var(--pitch);
+  display: inline-flex; align-items: center; gap: 7px;
+}
+.choice-pill.picked {
+  border-color: var(--ember);
+  background: color-mix(in srgb, var(--blood) 22%, var(--ash));
+  color: var(--bone);
+}
+.concord-note-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.concord-note-row input { flex: 1; min-width: 180px; font-size: .88rem; }
+.concord-outcome {
+  margin-top: 10px; padding: 12px 14px; border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--gilt) 50%, var(--seam));
+  background: color-mix(in srgb, var(--gilt) 9%, var(--pitch));
+}
+.concord-outcome.split {
+  border-color: color-mix(in srgb, var(--ember) 50%, var(--seam));
+  background: color-mix(in srgb, var(--blood) 10%, var(--pitch));
+}
+.concord-split-acts {
+  margin-top: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.chip.salon-appeal-btn {
+  border-color: color-mix(in srgb, var(--blood) 65%, var(--gilt));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--blood) 20%, var(--ash)), color-mix(in srgb, var(--gilt) 12%, var(--pitch)));
+  color: var(--bone);
+}
+.chip.salon-appeal-btn:hover:not(:disabled) {
+  border-color: var(--ember);
+  color: var(--bright);
+}
+.salon-card {
+  margin-top: 11px;
+  padding: 15px 18px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--gilt) 48%, var(--seam));
+  outline: 1px dashed color-mix(in srgb, var(--bone) 13%, transparent);
+  outline-offset: -5px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gilt) 10%, var(--ash)), color-mix(in srgb, var(--blood) 7%, var(--pitch)));
+  display: grid;
+  gap: 8px;
+  animation: rise .24s var(--ease) both;
+}
+.salon-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.salon-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 .74rem var(--label);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gilt);
+}
+.salon-cast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.salon-seat {
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--gilt) 45%, var(--seam));
+  background: color-mix(in srgb, var(--void) 45%, var(--ash));
+  font: 500 .8rem var(--label);
+  letter-spacing: .05em;
+  color: var(--bone);
+}
+.salon-headline {
+  font: 500 1.14rem/1.25 var(--display);
+  letter-spacing: .03em;
+  color: var(--bright);
+  margin: 2px 0 0;
+  text-transform: none;
+}
+.salon-verdict {
+  margin: 0;
+  font-size: .94rem;
+  line-height: 1.55;
+  color: var(--bone-2);
+}
+.salon-quote {
+  margin: 4px 0 0;
+  padding: 6px 12px;
+  border-left: 2px solid var(--gilt);
+  background: color-mix(in srgb, var(--void) 35%, transparent);
+  font: italic .88rem/1.45 var(--body);
+  color: var(--bone);
+}
+html[data-skin="plain"] .salon-card {
+  outline: 0;
+  border-radius: var(--r-s);
+  background: color-mix(in srgb, var(--gilt) 6%, var(--card));
+}
+html[data-skin="plain"] .salon-eyebrow,
+html[data-skin="plain"] .salon-seat,
+html[data-skin="plain"] .salon-headline {
+  font-family: var(--body);
+  letter-spacing: .02em !important;
+  text-transform: none;
+}
+.concord-ballots {
+  margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px;
+}
+.ballot-box { padding: 8px 11px; border: 1px solid var(--seam); border-radius: 3px; background: var(--pitch); font-size: .86rem; }
+.ballot-box b { display: block; color: var(--bone-2); margin-bottom: 2px; }
+
+/* Parcels */
+.parcel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.parcel-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.parcel-card.sealed-ready {
+  border-color: color-mix(in srgb, var(--blood) 75%, var(--seam));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--blood) 12%, var(--ash)), var(--pitch));
+}
+.parcel-card.locked {
+  border-style: dashed;
+}
+.wax-seal-btn {
+  align-self: flex-start; margin-top: 4px;
+  background: var(--blood); border-color: var(--ember); color: var(--on-blood-soft);
+  padding: .5em 1.1em; font-weight: 600;
+}
+.parcel-ref {
+  display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+  padding: 5px 11px; border-radius: 3px; border: 1px solid var(--seam); background: var(--pitch);
+  text-decoration: none; font-size: .86rem;
+}
+.parcel-ref:hover { border-color: var(--gilt); }
+.parcel-reactions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.parcel-reactions .chip.on { border-color: var(--gilt); color: var(--gilt); }
+
+/* Baskets & Turns two-column household board */
+.hearth-columns {
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: start; margin-top: 8px;
+}
+@media (max-width: 860px) { .hearth-columns { grid-template-columns: 1fr; } }
+
+.basket-list { display: flex; flex-direction: column; gap: 14px; }
+.basket { padding: 15px 18px; }
+.basket header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.basket header h3 { flex: 1; font-size: 1.06rem; }
+.basket-items { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.basket-items li {
+  display: flex; align-items: center; gap: 8px; padding: 4px 2px; border-bottom: 1px dashed color-mix(in srgb, var(--seam) 60%, transparent);
+}
+.basket-items li.done span.item-text { text-decoration: line-through; color: var(--bone-4); }
+.basket-check {
+  width: 19px; height: 19px; padding: 0; border-radius: 3px; flex: none;
+  display: grid; place-items: center; background: var(--pitch); border: 1px solid var(--seam);
+}
+.basket-items li.done .basket-check { background: color-mix(in srgb, var(--gilt) 25%, var(--pitch)); border-color: var(--gilt); color: var(--gilt); }
+.basket-items .item-text { flex: 1; min-width: 0; font-size: .93rem; }
+.basket-add { display: flex; gap: 6px; }
+.basket-add input { flex: 1; padding: .34em .65em; font-size: .88rem; }
+
+/* Whose turn */
+.turn-list { display: flex; flex-direction: column; gap: 12px; }
+.turn-card { padding: 15px 18px; display: flex; flex-direction: column; gap: 9px; }
+.turn-head { display: flex; align-items: center; gap: 10px; }
+.turn-head h3 { flex: 1; font-size: 1.05rem; }
+.turn-up {
+  display: flex; align-items: center; gap: 10px; padding: 8px 11px;
+  border-radius: 3px; background: var(--pitch); border: 1px solid var(--seam);
+}
+.turn-up.mine { border-color: color-mix(in srgb, var(--gilt) 60%, var(--seam)); }
+.turn-acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.turn-acts input { flex: 1; min-width: 130px; padding: .3em .6em; font-size: .84rem; }
+
+/* Shared shelves strip */
+.hearth-shared-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+}
+.shared-tile {
+  padding: 14px 16px; text-decoration: none; display: flex; align-items: center; gap: 12px;
+  transition: border-color .14s;
+}
+.shared-tile:hover { border-color: var(--ember); }
+.shared-tile b { display: block; font-size: .98rem; }
+
+/* Color swatches in profile / people settings */
+.color-swatches { display: inline-flex; gap: 7px; align-items: center; }
+.color-swatch {
+  width: 24px; height: 24px; border-radius: 50%; padding: 0;
+  border: 2px solid transparent; background: var(--p-col); opacity: .72;
+}
+.color-swatch.on { opacity: 1; border-color: var(--bone); transform: scale(1.12); }
+
+/* Marginalia in Scriptorium reader */
+.marginalia-sec { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--seam); }
+.marginalia-list { list-style: none; margin: 8px 0 10px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.marginalia-item {
+  padding: 8px 10px; border-left: 2px solid var(--gilt); background: color-mix(in srgb, var(--ash) 75%, transparent);
+  font-size: .84rem; border-radius: 0 3px 3px 0;
+}
+.marginalia-item blockquote {
+  margin: 0 0 5px; padding-left: 7px; border-left: 1px solid var(--seam); color: var(--bone-3); font-style: italic; font-size: .8rem;
+}
+.marginalia-item header { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px; font-size: .75rem; color: var(--bone-3); }
+.marginalia-form { display: flex; flex-direction: column; gap: 6px; }
+.marginalia-form textarea { font-size: .84rem; padding: .4em .6em; }
+
+/* Altar personal sidebar for non-owners & household cards */
+.altar-hearth-cards { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.altar-household { display: flex; flex-direction: column; gap: 14px; }
+.focus-card { padding: 16px 18px; }
+.focus-card h3 { font-size: 1rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.focus-list { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.focus-list li { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+.focus-list li.done span { text-decoration: line-through; color: var(--bone-4); }

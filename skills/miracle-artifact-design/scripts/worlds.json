@@ -1,0 +1,2846 @@
+{
+ "about": "Worlds dealt by direction.py. Each is a real printed or physical genre with parts that go together. Edit with care: every pairing id must exist in typefaces.json, and run direction.py selftest after a change.",
+ "worlds": [
+  {
+   "id": "almanac",
+   "name": "Farmer's almanac",
+   "near": [
+    "field-guide",
+    "newsprint",
+    "encyclopedia"
+   ],
+   "words": [
+    "garden",
+    "season",
+    "moon",
+    "weather",
+    "harvest",
+    "year",
+    "calendar",
+    "planting",
+    "month",
+    "sun",
+    "tide",
+    "farm",
+    "frost",
+    "rain",
+    "sunrise",
+    "annual",
+    "forecast"
+   ],
+   "kinds": [
+    "report",
+    "guide",
+    "explainer",
+    "comparison",
+    "answer"
+   ],
+   "brief": "A yearly almanac printed on buff stock: ruled tables, dates in the margin, small woodcut ornaments, italic notes beside the figures.",
+   "pairings": [
+    "fell-caslon",
+    "caslon-franklin",
+    "antonio-bitter"
+   ],
+   "palettes": [
+    {
+     "name": "buff and oxblood",
+     "strategy": "stock",
+     "paper_h": 85,
+     "accent_h": 25,
+     "accent2_h": 255,
+     "volume": "quiet"
+    },
+    {
+     "name": "bone and ink blue",
+     "strategy": "paper",
+     "paper_h": 95,
+     "accent_h": 258,
+     "accent2_h": 35,
+     "volume": "quiet"
+    },
+    {
+     "name": "sage and rust",
+     "strategy": "stock",
+     "paper_h": 125,
+     "accent_h": 42,
+     "accent2_h": 255,
+     "volume": "quiet"
+    }
+   ],
+   "layouts": [
+    "margin",
+    "ledger",
+    "columns",
+    "steps",
+    "poster"
+   ],
+   "textures": [
+    "ruled",
+    "grain",
+    "clean"
+   ],
+   "motions": [
+    "still",
+    "settle"
+   ],
+   "devices": [
+    "A margin column of short italic notes, each tied to a row by a hairline, the way an almanac annotates a date.",
+    "A row of twelve small month cells (or moon phases) drawn in SVG that doubles as the page's navigation or summary.",
+    "One oversized date or figure set as a drop numeral three lines tall at the start of the lead paragraph.",
+    "An ornament rule between sections: a short centred line with a small diamond or leaf drawn in SVG."
+   ],
+   "plain": "Tables carry no fills or zebra stripes: only hairlines. No cards, no shadows.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "ledger",
+   "name": "Account ledger",
+   "near": [
+    "datasheet",
+    "receipt",
+    "exchange"
+   ],
+   "words": [
+    "budget",
+    "money",
+    "spend",
+    "spending",
+    "cost",
+    "costs",
+    "account",
+    "savings",
+    "bills",
+    "expense",
+    "expenses",
+    "income",
+    "tax",
+    "invoice",
+    "mortgage",
+    "loan",
+    "debt",
+    "price",
+    "finance",
+    "pay",
+    "salary",
+    "rent"
+   ],
+   "kinds": [
+    "report",
+    "dashboard",
+    "tool",
+    "comparison",
+    "answer"
+   ],
+   "brief": "A bound account book: green-tinted or cream ruled paper, a double red rule down the margin, figures right-aligned in columns, totals double-underlined.",
+   "pairings": [
+    "besley-plex",
+    "alfa-zilla",
+    "caslon-franklin"
+   ],
+   "palettes": [
+    {
+     "name": "ledger green",
+     "strategy": "stock",
+     "paper_h": 150,
+     "accent_h": 25,
+     "accent2_h": 255,
+     "volume": "quiet"
+    },
+    {
+     "name": "cream and two inks",
+     "strategy": "paper",
+     "paper_h": 90,
+     "accent_h": 25,
+     "accent2_h": 255,
+     "volume": "mid"
+    },
+    {
+     "name": "manila and navy",
+     "strategy": "stock",
+     "paper_h": 80,
+     "accent_h": 262,
+     "accent2_h": 30,
+     "volume": "quiet"
+    }
+   ],
+   "layouts": [
+    "ledger",
+    "board",
+    "rail",
+    "margin",
+    "stub"
+   ],
+   "textures": [
+    "ruled",
+    "clean",
+    "stamp"
+   ],
+   "motions": [
+    "still",
+    "count"
+   ],
+   "devices": [
+    "A double vertical rule in the accent colour that every row of figures aligns against, like the margin of a cash book.",
+    "The total shown the way a bookkeeper writes it: a single rule above, a double rule below, in the heaviest weight on the page.",
+    "A rubber-stamp verdict (PAID, OVER, ON TRACK) rotated 6 degrees with a ring border, used exactly once.",
+    "Running balance as a thin stepped line down the right edge, sharing the rows' vertical rhythm."
+   ],
+   "plain": "No charts with fills. No rounded corners. Colour appears only in rules, negatives and the stamp.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "timetable",
+   "name": "Railway timetable",
+   "near": [
+    "transit",
+    "ticket",
+    "highway"
+   ],
+   "words": [
+    "schedule",
+    "train",
+    "bus",
+    "flight",
+    "timetable",
+    "departures",
+    "arrivals",
+    "commute",
+    "times",
+    "calendar",
+    "week",
+    "rota",
+    "shift",
+    "plan",
+    "agenda",
+    "day",
+    "hours"
+   ],
+   "kinds": [
+    "dashboard",
+    "guide",
+    "comparison",
+    "report"
+   ],
+   "brief": "A printed timetable or departure board: dense aligned rows, condensed capitals, time as the first column, status in a fixed slot at the right.",
+   "pairings": [
+    "barlow-board",
+    "saira-ticket",
+    "shoulders-chivo"
+   ],
+   "palettes": [
+    {
+     "name": "departure board",
+     "strategy": "night",
+     "paper_h": 250,
+     "accent_h": 90,
+     "accent2_h": 150,
+     "volume": "mid"
+    },
+    {
+     "name": "printed timetable",
+     "strategy": "paper",
+     "paper_h": 95,
+     "accent_h": 27,
+     "accent2_h": 250,
+     "volume": "mid"
+    },
+    {
+     "name": "enamel sign",
+     "strategy": "field",
+     "paper_h": 255,
+     "accent_h": 95,
+     "accent2_h": 25,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "board",
+    "ledger",
+    "strip",
+    "rail"
+   ],
+   "textures": [
+    "clean",
+    "scanlines",
+    "perforation"
+   ],
+   "motions": [
+    "flap",
+    "tick",
+    "still"
+   ],
+   "devices": [
+    "Rows that read as a departure board: time, destination, platform, status, each in a fixed-width slot, the next one highlighted by an inverted bar.",
+    "Split-flap digits for the one number that changes (next departure, minutes left), flipping once on load.",
+    "A line diagram down the left: stops as rings on a thick vertical bar, the current one filled.",
+    "A 24-hour strip across the top with blocks for each event, so the day is visible before any row is read."
+   ],
+   "plain": "One row height for everything. No cards. Status is a word in a slot, not a pill.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "seed-packet",
+   "name": "Seed packet",
+   "near": [
+    "field-guide",
+    "almanac",
+    "recipe-card"
+   ],
+   "words": [
+    "garden",
+    "plant",
+    "plants",
+    "seed",
+    "seeds",
+    "vegetable",
+    "vegetables",
+    "flower",
+    "flowers",
+    "grow",
+    "growing",
+    "allotment",
+    "tomato",
+    "herb",
+    "herbs",
+    "bulbs",
+    "soil",
+    "compost",
+    "sow"
+   ],
+   "kinds": [
+    "guide",
+    "report",
+    "fun",
+    "explainer",
+    "comparison"
+   ],
+   "brief": "A seed packet or nursery catalogue: a framed panel with the variety name large, a simple flat illustration, sowing facts in a small ruled table on the back.",
+   "pairings": [
+    "fraunces-figtree",
+    "young-karla",
+    "yeseva-karla"
+   ],
+   "palettes": [
+    {
+     "name": "leaf and tomato",
+     "strategy": "paper",
+     "paper_h": 105,
+     "accent_h": 32,
+     "accent2_h": 145,
+     "volume": "loud"
+    },
+    {
+     "name": "kraft and leaf",
+     "strategy": "stock",
+     "paper_h": 75,
+     "accent_h": 145,
+     "accent2_h": 35,
+     "volume": "mid"
+    },
+    {
+     "name": "pea green stock",
+     "strategy": "stock",
+     "paper_h": 130,
+     "accent_h": 25,
+     "accent2_h": 265,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "mosaic",
+    "plate",
+    "steps",
+    "strip",
+    "faceoff"
+   ],
+   "textures": [
+    "grain",
+    "halftone",
+    "clean"
+   ],
+   "motions": [
+    "settle",
+    "bounce",
+    "still"
+   ],
+   "devices": [
+    "Each item is a packet front: a thick rounded frame, name in the display face, one flat SVG shape of the plant, a coloured band across the bottom with the key fact.",
+    "A sowing calendar: twelve cells per row, filled for the months that apply, the current month ringed.",
+    "A scalloped or zigzag top edge on the main panel made with a repeating radial-gradient, like a torn-open packet.",
+    "Hand-set price-ticket badges (a circle with a number) for counts or days-to-harvest."
+   ],
+   "plain": "Body text stays plain sans on plain paper. Illustration is flat shapes, two colours each, no gradients.",
+   "radius": "10px",
+   "scale": "firm"
+  },
+  {
+   "id": "record-sleeve",
+   "name": "Jazz record sleeve",
+   "near": [
+    "swiss",
+    "magazine",
+    "cassette"
+   ],
+   "words": [
+    "music",
+    "album",
+    "playlist",
+    "song",
+    "songs",
+    "band",
+    "concert",
+    "listening",
+    "top",
+    "best",
+    "review",
+    "ranking",
+    "favourite",
+    "film",
+    "films",
+    "movie",
+    "books",
+    "reading"
+   ],
+   "kinds": [
+    "report",
+    "answer",
+    "comparison",
+    "fun",
+    "explainer"
+   ],
+   "brief": "A 1960s record sleeve: one or two inks, a photograph replaced by a block of flat colour, very heavy type cropped by the edge, small credits set tight in a corner.",
+   "pairings": [
+    "archivo-sleeve",
+    "epilogue-literata",
+    "syne-familjen"
+   ],
+   "palettes": [
+    {
+     "name": "black and one ink",
+     "strategy": "spot",
+     "paper_h": 90,
+     "accent_h": 45,
+     "accent2_h": 250,
+     "volume": "loud"
+    },
+    {
+     "name": "two inks",
+     "strategy": "duotone",
+     "paper_h": 90,
+     "accent_h": 255,
+     "accent2_h": 30,
+     "volume": "loud"
+    },
+    {
+     "name": "midnight and brass",
+     "strategy": "field",
+     "paper_h": 265,
+     "accent_h": 85,
+     "accent2_h": 25,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "poster",
+    "rail",
+    "faceoff",
+    "columns"
+   ],
+   "textures": [
+    "halftone",
+    "grain",
+    "clean",
+    "misregister"
+   ],
+   "motions": [
+    "settle",
+    "still"
+   ],
+   "devices": [
+    "The title set so large it runs off the right edge (overflow clipped), with the second line indented to the grid's third column.",
+    "A vertical colour bar a quarter of the page wide holding only the key number, rotated credits beside it.",
+    "Track-list rows: number, title, duration, with a hairline between and the best one in the accent ink.",
+    "A circle (the record) half-hidden behind the main block, drawn as concentric SVG rings."
+   ],
+   "plain": "Two colours and the paper, nothing else. No icons. Small text is small and stays in one corner.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "lab-notebook",
+   "name": "Lab notebook",
+   "near": [
+    "notebook",
+    "blueprint",
+    "encyclopedia",
+    "datasheet"
+   ],
+   "words": [
+    "experiment",
+    "test",
+    "tests",
+    "measure",
+    "measurement",
+    "results",
+    "science",
+    "data",
+    "analysis",
+    "trial",
+    "compare",
+    "study",
+    "research",
+    "log",
+    "health",
+    "sleep",
+    "training",
+    "temperature",
+    "benchmark"
+   ],
+   "kinds": [
+    "report",
+    "explainer",
+    "dashboard",
+    "comparison",
+    "tool"
+   ],
+   "brief": "A working lab notebook: pale graph paper, typed section numbers, figures taped in with captions, pencil notes and circled results in the margin.",
+   "pairings": [
+    "plex-labbook",
+    "oldstandard",
+    "commissioner-spectral"
+   ],
+   "palettes": [
+    {
+     "name": "graph paper blue",
+     "strategy": "paper",
+     "paper_h": 230,
+     "accent_h": 258,
+     "accent2_h": 27,
+     "volume": "mid"
+    },
+    {
+     "name": "green engineering pad",
+     "strategy": "stock",
+     "paper_h": 140,
+     "accent_h": 255,
+     "accent2_h": 27,
+     "volume": "quiet"
+    },
+    {
+     "name": "buff quad pad",
+     "strategy": "stock",
+     "paper_h": 90,
+     "accent_h": 27,
+     "accent2_h": 240,
+     "volume": "quiet"
+    }
+   ],
+   "layouts": [
+    "margin",
+    "plate",
+    "steps",
+    "rail",
+    "board"
+   ],
+   "textures": [
+    "graph",
+    "dots",
+    "clean"
+   ],
+   "motions": [
+    "draw",
+    "settle",
+    "still"
+   ],
+   "devices": [
+    "Handwritten margin notes in the accent face, each with a hand-drawn SVG arrow curving to the number it comments on.",
+    "The key result circled: a rough ellipse drawn as an SVG path with a slightly uneven stroke, drawn on once.",
+    "Figures labelled Fig. 1, Fig. 2 with a one-line caption under each that states the finding, not the axes.",
+    "Section numbers in the mono face hanging in the left margin (1.0, 1.1, 2.0)."
+   ],
+   "plain": "The grid is faint (line colour at 35% strength). Only one circled thing per page. No cards.",
+   "radius": "2px",
+   "scale": "firm"
+  },
+  {
+   "id": "museum-label",
+   "name": "Museum wall label",
+   "near": [
+    "magazine",
+    "monograph"
+   ],
+   "words": [
+    "history",
+    "art",
+    "collection",
+    "object",
+    "objects",
+    "family",
+    "tree",
+    "biography",
+    "person",
+    "people",
+    "timeline",
+    "heritage",
+    "archive",
+    "memory",
+    "photo",
+    "photos"
+   ],
+   "kinds": [
+    "explainer",
+    "report",
+    "guide",
+    "answer",
+    "comparison"
+   ],
+   "brief": "A gallery wall: a great deal of empty space, one object at a time, a small label beside it with title, date, material and a short paragraph, an accession number in the corner.",
+   "pairings": [
+    "tenor-spectral",
+    "commissioner-spectral",
+    "bodoni-hanken"
+   ],
+   "palettes": [
+    {
+     "name": "gallery white and clay",
+     "strategy": "paper",
+     "paper_h": 70,
+     "accent_h": 45,
+     "accent2_h": 200,
+     "volume": "quiet"
+    },
+    {
+     "name": "dark gallery",
+     "strategy": "night",
+     "paper_h": 60,
+     "accent_h": 70,
+     "accent2_h": 200,
+     "volume": "quiet"
+    },
+    {
+     "name": "plaster and verdigris",
+     "strategy": "stock",
+     "paper_h": 95,
+     "accent_h": 180,
+     "accent2_h": 45,
+     "volume": "quiet"
+    }
+   ],
+   "layouts": [
+    "plate",
+    "stage",
+    "steps",
+    "margin",
+    "faceoff"
+   ],
+   "textures": [
+    "clean",
+    "grain"
+   ],
+   "motions": [
+    "settle",
+    "still"
+   ],
+   "devices": [
+    "Each item is an exhibit: the visual on a plain plinth area, and beside it a narrow label block: title, a line of small caps facts, three lines of text.",
+    "Accession-style numbers (2026.12.03) in the mono face as the only decoration, top right of each exhibit.",
+    "A thin floor line running the full width that exhibits stand on, so the page reads as one wall.",
+    "One wall text: a single large paragraph at the entrance, set at 1.5 times body size, 28 characters wide margins."
+   ],
+   "plain": "At least half the first screen is empty. One accent, used for one thing. No borders around exhibits.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "matchday",
+   "name": "Matchday programme",
+   "near": [
+    "arcade",
+    "sticker",
+    "timetable"
+   ],
+   "words": [
+    "sport",
+    "sports",
+    "football",
+    "soccer",
+    "league",
+    "match",
+    "score",
+    "scores",
+    "game",
+    "games",
+    "team",
+    "teams",
+    "tournament",
+    "race",
+    "running",
+    "cycling",
+    "season",
+    "player",
+    "ranking",
+    "table",
+    "competition",
+    "wins"
+   ],
+   "kinds": [
+    "dashboard",
+    "fun",
+    "comparison",
+    "report",
+    "answer"
+   ],
+   "brief": "A matchday programme and stadium scoreboard: team-colour bands, condensed capitals, huge numerals, a league table with form dots, a diagonal slash through the header.",
+   "pairings": [
+    "shoulders-chivo",
+    "anton-sourceserif",
+    "antonio-bitter"
+   ],
+   "palettes": [
+    {
+     "name": "pitch and chalk",
+     "strategy": "field",
+     "paper_h": 150,
+     "accent_h": 100,
+     "accent2_h": 27,
+     "volume": "loud"
+    },
+    {
+     "name": "programme red",
+     "strategy": "spot",
+     "paper_h": 85,
+     "accent_h": 27,
+     "accent2_h": 255,
+     "volume": "loud"
+    },
+    {
+     "name": "floodlit navy",
+     "strategy": "night",
+     "paper_h": 262,
+     "accent_h": 95,
+     "accent2_h": 27,
+     "volume": "loud"
+    }
+   ],
+   "layouts": [
+    "faceoff",
+    "board",
+    "poster",
+    "mosaic"
+   ],
+   "textures": [
+    "stripes",
+    "halftone",
+    "clean"
+   ],
+   "motions": [
+    "count",
+    "flap",
+    "settle"
+   ],
+   "devices": [
+    "A scoreboard header: two names either side of a score set at 20 percent of the viewport width, a thin clock line between.",
+    "Form dots: the last five results as filled, half and hollow circles after each row.",
+    "A diagonal band (skewed 8 degrees) in the accent colour behind the title, the only non-rectangular shape.",
+    "Rank numerals set huge and outlined (text stroke, no fill) behind each row's name."
+   ],
+   "plain": "Body text is ordinary and left-aligned. Only the header is skewed. Two team colours and neutrals.",
+   "radius": "4px",
+   "scale": "loud"
+  },
+  {
+   "id": "cockpit",
+   "name": "Instrument panel",
+   "near": [
+    "terminal",
+    "blueprint",
+    "mission"
+   ],
+   "words": [
+    "status",
+    "monitor",
+    "monitoring",
+    "server",
+    "system",
+    "sensor",
+    "sensors",
+    "home",
+    "energy",
+    "power",
+    "battery",
+    "solar",
+    "network",
+    "uptime",
+    "temperature",
+    "cpu",
+    "live",
+    "usage",
+    "heating",
+    "device",
+    "devices"
+   ],
+   "kinds": [
+    "dashboard",
+    "tool",
+    "answer"
+   ],
+   "brief": "An aircraft instrument panel: a dark matte panel, round and tape gauges, engraved capital labels, amber for caution and green for normal, nothing decorative.",
+   "pairings": [
+    "b612-panel",
+    "chakra-overpass",
+    "plexcond-plex"
+   ],
+   "palettes": [
+    {
+     "name": "matte panel amber",
+     "strategy": "night",
+     "paper_h": 250,
+     "accent_h": 80,
+     "accent2_h": 150,
+     "volume": "mid"
+    },
+    {
+     "name": "night-flight green",
+     "strategy": "phosphor",
+     "paper_h": 160,
+     "accent_h": 150,
+     "accent2_h": 80,
+     "volume": "mid"
+    },
+    {
+     "name": "grey day panel",
+     "strategy": "stock",
+     "paper_h": 250,
+     "accent_h": 45,
+     "accent2_h": 150,
+     "volume": "quiet"
+    }
+   ],
+   "layouts": [
+    "console",
+    "rail",
+    "board",
+    "stage"
+   ],
+   "textures": [
+    "clean",
+    "scanlines",
+    "dots"
+   ],
+   "motions": [
+    "tick",
+    "count",
+    "still"
+   ],
+   "devices": [
+    "One primary gauge drawn in SVG (an arc with ticks and a needle) that is larger than everything else, placed left of centre.",
+    "Annunciator tiles: a row of small rectangles with engraved labels that light in good, warn or bad colour; unlit ones stay visible but dim.",
+    "Tape readouts: a vertical scale that slides behind a fixed pointer, for a value with a trend.",
+    "Engraved labels: 11px capitals, tracking 0.12em, centred under each instrument, in the muted colour."
+   ],
+   "plain": "No gradients that fake glass. No glow on text. Colour means state and nothing else.",
+   "radius": "6px",
+   "scale": "firm"
+  },
+  {
+   "id": "recipe-card",
+   "name": "Recipe card",
+   "near": [
+    "notebook",
+    "seed-packet",
+    "scrapbook"
+   ],
+   "words": [
+    "recipe",
+    "recipes",
+    "cook",
+    "cooking",
+    "meal",
+    "meals",
+    "dinner",
+    "food",
+    "baking",
+    "bake",
+    "menu",
+    "ingredients",
+    "kitchen",
+    "shopping",
+    "groceries",
+    "lunch",
+    "breakfast",
+    "diet"
+   ],
+   "kinds": [
+    "guide",
+    "tool",
+    "fun",
+    "explainer",
+    "comparison"
+   ],
+   "brief": "An index card from a recipe box: a red top rule and blue lines, the title on the first line, ingredients in a narrow left column, method numbered on the right, a splash of handwriting.",
+   "pairings": [
+    "young-karla",
+    "yeseva-karla",
+    "fraunces-figtree"
+   ],
+   "palettes": [
+    {
+     "name": "index card",
+     "strategy": "paper",
+     "paper_h": 95,
+     "accent_h": 25,
+     "accent2_h": 250,
+     "volume": "mid"
+    },
+    {
+     "name": "butter and tomato",
+     "strategy": "stock",
+     "paper_h": 95,
+     "accent_h": 30,
+     "accent2_h": 150,
+     "volume": "loud"
+    },
+    {
+     "name": "mint enamel",
+     "strategy": "stock",
+     "paper_h": 165,
+     "accent_h": 25,
+     "accent2_h": 90,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "stub",
+    "steps",
+    "mosaic",
+    "rail",
+    "faceoff"
+   ],
+   "textures": [
+    "ruled",
+    "grain",
+    "clean"
+   ],
+   "motions": [
+    "settle",
+    "bounce",
+    "still"
+   ],
+   "devices": [
+    "The card itself: one panel with a red rule under the title and pale blue lines every 1.75rem that the text sits on.",
+    "A handwritten note in the accent face rotated 2 degrees (Nan's tip: ...) clipped to the corner.",
+    "Ingredient quantities in a fixed-width column in the display face so the amounts line up and can be scaled by a stepper.",
+    "Big step numerals hanging in the margin in the accent colour, three times body size."
+   ],
+   "plain": "One card style only. No photos faked with gradients. The handwriting appears at most twice.",
+   "radius": "6px",
+   "scale": "firm"
+  },
+  {
+   "id": "postcard",
+   "name": "Travel postcard",
+   "near": [
+    "deco-poster",
+    "ticket",
+    "scrapbook"
+   ],
+   "words": [
+    "trip",
+    "travel",
+    "holiday",
+    "vacation",
+    "itinerary",
+    "weekend",
+    "city",
+    "visit",
+    "tour",
+    "abroad",
+    "beach",
+    "hotel",
+    "journey",
+    "destination",
+    "sightseeing",
+    "flight"
+   ],
+   "kinds": [
+    "guide",
+    "fun",
+    "answer"
+   ],
+   "brief": "A posted card and luggage label: an airmail border, a postmark, a stamp in the corner, the place name in theatre lettering, a short handwritten-length message.",
+   "pairings": [
+    "limelight-jost",
+    "poiret-jost",
+    "fraunces-figtree"
+   ],
+   "palettes": [
+    {
+     "name": "airmail",
+     "strategy": "paper",
+     "paper_h": 90,
+     "accent_h": 27,
+     "accent2_h": 258,
+     "volume": "loud"
+    },
+    {
+     "name": "sun-faded poster",
+     "strategy": "stock",
+     "paper_h": 80,
+     "accent_h": 45,
+     "accent2_h": 215,
+     "volume": "mid"
+    },
+    {
+     "name": "night ferry",
+     "strategy": "field",
+     "paper_h": 245,
+     "accent_h": 75,
+     "accent2_h": 20,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "strip",
+    "stub",
+    "steps",
+    "mosaic"
+   ],
+   "textures": [
+    "stripes",
+    "stamp",
+    "grain",
+    "perforation"
+   ],
+   "motions": [
+    "settle",
+    "slide",
+    "still"
+   ],
+   "devices": [
+    "An airmail edge: a repeating diagonal stripe border in accent and accent-2 around the main panel only.",
+    "Each day or stop is a stamp: a perforated-edge rectangle with a flat SVG scene in two colours and the day number.",
+    "A postmark: two concentric circles with the place and date on a curved SVG text path, wavy cancel lines beside it, rotated 12 degrees.",
+    "A dashed route line connecting the stops, with a small plane, boat or shoe glyph drawn in SVG at the current one."
+   ],
+   "plain": "The stripe border appears once. Text blocks are plain. Two colours plus paper.",
+   "radius": "4px",
+   "scale": "firm"
+  },
+  {
+   "id": "atlas",
+   "name": "Atlas plate",
+   "near": [
+    "topographic",
+    "field-guide",
+    "almanac"
+   ],
+   "words": [
+    "map",
+    "maps",
+    "route",
+    "routes",
+    "walk",
+    "walks",
+    "hike",
+    "hiking",
+    "sea",
+    "coast",
+    "sailing",
+    "river",
+    "country",
+    "countries",
+    "region",
+    "world",
+    "geography",
+    "distance",
+    "place",
+    "places",
+    "trail"
+   ],
+   "kinds": [
+    "guide",
+    "explainer",
+    "report",
+    "comparison"
+   ],
+   "brief": "A plate from an old atlas or sea chart: pale buff land and blue water tints, hairline graticule, inscription capitals spaced wide, a scale bar and a compass rose.",
+   "pairings": [
+    "marcellus-vollkorn",
+    "fell-caslon",
+    "tenor-spectral"
+   ],
+   "palettes": [
+    {
+     "name": "chart buff and sea",
+     "strategy": "stock",
+     "paper_h": 90,
+     "accent_h": 235,
+     "accent2_h": 35,
+     "volume": "quiet"
+    },
+    {
+     "name": "survey sheet",
+     "strategy": "paper",
+     "paper_h": 100,
+     "accent_h": 35,
+     "accent2_h": 220,
+     "volume": "quiet"
+    },
+    {
+     "name": "deep water",
+     "strategy": "field",
+     "paper_h": 235,
+     "accent_h": 85,
+     "accent2_h": 30,
+     "volume": "quiet"
+    }
+   ],
+   "layouts": [
+    "plate",
+    "margin",
+    "strip",
+    "columns"
+   ],
+   "textures": [
+    "contours",
+    "grain",
+    "graph"
+   ],
+   "motions": [
+    "draw",
+    "settle",
+    "still"
+   ],
+   "devices": [
+    "A neat line: a double border (thick outside, hairline inside, 4px apart) around the whole plate with tick marks along it.",
+    "A scale bar and compass rose drawn in SVG in a corner; the scale bar encodes a real quantity from the content.",
+    "Place labels in wide-tracked capitals that follow curved SVG text paths.",
+    "A legend box with small swatches and italic labels, set inside the plate like a cartouche."
+   ],
+   "plain": "Tints are pale (chroma under 0.05). Lines are hairlines. No drop shadows anywhere.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "ticket",
+   "name": "Ticket stub",
+   "near": [
+    "timetable",
+    "postcard",
+    "receipt"
+   ],
+   "words": [
+    "event",
+    "concert",
+    "booking",
+    "reservation",
+    "ticket",
+    "tickets",
+    "party",
+    "birthday",
+    "invite",
+    "invitation",
+    "show",
+    "cinema",
+    "appointment",
+    "countdown",
+    "festival",
+    "wedding"
+   ],
+   "kinds": [
+    "answer",
+    "guide",
+    "tool",
+    "fun"
+   ],
+   "brief": "An admission ticket or boarding pass: one horizontal panel with a perforated tear line, a stub repeating the key facts, small capital field labels over large values, a barcode.",
+   "pairings": [
+    "saira-ticket",
+    "alfa-zilla",
+    "barlow-board"
+   ],
+   "palettes": [
+    {
+     "name": "pink admit-one",
+     "strategy": "stock",
+     "paper_h": 5,
+     "accent_h": 27,
+     "accent2_h": 258,
+     "volume": "mid"
+    },
+    {
+     "name": "boarding pass",
+     "strategy": "paper",
+     "paper_h": 240,
+     "accent_h": 258,
+     "accent2_h": 45,
+     "volume": "mid"
+    },
+    {
+     "name": "gold foil night",
+     "strategy": "night",
+     "paper_h": 280,
+     "accent_h": 90,
+     "accent2_h": 350,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "stub",
+    "stage",
+    "strip",
+    "tape"
+   ],
+   "textures": [
+    "perforation",
+    "stripes",
+    "clean"
+   ],
+   "motions": [
+    "settle",
+    "flap",
+    "still"
+   ],
+   "devices": [
+    "The tear line: a dashed vertical border with a half-circle notch cut from the top and bottom edges (radial-gradient mask or two pseudo-element circles in the paper colour).",
+    "Field pairs: an 11px capital label above a large value, laid in a strict grid, as on a boarding pass.",
+    "A barcode strip made from a repeating-linear-gradient of uneven bars, with the reference code in mono beneath.",
+    "A serial number rotated 90 degrees along the stub edge."
+   ],
+   "plain": "Exactly one ticket per screen. Everything outside the ticket is flat paper and plain text.",
+   "radius": "10px",
+   "scale": "firm"
+  },
+  {
+   "id": "zine",
+   "name": "Photocopied zine",
+   "near": [
+    "brutalist",
+    "newsprint",
+    "letterpress"
+   ],
+   "words": [
+    "opinion",
+    "notes",
+    "ideas",
+    "list",
+    "manifesto",
+    "rant",
+    "rules",
+    "tips",
+    "thoughts",
+    "diary",
+    "journal",
+    "news",
+    "update",
+    "digest",
+    "weekly",
+    "roundup"
+   ],
+   "kinds": [
+    "report",
+    "explainer",
+    "fun",
+    "answer",
+    "guide"
+   ],
+   "brief": "A cut-and-paste zine run through a photocopier: typewriter text, strips of paper pasted slightly crooked, marker scrawl, heavy black bars, one spot colour.",
+   "pairings": [
+    "elite-courier",
+    "anton-sourceserif",
+    "archivo-sleeve"
+   ],
+   "palettes": [
+    {
+     "name": "photocopy and highlighter",
+     "strategy": "spot",
+     "paper_h": 95,
+     "accent_h": 100,
+     "accent2_h": 27,
+     "volume": "loud"
+    },
+    {
+     "name": "photocopy and red",
+     "strategy": "spot",
+     "paper_h": 90,
+     "accent_h": 27,
+     "accent2_h": 250,
+     "volume": "loud"
+    },
+    {
+     "name": "pink paper",
+     "strategy": "stock",
+     "paper_h": 355,
+     "accent_h": 300,
+     "accent2_h": 27,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "poster",
+    "columns",
+    "mosaic",
+    "steps"
+   ],
+   "textures": [
+    "cutpaper",
+    "halftone",
+    "grain",
+    "misregister"
+   ],
+   "motions": [
+    "still",
+    "settle"
+   ],
+   "devices": [
+    "Headings as pasted strips: each word on its own ink-coloured bar with paper-coloured type, rotated between -2 and 2 degrees.",
+    "A marker underline or circle drawn as a rough SVG path in the spot colour over one phrase.",
+    "Torn-edge panels: a clip-path polygon with an uneven edge on one side.",
+    "Page furniture from the copier: a row of registration crosses and a hand-numbered page corner."
+   ],
+   "plain": "Body text is straight and readable. Rotation is for headings and at most two panels. One spot colour.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "pixel",
+   "name": "Handheld console",
+   "near": [
+    "arcade",
+    "terminal"
+   ],
+   "words": [
+    "game",
+    "games",
+    "gaming",
+    "quest",
+    "level",
+    "levels",
+    "score",
+    "points",
+    "streak",
+    "habit",
+    "habits",
+    "chores",
+    "challenge",
+    "kids",
+    "rewards",
+    "achievements",
+    "xp",
+    "progress"
+   ],
+   "kinds": [
+    "fun",
+    "dashboard",
+    "tool",
+    "answer"
+   ],
+   "brief": "An 8-bit handheld screen: a four-step palette, hard pixel edges, a status bar with hearts and coins, dialogue boxes with a stepped border, everything on an 8px grid.",
+   "pairings": [
+    "pixelify-spacemono",
+    "fredoka-nunito",
+    "lexend-atkinson"
+   ],
+   "palettes": [
+    {
+     "name": "pea-soup screen",
+     "strategy": "stock",
+     "paper_h": 120,
+     "accent_h": 150,
+     "accent2_h": 30,
+     "volume": "quiet"
+    },
+    {
+     "name": "night cartridge",
+     "strategy": "night",
+     "paper_h": 285,
+     "accent_h": 340,
+     "accent2_h": 180,
+     "volume": "loud"
+    },
+    {
+     "name": "day cartridge",
+     "strategy": "pastel",
+     "paper_h": 215,
+     "accent_h": 27,
+     "accent2_h": 95,
+     "volume": "loud"
+    }
+   ],
+   "layouts": [
+    "console",
+    "mosaic",
+    "stage",
+    "steps"
+   ],
+   "textures": [
+    "dots",
+    "scanlines",
+    "clean"
+   ],
+   "motions": [
+    "tick",
+    "bounce",
+    "count"
+   ],
+   "devices": [
+    "Dialogue box: a panel with a 4px stepped border made from box-shadows (no radius), a blinking triangle prompt at bottom right.",
+    "Progress as a segmented bar of square cells that fill one at a time with steps() timing.",
+    "A status bar across the top: label, pixel hearts or stars drawn in SVG on a grid, and a counter in the display face.",
+    "Sprites: 8 by 8 or 12 by 12 pixel figures drawn as SVG rects, one per item."
+   ],
+   "plain": "Radius is 0 everywhere. All spacing is a multiple of 8px. Body text is not pixel type.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "deco-poster",
+   "name": "Travel poster, 1930s",
+   "near": [
+    "postcard",
+    "cinema"
+   ],
+   "words": [
+    "evening",
+    "dinner",
+    "cocktail",
+    "celebration",
+    "anniversary",
+    "gala",
+    "hotel",
+    "cruise",
+    "theatre",
+    "opera",
+    "new",
+    "year",
+    "party",
+    "luxury"
+   ],
+   "kinds": [
+    "answer",
+    "guide",
+    "fun",
+    "report"
+   ],
+   "brief": "A 1930s travel or theatre poster: a deep flat ground, a sunburst or stepped skyline, hairline capitals spaced wide, gold or cream lines, strict symmetry.",
+   "pairings": [
+    "poiret-jost",
+    "limelight-jost",
+    "josefin-spectral"
+   ],
+   "palettes": [
+    {
+     "name": "teal and gold",
+     "strategy": "field",
+     "paper_h": 195,
+     "accent_h": 88,
+     "accent2_h": 30,
+     "volume": "mid"
+    },
+    {
+     "name": "oxblood and cream",
+     "strategy": "field",
+     "paper_h": 20,
+     "accent_h": 88,
+     "accent2_h": 200,
+     "volume": "mid"
+    },
+    {
+     "name": "ivory and jade",
+     "strategy": "paper",
+     "paper_h": 95,
+     "accent_h": 170,
+     "accent2_h": 60,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "poster",
+    "stage",
+    "steps",
+    "faceoff"
+   ],
+   "textures": [
+    "sunburst",
+    "grain",
+    "clean"
+   ],
+   "motions": [
+    "settle",
+    "draw",
+    "still"
+   ],
+   "devices": [
+    "A sunburst: a repeating-conic-gradient fan rising behind the title, at two tones of the ground colour.",
+    "Stepped frames: three nested 1px borders with square corner blocks, around the hero only.",
+    "A fan or chevron divider drawn in SVG between sections, symmetrical about the centre line.",
+    "Numbers in hairline capitals at 15 percent of viewport width, tracked wide."
+   ],
+   "plain": "Symmetry is the rule here, so centre the hero and nothing else. Lines are 1px. Three colours.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "mid-century",
+   "name": "Mid-century print",
+   "near": [
+    "bauhaus",
+    "swiss",
+    "seed-packet"
+   ],
+   "words": [
+    "home",
+    "house",
+    "family",
+    "plan",
+    "plans",
+    "moving",
+    "renovation",
+    "furniture",
+    "room",
+    "school",
+    "week",
+    "weekend",
+    "summary",
+    "overview",
+    "learning"
+   ],
+   "kinds": [
+    "explainer",
+    "report",
+    "guide",
+    "comparison",
+    "fun"
+   ],
+   "brief": "A 1950s textbook or print advert: off-white paper, flat shapes in mustard, teal and tomato that overlap without outlines, geometric headings, generous white space.",
+   "pairings": [
+    "jost-newsreader",
+    "fraunces-figtree",
+    "bricolage-instrument"
+   ],
+   "palettes": [
+    {
+     "name": "mustard, teal, tomato",
+     "strategy": "paper",
+     "paper_h": 95,
+     "accent_h": 80,
+     "accent2_h": 195,
+     "volume": "mid"
+    },
+    {
+     "name": "teal ground",
+     "strategy": "field",
+     "paper_h": 195,
+     "accent_h": 85,
+     "accent2_h": 35,
+     "volume": "mid"
+    },
+    {
+     "name": "grey paper and orange",
+     "strategy": "stock",
+     "paper_h": 250,
+     "accent_h": 50,
+     "accent2_h": 200,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "steps",
+    "mosaic",
+    "rail",
+    "faceoff"
+   ],
+   "textures": [
+    "grain",
+    "misregister",
+    "clean"
+   ],
+   "motions": [
+    "settle",
+    "bounce",
+    "still"
+   ],
+   "devices": [
+    "Overlapping flat shapes (a circle, a boomerang, a rounded square) behind the title, where overlaps darken with mix-blend-mode: multiply.",
+    "Section numbers inside solid circles in the accent colours, one colour per section.",
+    "Simple two-colour spot illustrations built from three or four SVG shapes per idea.",
+    "A wavy or kidney-shaped panel (border-radius with eight values) for the single key fact."
+   ],
+   "plain": "Shapes sit behind headings only. No outlines, no shadows. Text never overlaps a shape edge.",
+   "radius": "14px",
+   "scale": "firm"
+  },
+  {
+   "id": "toy-box",
+   "name": "Picture book",
+   "near": [
+    "sticker",
+    "pastel-ui",
+    "pixel"
+   ],
+   "words": [
+    "kids",
+    "kid",
+    "children",
+    "child",
+    "chores",
+    "chore",
+    "toys",
+    "birthday",
+    "party",
+    "pets",
+    "pet",
+    "dog",
+    "cat",
+    "bedtime",
+    "reward",
+    "stars",
+    "family",
+    "fun",
+    "play",
+    "school",
+    "holiday"
+   ],
+   "kinds": [
+    "fun",
+    "guide",
+    "tool",
+    "answer",
+    "dashboard"
+   ],
+   "brief": "A board book or toy box: big rounded shapes in a few strong colours, thick outlines, round friendly lettering, things that wobble a little when touched.",
+   "pairings": [
+    "fredoka-nunito",
+    "lilita-rubik",
+    "lexend-atkinson"
+   ],
+   "palettes": [
+    {
+     "name": "crayon box",
+     "strategy": "pastel",
+     "paper_h": 95,
+     "accent_h": 27,
+     "accent2_h": 250,
+     "volume": "loud"
+    },
+    {
+     "name": "bath-time blue",
+     "strategy": "pastel",
+     "paper_h": 220,
+     "accent_h": 50,
+     "accent2_h": 330,
+     "volume": "loud"
+    },
+    {
+     "name": "grass and ladybird",
+     "strategy": "stock",
+     "paper_h": 125,
+     "accent_h": 27,
+     "accent2_h": 260,
+     "volume": "loud"
+    }
+   ],
+   "layouts": [
+    "mosaic",
+    "stage",
+    "steps",
+    "strip"
+   ],
+   "textures": [
+    "dots",
+    "clean",
+    "cutpaper"
+   ],
+   "motions": [
+    "bounce",
+    "settle",
+    "count"
+   ],
+   "devices": [
+    "Chunky tokens: each item is a thick-outlined rounded tile with a flat SVG face or animal and a hard offset shadow (4px 4px 0 ink).",
+    "Star or sticker slots: empty dashed circles that fill with a pop when earned.",
+    "A wavy coloured band (SVG path) across the top that the title sits on.",
+    "Big friendly numerals in the display face inside circles, one colour per person."
+   ],
+   "plain": "Outlines are one thickness (3px). At most four colours plus ink. Text is large and left-aligned.",
+   "radius": "22px",
+   "scale": "loud"
+  },
+  {
+   "id": "night-sky",
+   "name": "Star chart",
+   "near": [
+    "cinema",
+    "atlas"
+   ],
+   "words": [
+    "night",
+    "stars",
+    "star",
+    "space",
+    "astronomy",
+    "moon",
+    "planets",
+    "sky",
+    "sleep",
+    "dream",
+    "evening",
+    "launch",
+    "rocket",
+    "satellite",
+    "orbit",
+    "eclipse",
+    "meteor"
+   ],
+   "kinds": [
+    "explainer",
+    "guide",
+    "answer",
+    "report",
+    "dashboard"
+   ],
+   "brief": "A planisphere or star atlas: deep indigo ground, hairline circles and arcs, small dots of varying size, thin wide-set capitals, cream ink.",
+   "pairings": [
+    "josefin-spectral",
+    "marcellus-vollkorn",
+    "tenor-spectral"
+   ],
+   "palettes": [
+    {
+     "name": "indigo and cream",
+     "strategy": "field",
+     "paper_h": 275,
+     "accent_h": 90,
+     "accent2_h": 200,
+     "volume": "quiet"
+    },
+    {
+     "name": "black-blue and ice",
+     "strategy": "night",
+     "paper_h": 255,
+     "accent_h": 215,
+     "accent2_h": 60,
+     "volume": "quiet"
+    },
+    {
+     "name": "dusk violet",
+     "strategy": "field",
+     "paper_h": 305,
+     "accent_h": 70,
+     "accent2_h": 190,
+     "volume": "quiet"
+    }
+   ],
+   "layouts": [
+    "stage",
+    "plate",
+    "steps",
+    "strip",
+    "console"
+   ],
+   "textures": [
+    "stars",
+    "clean",
+    "grain"
+   ],
+   "motions": [
+    "draw",
+    "settle",
+    "still"
+   ],
+   "devices": [
+    "A chart circle: concentric hairline rings with tick marks, and the content's items plotted on it as dots sized by importance, joined like a constellation.",
+    "Constellation lines: 1px lines between dots that draw on once, with labels in small wide-tracked capitals.",
+    "A phase row: a sequence of small circles partly filled, used for progress or days.",
+    "Right-ascension style rulers along the top and left edges with tiny numerals."
+   ],
+   "plain": "Stars are sparse (under 60 dots). Lines are 1px. One warm accent on the cool ground, nothing else.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "workshop",
+   "name": "Workshop crate",
+   "near": [
+    "brutalist",
+    "blueprint"
+   ],
+   "words": [
+    "diy",
+    "build",
+    "building",
+    "project",
+    "repair",
+    "fix",
+    "tools",
+    "tool",
+    "car",
+    "bike",
+    "garage",
+    "wood",
+    "parts",
+    "materials",
+    "install",
+    "maintenance",
+    "checklist",
+    "printer"
+   ],
+   "kinds": [
+    "guide",
+    "tool",
+    "report",
+    "explainer",
+    "comparison"
+   ],
+   "brief": "A workshop wall and shipping crate: kraft paper, stencilled capitals, safety-orange and black hazard stripes, a parts list with part numbers, pegboard dots.",
+   "pairings": [
+    "stencil-bitter",
+    "alfa-zilla",
+    "antonio-bitter"
+   ],
+   "palettes": [
+    {
+     "name": "kraft and safety orange",
+     "strategy": "stock",
+     "paper_h": 70,
+     "accent_h": 48,
+     "accent2_h": 250,
+     "volume": "loud"
+    },
+    {
+     "name": "pegboard grey",
+     "strategy": "stock",
+     "paper_h": 95,
+     "accent_h": 45,
+     "accent2_h": 255,
+     "volume": "mid"
+    },
+    {
+     "name": "machine green",
+     "strategy": "field",
+     "paper_h": 165,
+     "accent_h": 90,
+     "accent2_h": 45,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "steps",
+    "ledger",
+    "rail",
+    "stub"
+   ],
+   "textures": [
+    "stripes",
+    "dots",
+    "grain",
+    "stamp"
+   ],
+   "motions": [
+    "still",
+    "settle",
+    "tick"
+   ],
+   "devices": [
+    "A hazard band: 45-degree accent and ink stripes, 12px high, across the top of the page or the warning only.",
+    "A parts list: quantity, part number in mono, name, with a tick box per row that can be checked.",
+    "Stencil labels with corner brackets (four small L shapes) around the title, like crate marking.",
+    "Step plates: each step in a panel with a big stencil number and a small exploded-view SVG."
+   ],
+   "plain": "Stripes appear once. Kraft is the only texture. Body text is plain slab on plain stock.",
+   "radius": "3px",
+   "scale": "firm"
+  },
+  {
+   "id": "letterpress",
+   "name": "Print-shop playbill",
+   "near": [
+    "newsprint",
+    "zine",
+    "almanac"
+   ],
+   "words": [
+    "announcement",
+    "event",
+    "result",
+    "results",
+    "winner",
+    "winners",
+    "award",
+    "news",
+    "launch",
+    "sale",
+    "opening",
+    "big",
+    "notice",
+    "headline",
+    "celebration"
+   ],
+   "kinds": [
+    "answer",
+    "report",
+    "fun",
+    "comparison"
+   ],
+   "brief": "A wood-type playbill: every line a different size and face, each stretched to fill the measure, fat slab and condensed gothic stacked tight, cream paper, black and one red.",
+   "pairings": [
+    "ultra-caslon",
+    "abril-publicsans",
+    "alfa-zilla"
+   ],
+   "palettes": [
+    {
+     "name": "cream, black and red",
+     "strategy": "spot",
+     "paper_h": 90,
+     "accent_h": 27,
+     "accent2_h": 255,
+     "volume": "loud"
+    },
+    {
+     "name": "blue sugar paper",
+     "strategy": "stock",
+     "paper_h": 245,
+     "accent_h": 27,
+     "accent2_h": 95,
+     "volume": "mid"
+    },
+    {
+     "name": "yellow bill",
+     "strategy": "stock",
+     "paper_h": 98,
+     "accent_h": 27,
+     "accent2_h": 260,
+     "volume": "loud"
+    }
+   ],
+   "layouts": [
+    "poster",
+    "columns",
+    "faceoff",
+    "tape"
+   ],
+   "textures": [
+    "grain",
+    "misregister",
+    "clean"
+   ],
+   "motions": [
+    "settle",
+    "still"
+   ],
+   "devices": [
+    "A stacked headline: three to five lines, each a different size chosen so every line is the same width, alternating the fat face and the condensed face.",
+    "Printer's ornaments: a pointing hand, stars or a rule of small diamonds between lines, drawn in SVG.",
+    "Thick-and-thin double rules above and below the headline block.",
+    "One word or number in red, slightly over-inked (a 1px text-shadow of the same red)."
+   ],
+   "plain": "Only the headline block is loud. Below it, one calm column of serif text. One red thing.",
+   "radius": "0",
+   "scale": "loud"
+  },
+  {
+   "id": "datasheet",
+   "name": "Component datasheet",
+   "near": [
+    "blueprint",
+    "swiss",
+    "lab-notebook"
+   ],
+   "words": [
+    "spec",
+    "specs",
+    "specification",
+    "product",
+    "products",
+    "laptop",
+    "phone",
+    "camera",
+    "hardware",
+    "comparison",
+    "compare",
+    "features",
+    "options",
+    "model",
+    "models",
+    "api",
+    "reference",
+    "review",
+    "buy"
+   ],
+   "kinds": [
+    "comparison",
+    "report",
+    "explainer",
+    "tool",
+    "dashboard"
+   ],
+   "brief": "An electronics datasheet or service manual: numbered sections, a title block with document number and revision, dense tables with units, small line diagrams, notes marked with superscripts.",
+   "pairings": [
+    "plexcond-plex",
+    "besley-plex",
+    "chakra-overpass"
+   ],
+   "palettes": [
+    {
+     "name": "white and process blue",
+     "strategy": "paper",
+     "paper_h": 250,
+     "accent_h": 255,
+     "accent2_h": 45,
+     "volume": "quiet"
+    },
+    {
+     "name": "grey manual and orange",
+     "strategy": "stock",
+     "paper_h": 255,
+     "accent_h": 48,
+     "accent2_h": 255,
+     "volume": "quiet"
+    },
+    {
+     "name": "yellow service sheet",
+     "strategy": "stock",
+     "paper_h": 100,
+     "accent_h": 262,
+     "accent2_h": 27,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "board",
+    "ledger",
+    "rail",
+    "margin"
+   ],
+   "textures": [
+    "clean",
+    "graph"
+   ],
+   "motions": [
+    "still",
+    "count"
+   ],
+   "devices": [
+    "A title block: a ruled box top right with small labelled cells (DOC, REV, DATE, PAGE) holding real values from the content.",
+    "Tables with a units column, min / typ / max style columns, and the chosen option marked by a solid corner triangle.",
+    "Numbered section headings (1.2 Electrical) with a hairline running to the right margin.",
+    "Pin-out style diagrams: a simple outline with numbered leader lines to labels."
+   ],
+   "plain": "One accent, used for the chosen row and links. No cards, no icons. Tables are the design.",
+   "radius": "2px",
+   "scale": "quiet"
+  },
+  {
+   "id": "encyclopedia",
+   "name": "Encyclopedia plate",
+   "near": [
+    "field-guide",
+    "museum-label",
+    "almanac"
+   ],
+   "words": [
+    "how",
+    "why",
+    "explain",
+    "explained",
+    "guide",
+    "animals",
+    "animal",
+    "body",
+    "nature",
+    "works",
+    "anatomy",
+    "learn",
+    "facts",
+    "dinosaur",
+    "dinosaurs",
+    "birds",
+    "insects",
+    "species"
+   ],
+   "kinds": [
+    "explainer",
+    "guide",
+    "report",
+    "comparison"
+   ],
+   "brief": "A plate from an illustrated encyclopedia: a large labelled figure with numbered leader lines, a key beneath, two columns of small serif text, a plate number in roman numerals.",
+   "pairings": [
+    "oldstandard",
+    "fell-caslon",
+    "marcellus-vollkorn"
+   ],
+   "palettes": [
+    {
+     "name": "ivory plate",
+     "strategy": "paper",
+     "paper_h": 95,
+     "accent_h": 30,
+     "accent2_h": 235,
+     "volume": "quiet"
+    },
+    {
+     "name": "tinted plate",
+     "strategy": "stock",
+     "paper_h": 85,
+     "accent_h": 205,
+     "accent2_h": 30,
+     "volume": "quiet"
+    },
+    {
+     "name": "slate lecture",
+     "strategy": "night",
+     "paper_h": 220,
+     "accent_h": 85,
+     "accent2_h": 200,
+     "volume": "quiet"
+    }
+   ],
+   "layouts": [
+    "plate",
+    "columns",
+    "margin",
+    "steps"
+   ],
+   "textures": [
+    "grain",
+    "clean",
+    "halftone"
+   ],
+   "motions": [
+    "draw",
+    "settle",
+    "still"
+   ],
+   "devices": [
+    "The figure: one large SVG drawing with thin numbered leader lines, and a key that lists the numbers; hovering a key row highlights the part.",
+    "Plate furniture: PLATE IV top right in small capitals, Fig. numbers in italic under each drawing.",
+    "Two text columns with a hairline between and a run-in small-caps heading at the start of each entry.",
+    "Cross-references in italic with a small arrow (see Fig. 3), linking within the page."
+   ],
+   "plain": "One figure per screen. Ink and one tint. No boxes around text.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "chalkboard",
+   "name": "Market chalkboard",
+   "near": [
+    "notebook",
+    "recipe-card"
+   ],
+   "words": [
+    "menu",
+    "prices",
+    "price",
+    "today",
+    "specials",
+    "cafe",
+    "market",
+    "shop",
+    "list",
+    "offers",
+    "lunch",
+    "drinks",
+    "coffee",
+    "week",
+    "school",
+    "class",
+    "lesson"
+   ],
+   "kinds": [
+    "answer",
+    "guide",
+    "fun",
+    "comparison"
+   ],
+   "brief": "A cafe or market board: dark slate, chalk-white lettering in mixed sizes, coloured chalk for prices, a hand-ruled frame, small drawn flourishes.",
+   "pairings": [
+    "yeseva-karla",
+    "young-karla",
+    "fredoka-nunito"
+   ],
+   "palettes": [
+    {
+     "name": "slate and chalk",
+     "strategy": "night",
+     "paper_h": 170,
+     "accent_h": 95,
+     "accent2_h": 20,
+     "volume": "mid"
+    },
+    {
+     "name": "green board",
+     "strategy": "field",
+     "paper_h": 160,
+     "accent_h": 95,
+     "accent2_h": 20,
+     "volume": "mid"
+    },
+    {
+     "name": "blackboard blue",
+     "strategy": "night",
+     "paper_h": 240,
+     "accent_h": 90,
+     "accent2_h": 350,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "columns",
+    "poster",
+    "faceoff",
+    "mosaic"
+   ],
+   "textures": [
+    "grain",
+    "clean"
+   ],
+   "motions": [
+    "settle",
+    "draw",
+    "still"
+   ],
+   "devices": [
+    "Dotted leaders between an item and its price, with the price in coloured chalk in the display face.",
+    "A hand-ruled frame: a 2px border with a second, slightly rotated (0.4deg) border over it so the corners do not quite meet.",
+    "Chalk underlines and stars drawn as rough SVG paths with round caps under section names.",
+    "A smudge: one soft radial-gradient patch at 6 percent white where something was rubbed out."
+   ],
+   "plain": "Chalk colours: white, one warm, one cool. Handwriting only for small asides; items stay in the sans.",
+   "radius": "4px",
+   "scale": "firm"
+  },
+  {
+   "id": "monograph",
+   "name": "Architecture monograph",
+   "near": [
+    "swiss",
+    "museum-label",
+    "magazine"
+   ],
+   "words": [
+    "strategy",
+    "decision",
+    "summary",
+    "proposal",
+    "plan",
+    "review",
+    "year",
+    "portfolio",
+    "work",
+    "career",
+    "goals",
+    "goal",
+    "priorities",
+    "essay",
+    "thinking"
+   ],
+   "kinds": [
+    "report",
+    "answer",
+    "explainer",
+    "comparison"
+   ],
+   "brief": "An architecture or design monograph: a strict modular grid shown by thin lines, one very large light headline, tiny captions, numbered pages of content with wide margins.",
+   "pairings": [
+    "bricolage-instrument",
+    "epilogue-literata",
+    "schibsted-literata"
+   ],
+   "palettes": [
+    {
+     "name": "paper and vermilion",
+     "strategy": "paper",
+     "paper_h": 95,
+     "accent_h": 35,
+     "accent2_h": 255,
+     "volume": "mid"
+    },
+    {
+     "name": "concrete grey",
+     "strategy": "stock",
+     "paper_h": 250,
+     "accent_h": 35,
+     "accent2_h": 255,
+     "volume": "quiet"
+    },
+    {
+     "name": "ink page",
+     "strategy": "night",
+     "paper_h": 265,
+     "accent_h": 55,
+     "accent2_h": 200,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "rail",
+    "margin",
+    "poster",
+    "columns"
+   ],
+   "textures": [
+    "clean",
+    "graph"
+   ],
+   "motions": [
+    "settle",
+    "still"
+   ],
+   "devices": [
+    "Visible grid: 1px vertical lines at the column edges running the full page height, with content snapping to them.",
+    "A headline at 9 to 12 percent of viewport width in the lightest weight, with one word in the heaviest.",
+    "Folio numbers and running section names in 11px capitals pinned to the left rail.",
+    "Figures bleed to the right edge of the viewport while text stays in the grid."
+   ],
+   "plain": "One accent word. No fills, no cards, no icons. Captions are small and grey; everything else is large or absent.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "mission",
+   "name": "Mission manual",
+   "near": [
+    "blueprint",
+    "cockpit",
+    "datasheet"
+   ],
+   "words": [
+    "launch",
+    "checklist",
+    "procedure",
+    "deploy",
+    "release",
+    "migration",
+    "plan",
+    "countdown",
+    "steps",
+    "rollout",
+    "timeline",
+    "project",
+    "milestones",
+    "roadmap",
+    "status"
+   ],
+   "kinds": [
+    "guide",
+    "dashboard",
+    "report",
+    "tool",
+    "answer"
+   ],
+   "brief": "A 1970s flight-operations manual: grey paper, a black title band, orange tabs, numbered procedures with check boxes, T-minus times in a left column, squared-off capitals.",
+   "pairings": [
+    "chakra-overpass",
+    "plexcond-plex",
+    "b612-panel"
+   ],
+   "palettes": [
+    {
+     "name": "manual grey and orange",
+     "strategy": "stock",
+     "paper_h": 255,
+     "accent_h": 50,
+     "accent2_h": 255,
+     "volume": "mid"
+    },
+    {
+     "name": "white and worm red",
+     "strategy": "paper",
+     "paper_h": 250,
+     "accent_h": 30,
+     "accent2_h": 255,
+     "volume": "loud"
+    },
+    {
+     "name": "console night",
+     "strategy": "night",
+     "paper_h": 250,
+     "accent_h": 55,
+     "accent2_h": 200,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "steps",
+    "board",
+    "rail",
+    "console",
+    "stage"
+   ],
+   "textures": [
+    "clean",
+    "stripes",
+    "dots"
+   ],
+   "motions": [
+    "tick",
+    "count",
+    "still"
+   ],
+   "devices": [
+    "A T-minus column: every step has a time or sequence code in mono at the left, joined by a vertical rule with ticks.",
+    "GO / NO-GO boxes: square outlined cells per item that fill with good, warn or bad colour and a two-letter code.",
+    "Index tabs down the right edge, one per section, the current one in the accent colour.",
+    "A black title band with document number, revision and a small roundel drawn in SVG."
+   ],
+   "plain": "Orange is for the current step and tabs only. No rounded corners. One icon style or none.",
+   "radius": "2px",
+   "scale": "firm"
+  },
+  {
+   "id": "exchange",
+   "name": "Financial pages",
+   "near": [
+    "newsprint",
+    "ledger"
+   ],
+   "words": [
+    "stocks",
+    "shares",
+    "market",
+    "markets",
+    "investment",
+    "investments",
+    "portfolio",
+    "pension",
+    "fund",
+    "crypto",
+    "economy",
+    "rates",
+    "inflation",
+    "net",
+    "worth",
+    "returns"
+   ],
+   "kinds": [
+    "report",
+    "dashboard",
+    "comparison",
+    "answer"
+   ],
+   "brief": "The financial pages on salmon paper: narrow columns, small tables of closing figures, up and down triangles, a lead paragraph in larger serif, thin rules between everything.",
+   "pairings": [
+    "dmserif-newsreader",
+    "schibsted-literata",
+    "caslon-franklin"
+   ],
+   "palettes": [
+    {
+     "name": "salmon pages",
+     "strategy": "stock",
+     "paper_h": 55,
+     "accent_h": 255,
+     "accent2_h": 150,
+     "volume": "quiet"
+    },
+    {
+     "name": "grey city edition",
+     "strategy": "paper",
+     "paper_h": 90,
+     "accent_h": 255,
+     "accent2_h": 27,
+     "volume": "quiet"
+    },
+    {
+     "name": "evening edition",
+     "strategy": "night",
+     "paper_h": 255,
+     "accent_h": 80,
+     "accent2_h": 150,
+     "volume": "quiet"
+    }
+   ],
+   "layouts": [
+    "columns",
+    "board",
+    "ledger",
+    "rail",
+    "poster"
+   ],
+   "textures": [
+    "clean",
+    "grain"
+   ],
+   "motions": [
+    "still",
+    "count"
+   ],
+   "devices": [
+    "Index strip: a row of four to six key figures, each a label, a number and a small up or down triangle with the change, separated by vertical hairlines.",
+    "Closing-price tables set in 14px with tabular figures, right-aligned, changes coloured good or bad.",
+    "A lead paragraph across two columns in 1.35 times body size with a three-line drop cap.",
+    "Tiny sparklines (48 by 14px SVG polylines) inside table cells."
+   ],
+   "plain": "Salmon and ink do the work. Good and bad colours only on changes. No cards, no icons.",
+   "radius": "0",
+   "scale": "quiet"
+  },
+  {
+   "id": "cassette",
+   "name": "Cassette inlay",
+   "near": [
+    "arcade",
+    "record-sleeve"
+   ],
+   "words": [
+    "playlist",
+    "mix",
+    "music",
+    "party",
+    "road",
+    "trip",
+    "summer",
+    "podcast",
+    "radio",
+    "retro",
+    "eighties",
+    "nineties",
+    "favourites",
+    "recap",
+    "wrapped"
+   ],
+   "kinds": [
+    "fun",
+    "answer",
+    "guide"
+   ],
+   "brief": "A home-taped cassette inlay: horizontal sunset bands, a ruled track list written in, side A and side B, squared type, a spine with the title running sideways.",
+   "pairings": [
+    "syne-familjen",
+    "chakra-overpass",
+    "archivo-sleeve"
+   ],
+   "palettes": [
+    {
+     "name": "sunset bands",
+     "strategy": "night",
+     "paper_h": 300,
+     "accent_h": 50,
+     "accent2_h": 350,
+     "volume": "loud"
+    },
+    {
+     "name": "chrome tape",
+     "strategy": "stock",
+     "paper_h": 250,
+     "accent_h": 340,
+     "accent2_h": 200,
+     "volume": "mid"
+    },
+    {
+     "name": "neon on cream",
+     "strategy": "paper",
+     "paper_h": 95,
+     "accent_h": 350,
+     "accent2_h": 200,
+     "volume": "loud"
+    }
+   ],
+   "layouts": [
+    "faceoff",
+    "strip",
+    "stub",
+    "mosaic"
+   ],
+   "textures": [
+    "stripes",
+    "scanlines",
+    "grain"
+   ],
+   "motions": [
+    "slide",
+    "settle",
+    "bounce"
+   ],
+   "devices": [
+    "Sunset bands: five horizontal stripes stepping from accent to accent-2, each thinner than the last, across the hero only.",
+    "Side A / Side B: content split into two ruled lists with handwritten-length lines and running times that total at the bottom.",
+    "A spine: a narrow vertical strip at the left with the title rotated 90 degrees.",
+    "Two tape reels drawn in SVG (circles with six teeth) that turn slowly while something plays or loads."
+   ],
+   "plain": "Bands appear once. Lists are plain ruled lines. Squared type for headings only.",
+   "radius": "8px",
+   "scale": "firm"
+  },
+  {
+   "id": "scrapbook",
+   "name": "Scrapbook",
+   "near": [
+    "notebook",
+    "sticker",
+    "postcard"
+   ],
+   "words": [
+    "memories",
+    "memory",
+    "photos",
+    "year",
+    "family",
+    "holiday",
+    "baby",
+    "wedding",
+    "anniversary",
+    "friends",
+    "recap",
+    "moments",
+    "highlights",
+    "christmas",
+    "gift",
+    "gifts",
+    "wishlist"
+   ],
+   "kinds": [
+    "fun",
+    "guide",
+    "answer"
+   ],
+   "brief": "A family scrapbook page: photos and notes fixed with tape at slight angles on coloured sugar paper, typewriter labels, handwritten captions, a few paper cut-outs.",
+   "pairings": [
+    "young-karla",
+    "elite-courier",
+    "fraunces-figtree"
+   ],
+   "palettes": [
+    {
+     "name": "sugar paper blue",
+     "strategy": "stock",
+     "paper_h": 235,
+     "accent_h": 45,
+     "accent2_h": 340,
+     "volume": "mid"
+    },
+    {
+     "name": "kraft album",
+     "strategy": "stock",
+     "paper_h": 72,
+     "accent_h": 20,
+     "accent2_h": 200,
+     "volume": "mid"
+    },
+    {
+     "name": "lilac page",
+     "strategy": "stock",
+     "paper_h": 305,
+     "accent_h": 45,
+     "accent2_h": 170,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "mosaic",
+    "strip",
+    "steps",
+    "stage"
+   ],
+   "textures": [
+    "cutpaper",
+    "grain",
+    "dots"
+   ],
+   "motions": [
+    "settle",
+    "bounce",
+    "still"
+   ],
+   "devices": [
+    "Taped items: each card rotated between -3 and 3 degrees with a strip of translucent tape (a 64 by 22px tinted rectangle) over one corner.",
+    "Typewriter labels on small white strips with a hard 1px shadow, one per item.",
+    "Handwritten captions in the accent face under items, with a drawn arrow or heart in SVG.",
+    "Photo corners: four small triangles on the hero image or figure instead of a border."
+   ],
+   "plain": "Rotation never exceeds 3 degrees and text inside a card is straight. One tape colour.",
+   "radius": "3px",
+   "scale": "firm"
+  },
+  {
+   "id": "receipt",
+   "name": "Till receipt",
+   "near": [
+    "terminal",
+    "ledger",
+    "ticket"
+   ],
+   "words": [
+    "total",
+    "sum",
+    "cost",
+    "calculator",
+    "calculate",
+    "bill",
+    "split",
+    "tip",
+    "shopping",
+    "order",
+    "subscription",
+    "subscriptions",
+    "monthly",
+    "fees",
+    "how",
+    "much",
+    "afford",
+    "estimate",
+    "quote"
+   ],
+   "kinds": [
+    "tool",
+    "answer",
+    "comparison",
+    "report"
+   ],
+   "brief": "A till receipt: one narrow column of mono type on white thermal paper, dashed separators, items left and amounts right, the total in double height, a zigzag torn edge.",
+   "pairings": [
+    "martian-sometype",
+    "alfa-zilla",
+    "besley-plex"
+   ],
+   "palettes": [
+    {
+     "name": "thermal paper on counter",
+     "strategy": "paper",
+     "paper_h": 250,
+     "accent_h": 27,
+     "accent2_h": 255,
+     "volume": "quiet"
+    },
+    {
+     "name": "pink duplicate",
+     "strategy": "stock",
+     "paper_h": 5,
+     "accent_h": 262,
+     "accent2_h": 27,
+     "volume": "quiet"
+    },
+    {
+     "name": "night kiosk",
+     "strategy": "night",
+     "paper_h": 90,
+     "accent_h": 95,
+     "accent2_h": 150,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "tape",
+    "stub",
+    "stage",
+    "rail",
+    "faceoff"
+   ],
+   "textures": [
+    "perforation",
+    "grain",
+    "clean"
+   ],
+   "motions": [
+    "count",
+    "tick",
+    "still"
+   ],
+   "devices": [
+    "The tape: a single column 34 to 40 characters wide centred on a darker counter-top ground, with a zigzag bottom edge cut by clip-path.",
+    "Item lines: name left, amount right, joined by dot leaders; separators are rows of dashes or equals signs in mono.",
+    "The total in double-height type between two heavy rules, with a count-up on load.",
+    "Receipt furniture: a store-style header in wide capitals, date and till number, a barcode and a thank-you line at the foot."
+   ],
+   "plain": "The tape is the only panel. Controls sit outside it on the counter. One accent for the total or the saving.",
+   "radius": "0",
+   "scale": "firm"
+  },
+  {
+   "id": "highway",
+   "name": "Road signage",
+   "near": [
+    "transit",
+    "timetable"
+   ],
+   "words": [
+    "directions",
+    "drive",
+    "driving",
+    "road",
+    "route",
+    "commute",
+    "traffic",
+    "journey",
+    "distance",
+    "miles",
+    "km",
+    "navigation",
+    "parking",
+    "moving",
+    "relocation",
+    "choices",
+    "choose",
+    "which"
+   ],
+   "kinds": [
+    "guide",
+    "comparison",
+    "answer",
+    "explainer"
+   ],
+   "brief": "Motorway signs: a strong blue or green panel with a white keyline and rounded corners, white lettering in the road alphabet, yellow route numbers, big arrows, distances right-aligned.",
+   "pairings": [
+    "overpass-sign",
+    "barlow-board",
+    "lexend-atkinson"
+   ],
+   "palettes": [
+    {
+     "name": "motorway blue",
+     "strategy": "field",
+     "paper_h": 255,
+     "accent_h": 95,
+     "accent2_h": 150,
+     "volume": "loud"
+    },
+    {
+     "name": "primary-route green",
+     "strategy": "field",
+     "paper_h": 160,
+     "accent_h": 95,
+     "accent2_h": 255,
+     "volume": "loud"
+    },
+    {
+     "name": "white local sign",
+     "strategy": "paper",
+     "paper_h": 250,
+     "accent_h": 255,
+     "accent2_h": 27,
+     "volume": "mid"
+    }
+   ],
+   "layouts": [
+    "steps",
+    "faceoff",
+    "strip",
+    "stage"
+   ],
+   "textures": [
+    "clean",
+    "stripes"
+   ],
+   "motions": [
+    "settle",
+    "slide",
+    "still"
+   ],
+   "devices": [
+    "Sign panels: a ground-colour panel with a 3px light keyline inset 4px from the edge and 12px corners; one per choice or stage.",
+    "Route patches: small rounded rectangles in the accent colour holding a code (A1, Day 2), set inline before a name.",
+    "Arrows drawn in SVG with the standard chunky head, as the only pictograms.",
+    "A distance column: names left, numbers right in the same size, no leaders."
+   ],
+   "plain": "Three colours. Panels are for choices and stages only; explanation sits on plain ground between them.",
+   "radius": "12px",
+   "scale": "loud"
+  }
+ ]
+}

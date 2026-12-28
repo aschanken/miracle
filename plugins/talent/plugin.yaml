@@ -1,0 +1,35 @@
+id: talent
+name: Talent
+description: Local Qwen 4 inference telemetry, VRAM & tok/s sparkbar, active lease & FLARE GPU baton status, Pathway Oracle quotas, and Dynamo circuits radar with an interactive MCP App mission deck.
+tier: 3
+rail:
+  label: Talent
+  glyph: flame
+settings:
+  - key: talentUrl
+    label: Talent URL
+    description: Local loopback URL where Talent answers on this host.
+    type: string
+    default: "http://127.0.0.1:7420"
+  - key: llamaUrl
+    label: llama.cpp URL
+    description: Local loopback URL for llama-server slot and model probes.
+    type: string
+    default: "http://127.0.0.1:8091"
+  - key: workspaceDir
+    label: Workspace root
+    description: Directory scanned by talent.circuits for .project/circuits/*.yaml definitions.
+    type: string
+    default: ""
+secrets:
+  - name: TALENT_TOKEN
+    required: false
+    description: Optional bearer token when Talent sits behind an auth proxy.
+watch:
+  - id: talent
+    label: Talent
+    url: "${settings.talentUrl}/api/health"
+    group: models
+mcp:
+  command: node
+  args: [server.mjs]

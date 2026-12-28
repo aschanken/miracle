@@ -1,0 +1,2761 @@
+{
+ "about": "Curated open-licence families from the @fontsource packages, read by fonts.py and direction.py. Run fonts.py verify --update after editing.",
+ "overused": [
+  "Inter",
+  "Roboto",
+  "Open Sans",
+  "Lato",
+  "Montserrat",
+  "Poppins",
+  "Space Grotesk",
+  "Playfair Display",
+  "Raleway",
+  "Oswald",
+  "Bebas Neue",
+  "DM Sans",
+  "Manrope",
+  "Geist",
+  "Instrument Serif",
+  "Cormorant (Miracle's own)"
+ ],
+ "families": [
+  {
+   "id": "fraunces",
+   "name": "Fraunces",
+   "class": "oldstyle",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Soft old-style with a slight wobble. Warm headings for food, gardens, family pages; at 600 to 900 it has real presence. Italic is lovely for one word of emphasis.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 17968,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 36444
+  },
+  {
+   "id": "newsreader",
+   "name": "Newsreader",
+   "class": "transitional",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "A news text face with a sharp italic. Long reading, reports and digests; set headings in the 500 italic for a quiet editorial voice.",
+   "weights": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 22480,
+   "wght": [
+    200,
+    800
+   ],
+   "var_bytes": 58084
+  },
+  {
+   "id": "literata",
+   "name": "Literata",
+   "class": "transitional",
+   "roles": [
+    "text"
+   ],
+   "for": "Book face made for screens. The safest long-form body when the heading face is loud.",
+   "weights": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 20420,
+   "wght": [
+    200,
+    900
+   ],
+   "var_bytes": 52496
+  },
+  {
+   "id": "source-serif-4",
+   "name": "Source Serif 4",
+   "class": "transitional",
+   "roles": [
+    "text"
+   ],
+   "for": "Even, neutral serif with good figures. Body text for explainers and reference pages; pairs with almost any sans.",
+   "weights": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 20088,
+   "wght": [
+    200,
+    900
+   ],
+   "var_bytes": 50936
+  },
+  {
+   "id": "libre-caslon-text",
+   "name": "Libre Caslon Text",
+   "class": "oldstyle",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Caslon: the look of eighteenth-century print. Almanacs, menus, anything that should feel printed rather than typed.",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 24972
+  },
+  {
+   "id": "libre-baskerville",
+   "name": "Libre Baskerville",
+   "class": "transitional",
+   "roles": [
+    "text"
+   ],
+   "for": "Wide, open Baskerville. Short reading passages and captions; too wide for dense tables.",
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 20108,
+   "wght": [
+    400,
+    700
+   ],
+   "var_bytes": 33872
+  },
+  {
+   "id": "old-standard-tt",
+   "name": "Old Standard TT",
+   "class": "didone",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "The face of old scientific journals and textbooks. Encyclopedia plates, lab reports, figure captions.",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 23676
+  },
+  {
+   "id": "spectral",
+   "name": "Spectral",
+   "class": "oldstyle",
+   "roles": [
+    "text"
+   ],
+   "for": "Light, elegant screen serif with true italics. Museum labels and calm explainers.",
+   "weights": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 21696
+  },
+  {
+   "id": "vollkorn",
+   "name": "Vollkorn",
+   "class": "oldstyle",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Sturdy, dark old-style. Holds up small and on tinted paper; good for field notes.",
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 25448,
+   "wght": [
+    400,
+    900
+   ],
+   "var_bytes": 46356
+  },
+  {
+   "id": "bodoni-moda",
+   "name": "Bodoni Moda",
+   "class": "didone",
+   "roles": [
+    "display"
+   ],
+   "for": "High-contrast Didone. One large headline on a magazine or record-sleeve page; never body text.",
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 14528,
+   "wght": [
+    400,
+    900
+   ],
+   "var_bytes": 25884
+  },
+  {
+   "id": "dm-serif-display",
+   "name": "DM Serif Display",
+   "class": "didone",
+   "roles": [
+    "display"
+   ],
+   "for": "Friendly Didone in one weight. Big numerals and short titles at 48px and up.",
+   "weights": [
+    400
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 24744
+  },
+  {
+   "id": "young-serif",
+   "name": "Young Serif",
+   "class": "oldstyle",
+   "roles": [
+    "display"
+   ],
+   "for": "Chunky old-style, one weight. Headings with warmth and weight for cookbooks and print-shop pages.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 26992
+  },
+  {
+   "id": "gloock",
+   "name": "Gloock",
+   "class": "didone",
+   "roles": [
+    "display"
+   ],
+   "for": "Heavy, sharp display serif. Posters and one-big-answer pages.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 26356
+  },
+  {
+   "id": "abril-fatface",
+   "name": "Abril Fatface",
+   "class": "didone",
+   "roles": [
+    "display"
+   ],
+   "for": "Fat face from nineteenth-century posters. A single word or number set very large.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 13156
+  },
+  {
+   "id": "besley",
+   "name": "Besley",
+   "class": "slab",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Clarendon: bracketed slab from playbills and ledgers. Headings for ledgers, timetables with character, workshop pages.",
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 18380,
+   "wght": [
+    400,
+    900
+   ],
+   "var_bytes": 36592
+  },
+  {
+   "id": "bitter",
+   "name": "Bitter",
+   "class": "slab",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Slab made for screens. Readable body with a workmanlike feel; pairs with condensed sans headings.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 18568,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 34072
+  },
+  {
+   "id": "zilla-slab",
+   "name": "Zilla Slab",
+   "class": "slab",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Crisp, slightly technical slab. Manuals, tickets, tools.",
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 26468
+  },
+  {
+   "id": "alfa-slab-one",
+   "name": "Alfa Slab One",
+   "class": "slab",
+   "roles": [
+    "display"
+   ],
+   "for": "Very heavy slab. Stamps, totals and poster words; one use per page.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 19052
+  },
+  {
+   "id": "ultra",
+   "name": "Ultra",
+   "class": "slab",
+   "roles": [
+    "display"
+   ],
+   "for": "Wood-type fat slab. Print-shop posters and matchday headlines.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "Apache-2.0",
+   "bytes": 15464
+  },
+  {
+   "id": "rye",
+   "name": "Rye",
+   "class": "slab",
+   "roles": [
+    "display"
+   ],
+   "for": "Western wood type with spurs. A playful poster word only; reads as a joke if overused.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 41416
+  },
+  {
+   "id": "im-fell-english",
+   "name": "IM Fell English",
+   "class": "oldstyle",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Rough seventeenth-century printing type. Almanac titles and chart-room labels; keep body text elsewhere.",
+   "weights": [
+    400
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 59880
+  },
+  {
+   "id": "dm-serif-text",
+   "name": "DM Serif Text",
+   "class": "transitional",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Companion to DM Serif Display for sizes under 40px. Sub-headings and pull quotes.",
+   "weights": [
+    400
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 24512
+  },
+  {
+   "id": "yeseva-one",
+   "name": "Yeseva One",
+   "class": "didone",
+   "roles": [
+    "display"
+   ],
+   "for": "Soft, round display serif. Menus and postcards.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 17492
+  },
+  {
+   "id": "archivo",
+   "name": "Archivo",
+   "class": "grotesque",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Grotesque with a width axis feel; heavy weights are strong and compact. Swiss posters, record sleeves, matchday numbers.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 14700,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 34928
+  },
+  {
+   "id": "archivo-narrow",
+   "name": "Archivo Narrow",
+   "class": "condensed",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Narrow grotesque. Dense tables and timetables where columns are tight.",
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 11796,
+   "wght": [
+    400,
+    700
+   ],
+   "var_bytes": 18692
+  },
+  {
+   "id": "archivo-black",
+   "name": "Archivo Black",
+   "class": "heavy",
+   "roles": [
+    "display"
+   ],
+   "for": "One very heavy weight. Poster headlines and big numerals.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 18604
+  },
+  {
+   "id": "chivo",
+   "name": "Chivo",
+   "class": "grotesque",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Newspaper grotesque with a firm black weight. Reports and broadsheet headlines.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 15308,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 33220
+  },
+  {
+   "id": "libre-franklin",
+   "name": "Libre Franklin",
+   "class": "grotesque",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Franklin Gothic revival. American news and signage feel; reliable for body and headings alike.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 15900,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 29292
+  },
+  {
+   "id": "public-sans",
+   "name": "Public Sans",
+   "class": "grotesque",
+   "roles": [
+    "text"
+   ],
+   "for": "Plain, strong government-form sans. Tools, forms and tables that must be read without effort.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 14632,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 26832
+  },
+  {
+   "id": "figtree",
+   "name": "Figtree",
+   "class": "geometric",
+   "roles": [
+    "text"
+   ],
+   "for": "Clean, friendly geometric. Body and interface text beside a characterful heading face.",
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 11384,
+   "wght": [
+    300,
+    900
+   ],
+   "var_bytes": 20156
+  },
+  {
+   "id": "work-sans",
+   "name": "Work Sans",
+   "class": "grotesque",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Slightly wide early-grotesque. Calm body text; thin weights work large.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 19900,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 50316
+  },
+  {
+   "id": "instrument-sans",
+   "name": "Instrument Sans",
+   "class": "grotesque",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Tight, precise contemporary sans. Museum labels, control rooms, dashboards.",
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 16860,
+   "wght": [
+    400,
+    700
+   ],
+   "var_bytes": 30092
+  },
+  {
+   "id": "bricolage-grotesque",
+   "name": "Bricolage Grotesque",
+   "class": "grotesque",
+   "roles": [
+    "display"
+   ],
+   "for": "Grotesque with ink traps and odd joins. Headings with personality for zines and family pages.",
+   "weights": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 22364,
+   "wght": [
+    200,
+    800
+   ],
+   "var_bytes": 41248
+  },
+  {
+   "id": "familjen-grotesk",
+   "name": "Familjen Grotesk",
+   "class": "grotesque",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Swedish grotesque with a quirky rhythm. Small pages that want to feel made by a person.",
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 11700,
+   "wght": [
+    400,
+    700
+   ],
+   "var_bytes": 18916
+  },
+  {
+   "id": "schibsted-grotesk",
+   "name": "Schibsted Grotesk",
+   "class": "grotesque",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "News-brand grotesque. Dense digests and dashboards.",
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 24344,
+   "wght": [
+    400,
+    900
+   ],
+   "var_bytes": 46752
+  },
+  {
+   "id": "hanken-grotesk",
+   "name": "Hanken Grotesk",
+   "class": "grotesque",
+   "roles": [
+    "text"
+   ],
+   "for": "Even, quiet workhorse. Use when the page's character comes from layout and colour, not type.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 13460,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 34704
+  },
+  {
+   "id": "ibm-plex-sans",
+   "name": "IBM Plex Sans",
+   "class": "grotesque",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Engineered, squared details. Technical explainers, manuals, drafting sheets.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 22588,
+   "wght": [
+    100,
+    700
+   ],
+   "var_bytes": 45712
+  },
+  {
+   "id": "ibm-plex-sans-condensed",
+   "name": "IBM Plex Sans Condensed",
+   "class": "condensed",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Plex in a narrow cut. Table headers and labels on technical pages.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 19796
+  },
+  {
+   "id": "atkinson-hyperlegible",
+   "name": "Atkinson Hyperlegible",
+   "class": "humanist",
+   "roles": [
+    "text"
+   ],
+   "for": "Designed for low vision: every letter distinct. The body face when legibility matters most (medication, instructions, older readers).",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 17208
+  },
+  {
+   "id": "lexend",
+   "name": "Lexend",
+   "class": "geometric",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Wide, open letters tuned for reading ease. Guides and pages for children.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 14476,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 39680
+  },
+  {
+   "id": "jost",
+   "name": "Jost",
+   "class": "geometric",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Futura-like geometric. Bauhaus, postcards, deco headings.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 9404,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 26576
+  },
+  {
+   "id": "josefin-sans",
+   "name": "Josefin Sans",
+   "class": "deco",
+   "roles": [
+    "display"
+   ],
+   "for": "Thin vintage geometric with a low x-height. Postcards and tickets in caps with wide tracking.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 12372,
+   "wght": [
+    100,
+    700
+   ],
+   "var_bytes": 28528
+  },
+  {
+   "id": "karla",
+   "name": "Karla",
+   "class": "grotesque",
+   "roles": [
+    "text"
+   ],
+   "for": "Quirky grotesque with narrow spacing. Notes, index cards, small tools.",
+   "weights": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 13140,
+   "wght": [
+    200,
+    800
+   ],
+   "var_bytes": 32116
+  },
+  {
+   "id": "commissioner",
+   "name": "Commissioner",
+   "class": "humanist",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Flexible humanist sans. Friendly body text with clear numerals.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 18608,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 36700
+  },
+  {
+   "id": "red-hat-display",
+   "name": "Red Hat Display",
+   "class": "geometric",
+   "roles": [
+    "display"
+   ],
+   "for": "Round, confident geometric. Dashboards and product-like tools at heavy weights.",
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 14032,
+   "wght": [
+    300,
+    900
+   ],
+   "var_bytes": 30672
+  },
+  {
+   "id": "syne",
+   "name": "Syne",
+   "class": "geometric",
+   "roles": [
+    "display"
+   ],
+   "for": "Wide and strange at 800. Record sleeves and art pages; one line at a time.",
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 13264,
+   "wght": [
+    400,
+    800
+   ],
+   "var_bytes": 34608
+  },
+  {
+   "id": "epilogue",
+   "name": "Epilogue",
+   "class": "grotesque",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Grotesque with a wide stance and a strong black. Posters and comparisons.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 14268,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 35700
+  },
+  {
+   "id": "overpass",
+   "name": "Overpass",
+   "class": "grotesque",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "From US highway signage. Wayfinding, transit and schedules.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 16976,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 39380
+  },
+  {
+   "id": "b612",
+   "name": "B612",
+   "class": "humanist",
+   "roles": [
+    "text"
+   ],
+   "for": "Drawn for aircraft cockpit screens. Control rooms and status pages.",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 21160
+  },
+  {
+   "id": "barlow",
+   "name": "Barlow",
+   "class": "grotesque",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Californian road-sign grotesque. Clear at small sizes, many weights.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 22196
+  },
+  {
+   "id": "barlow-condensed",
+   "name": "Barlow Condensed",
+   "class": "condensed",
+   "roles": [
+    "display"
+   ],
+   "for": "Condensed road-sign caps. Timetable headers, scoreboards, labels.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 21164
+  },
+  {
+   "id": "sofia-sans-condensed",
+   "name": "Sofia Sans Condensed",
+   "class": "condensed",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Clean condensed sans in a full weight range. Dense comparisons and matchday pages.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 15464,
+   "wght": [
+    1,
+    1000
+   ],
+   "var_bytes": 41240
+  },
+  {
+   "id": "big-shoulders-display",
+   "name": "Big Shoulders Display",
+   "class": "condensed",
+   "roles": [
+    "display"
+   ],
+   "for": "Chicago civic signage: tall, tight caps. Huge headlines and numbers.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 14476,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 35504
+  },
+  {
+   "id": "league-gothic",
+   "name": "League Gothic",
+   "class": "condensed",
+   "roles": [
+    "display"
+   ],
+   "for": "Classic tall gothic in one weight. Newspaper banners and posters.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 10436
+  },
+  {
+   "id": "anton",
+   "name": "Anton",
+   "class": "heavy",
+   "roles": [
+    "display"
+   ],
+   "for": "Heavy condensed poster face. One short headline or a score.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 18612
+  },
+  {
+   "id": "antonio",
+   "name": "Antonio",
+   "class": "condensed",
+   "roles": [
+    "display"
+   ],
+   "for": "Refined condensed sans. Tall numerals on dashboards and tickets.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 11016,
+   "wght": [
+    100,
+    700
+   ],
+   "var_bytes": 26592
+  },
+  {
+   "id": "saira-condensed",
+   "name": "Saira Condensed",
+   "class": "condensed",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Squared, technical condensed. Instrument labels and control rooms.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 18160
+  },
+  {
+   "id": "chakra-petch",
+   "name": "Chakra Petch",
+   "class": "grotesque",
+   "roles": [
+    "display"
+   ],
+   "for": "Squared corners with cut terminals. Instrument panels and game-like tools.",
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 9756
+  },
+  {
+   "id": "marcellus",
+   "name": "Marcellus",
+   "class": "oldstyle",
+   "roles": [
+    "display"
+   ],
+   "for": "Classical inscribed capitals. Museum labels and observatory titles, in caps.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 14552
+  },
+  {
+   "id": "tenor-sans",
+   "name": "Tenor Sans",
+   "class": "humanist",
+   "roles": [
+    "display",
+    "text"
+   ],
+   "for": "Calm humanist sans with classical proportions. Museum labels and pharmacy pages.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 18588
+  },
+  {
+   "id": "nunito",
+   "name": "Nunito",
+   "class": "rounded",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Rounded terminals, full weight range. Friendly body text for family pages.",
+   "weights": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 16316,
+   "wght": [
+    200,
+    1000
+   ],
+   "var_bytes": 39128
+  },
+  {
+   "id": "fredoka",
+   "name": "Fredoka",
+   "class": "rounded",
+   "roles": [
+    "display"
+   ],
+   "for": "Fat, soft and cheerful. Toy-box headings and children's pages.",
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 16076,
+   "wght": [
+    300,
+    700
+   ],
+   "var_bytes": 29732
+  },
+  {
+   "id": "baloo-2",
+   "name": "Baloo 2",
+   "class": "rounded",
+   "roles": [
+    "display"
+   ],
+   "for": "Bouncy heavy rounded. Stickers, badges and game scores.",
+   "weights": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 18920,
+   "wght": [
+    400,
+    800
+   ],
+   "var_bytes": 33188
+  },
+  {
+   "id": "quicksand",
+   "name": "Quicksand",
+   "class": "rounded",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Light rounded geometric. Gentle guides; keep it at 500 or above for body.",
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 15776,
+   "wght": [
+    300,
+    700
+   ],
+   "var_bytes": 28244
+  },
+  {
+   "id": "rubik",
+   "name": "Rubik",
+   "class": "rounded",
+   "roles": [
+    "text",
+    "display"
+   ],
+   "for": "Slightly rounded squares. Playful tools and quizzes.",
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 18936,
+   "wght": [
+    300,
+    900
+   ],
+   "var_bytes": 35348
+  },
+  {
+   "id": "bungee",
+   "name": "Bungee",
+   "class": "heavy",
+   "roles": [
+    "display"
+   ],
+   "for": "Vertical-signage block caps. One sign-like word.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 14344
+  },
+  {
+   "id": "lilita-one",
+   "name": "Lilita One",
+   "class": "rounded",
+   "roles": [
+    "display"
+   ],
+   "for": "Compact, heavy, friendly. Labels and price tags.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 10672
+  },
+  {
+   "id": "chewy",
+   "name": "Chewy",
+   "class": "hand",
+   "roles": [
+    "display"
+   ],
+   "for": "Comic lettering. A children's page title.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "Apache-2.0",
+   "bytes": 19920
+  },
+  {
+   "id": "poiret-one",
+   "name": "Poiret One",
+   "class": "deco",
+   "roles": [
+    "display"
+   ],
+   "for": "Hairline art-deco. Postcard and marquee titles at 48px and up only.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 7824
+  },
+  {
+   "id": "limelight",
+   "name": "Limelight",
+   "class": "deco",
+   "roles": [
+    "display"
+   ],
+   "for": "Theatre-marquee deco with heavy contrast. Film and event titles.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 23080
+  },
+  {
+   "id": "jetbrains-mono",
+   "name": "JetBrains Mono",
+   "class": "mono",
+   "roles": [
+    "mono",
+    "text"
+   ],
+   "for": "Clear coding mono. Data columns, codes and terminal pages.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 21168,
+   "wght": [
+    100,
+    800
+   ],
+   "var_bytes": 40404
+  },
+  {
+   "id": "ibm-plex-mono",
+   "name": "IBM Plex Mono",
+   "class": "mono",
+   "roles": [
+    "mono",
+    "text"
+   ],
+   "for": "Typewriter-flavoured engineering mono with a true italic. Ledgers, drafting labels.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 14648
+  },
+  {
+   "id": "dm-mono",
+   "name": "DM Mono",
+   "class": "mono",
+   "roles": [
+    "mono"
+   ],
+   "for": "Soft, light mono. Captions, metadata and small labels.",
+   "weights": [
+    300,
+    400,
+    500
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 14820
+  },
+  {
+   "id": "space-mono",
+   "name": "Space Mono",
+   "class": "mono",
+   "roles": [
+    "mono",
+    "display"
+   ],
+   "for": "Retro-future mono with odd letterforms. Headings on tickets and observatory pages.",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 16520
+  },
+  {
+   "id": "courier-prime",
+   "name": "Courier Prime",
+   "class": "typewriter",
+   "roles": [
+    "mono",
+    "text"
+   ],
+   "for": "A better Courier. Index cards, receipts, scripts.",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 18640
+  },
+  {
+   "id": "special-elite",
+   "name": "Special Elite",
+   "class": "typewriter",
+   "roles": [
+    "display"
+   ],
+   "for": "Worn typewriter. Stamps and file labels; not for body.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "Apache-2.0",
+   "bytes": 53296
+  },
+  {
+   "id": "share-tech-mono",
+   "name": "Share Tech Mono",
+   "class": "mono",
+   "roles": [
+    "mono",
+    "display"
+   ],
+   "for": "Instrument-readout mono. Control-room numerals.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 13500
+  },
+  {
+   "id": "b612-mono",
+   "name": "B612 Mono",
+   "class": "mono",
+   "roles": [
+    "mono"
+   ],
+   "for": "Cockpit-display mono. Status tables.",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 19048
+  },
+  {
+   "id": "overpass-mono",
+   "name": "Overpass Mono",
+   "class": "mono",
+   "roles": [
+    "mono"
+   ],
+   "for": "Signage mono. Timetable times and platform numbers.",
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 13196,
+   "wght": [
+    300,
+    700
+   ],
+   "var_bytes": 22012
+  },
+  {
+   "id": "martian-mono",
+   "name": "Martian Mono",
+   "class": "mono",
+   "roles": [
+    "mono",
+    "display"
+   ],
+   "for": "Wide, sturdy mono. Short labels and big readouts.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 10352,
+   "wght": [
+    100,
+    800
+   ],
+   "var_bytes": 23556
+  },
+  {
+   "id": "azeret-mono",
+   "name": "Azeret Mono",
+   "class": "mono",
+   "roles": [
+    "mono",
+    "display"
+   ],
+   "for": "Geometric mono with a display feel. Scoreboards.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 10720,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 26164
+  },
+  {
+   "id": "sometype-mono",
+   "name": "Sometype Mono",
+   "class": "mono",
+   "roles": [
+    "mono",
+    "text"
+   ],
+   "for": "Humanist mono that reads like text. Notes and lab notebooks.",
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": true,
+   "license": "OFL-1.1",
+   "bytes": 9756,
+   "wght": [
+    400,
+    700
+   ],
+   "var_bytes": 16648
+  },
+  {
+   "id": "cutive-mono",
+   "name": "Cutive Mono",
+   "class": "typewriter",
+   "roles": [
+    "mono"
+   ],
+   "for": "Old office typewriter. Catalogue cards and forms.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 21824
+  },
+  {
+   "id": "vt323",
+   "name": "VT323",
+   "class": "pixel",
+   "roles": [
+    "display",
+    "mono"
+   ],
+   "for": "Terminal bitmap. Phosphor screens; set at 20px and up.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 17936
+  },
+  {
+   "id": "press-start-2p",
+   "name": "Press Start 2P",
+   "class": "pixel",
+   "roles": [
+    "display"
+   ],
+   "for": "8-bit arcade caps. Scores and titles only, at multiples of 8px.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 12512
+  },
+  {
+   "id": "silkscreen",
+   "name": "Silkscreen",
+   "class": "pixel",
+   "roles": [
+    "display"
+   ],
+   "for": "Small pixel caps. Labels on pixel pages.",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 8404
+  },
+  {
+   "id": "pixelify-sans",
+   "name": "Pixelify Sans",
+   "class": "pixel",
+   "roles": [
+    "display"
+   ],
+   "for": "Readable pixel sans with weights. Pixel-page headings.",
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 7692,
+   "wght": [
+    400,
+    700
+   ],
+   "var_bytes": 12016
+  },
+  {
+   "id": "caveat",
+   "name": "Caveat",
+   "class": "hand",
+   "roles": [
+    "accent"
+   ],
+   "for": "Quick, legible handwriting. Margin notes and annotations at 20px and up.",
+   "weights": [
+    400,
+    500,
+    600,
+    700
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 48836,
+   "wght": [
+    400,
+    700
+   ],
+   "var_bytes": 74932
+  },
+  {
+   "id": "kalam",
+   "name": "Kalam",
+   "class": "hand",
+   "roles": [
+    "accent"
+   ],
+   "for": "Upright felt-pen hand. Notes on schoolbook and notebook pages.",
+   "weights": [
+    300,
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 22336
+  },
+  {
+   "id": "patrick-hand",
+   "name": "Patrick Hand",
+   "class": "hand",
+   "roles": [
+    "accent"
+   ],
+   "for": "Neat print handwriting. Labels on diagrams.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 23944
+  },
+  {
+   "id": "gochi-hand",
+   "name": "Gochi Hand",
+   "class": "hand",
+   "roles": [
+    "accent"
+   ],
+   "for": "Round marker hand. Children's pages and stickers.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 19908
+  },
+  {
+   "id": "architects-daughter",
+   "name": "Architects Daughter",
+   "class": "hand",
+   "roles": [
+    "accent"
+   ],
+   "for": "Draughtsman's lettering. Callouts on drafting and workshop pages.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 13156
+  },
+  {
+   "id": "permanent-marker",
+   "name": "Permanent Marker",
+   "class": "hand",
+   "roles": [
+    "accent"
+   ],
+   "for": "Thick marker. One scrawled word, such as a stamp or a verdict.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "Apache-2.0",
+   "bytes": 29564
+  },
+  {
+   "id": "shadows-into-light",
+   "name": "Shadows Into Light",
+   "class": "hand",
+   "roles": [
+    "accent"
+   ],
+   "for": "Thin, tidy hand. Postcard messages.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 16296
+  },
+  {
+   "id": "reenie-beanie",
+   "name": "Reenie Beanie",
+   "class": "hand",
+   "roles": [
+    "accent"
+   ],
+   "for": "Scratchy biro. Lab-notebook asides at 24px and up.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 28512
+  },
+  {
+   "id": "stardos-stencil",
+   "name": "Stardos Stencil",
+   "class": "stencil",
+   "roles": [
+    "display"
+   ],
+   "for": "Classic serif stencil. Crate labels and workshop headings.",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 14840
+  },
+  {
+   "id": "saira-stencil-one",
+   "name": "Saira Stencil One",
+   "class": "stencil",
+   "roles": [
+    "display"
+   ],
+   "for": "Technical sans stencil. Equipment labels.",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 20896
+  },
+  {
+   "id": "big-shoulders-stencil-display",
+   "name": "Big Shoulders Stencil Display",
+   "class": "stencil",
+   "roles": [
+    "display"
+   ],
+   "for": "Tall civic stencil. Freight and matchday numbers.",
+   "weights": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ],
+   "italic": false,
+   "license": "OFL-1.1",
+   "bytes": 14508,
+   "wght": [
+    100,
+    900
+   ],
+   "var_bytes": 36548
+  }
+ ],
+ "pairings": [
+  {
+   "id": "fell-caslon",
+   "head": "im-fell-english",
+   "body": "libre-caslon-text",
+   "mono": "courier-prime",
+   "weights": {
+    "head": "400,400i",
+    "body": "400,400i,700",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "Eighteenth-century print. Rough display type over a clean Caslon. Almanacs, chart rooms, anything dated by season."
+  },
+  {
+   "id": "caslon-franklin",
+   "head": "libre-caslon-text",
+   "body": "libre-franklin",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "700",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 700,
+   "head_tracking": "-0.01em",
+   "head_caps": false,
+   "feel": "Bookish headings over a plain newspaper sans. Reports that should feel edited, not generated."
+  },
+  {
+   "id": "besley-plex",
+   "head": "besley",
+   "body": "ibm-plex-sans",
+   "mono": "ibm-plex-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 700,
+   "head_tracking": "-0.01em",
+   "head_caps": false,
+   "feel": "Clarendon headings over an engineer's sans. Ledgers, budgets, inventories."
+  },
+  {
+   "id": "barlow-board",
+   "head": "barlow-condensed",
+   "body": "barlow",
+   "mono": "b612-mono",
+   "weights": {
+    "head": "600,700",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 700,
+   "head_tracking": "0.03em",
+   "head_caps": true,
+   "feel": "Road-sign condensed over its own text cut. Timetables, departure boards, dense schedules."
+  },
+  {
+   "id": "fraunces-figtree",
+   "head": "fraunces",
+   "body": "figtree",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 700,
+   "head_tracking": "-0.02em",
+   "head_caps": false,
+   "feel": "Soft, slightly wobbly serif over a friendly geometric sans. Gardens, food, family pages."
+  },
+  {
+   "id": "archivo-sleeve",
+   "head": "archivo-black",
+   "body": "archivo",
+   "mono": "space-mono",
+   "weights": {
+    "head": "400",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "-0.03em",
+   "head_caps": false,
+   "feel": "One very heavy grotesque and its text weights. Record sleeves, posters, a big number."
+  },
+  {
+   "id": "plex-labbook",
+   "head": "ibm-plex-mono",
+   "body": "source-serif-4",
+   "mono": "ibm-plex-mono",
+   "accent": "kalam",
+   "weights": {
+    "head": "500",
+    "body": "400,400i,600",
+    "mono": "400,500",
+    "accent": "400"
+   },
+   "head_weight": 500,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "Typed headings, a calm serif for the reasoning, handwriting for the asides. Experiments, measurements, explainers."
+  },
+  {
+   "id": "tenor-spectral",
+   "head": "tenor-sans",
+   "body": "spectral",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "400",
+    "body": "400,400i,600",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0.12em",
+   "head_caps": true,
+   "feel": "Thin humanist caps over a light serif. Museum labels and calm explainers with a lot of white."
+  },
+  {
+   "id": "shoulders-chivo",
+   "head": "big-shoulders-display",
+   "body": "chivo",
+   "mono": "azeret-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,700",
+    "mono": "400"
+   },
+   "head_weight": 800,
+   "head_tracking": "0.01em",
+   "head_caps": true,
+   "feel": "Tall civic condensed over a sturdy grotesque. Scoreboards, league tables, matchday."
+  },
+  {
+   "id": "b612-panel",
+   "head": "b612",
+   "body": "b612",
+   "mono": "b612-mono",
+   "weights": {
+    "head": "700",
+    "body": "400,700",
+    "mono": "400,700"
+   },
+   "head_weight": 700,
+   "head_tracking": "0.02em",
+   "head_caps": true,
+   "feel": "The typeface drawn for aircraft displays, in all three roles. Instrument panels and status pages."
+  },
+  {
+   "id": "young-karla",
+   "head": "young-serif",
+   "body": "karla",
+   "mono": "dm-mono",
+   "accent": "caveat",
+   "weights": {
+    "head": "400",
+    "body": "400,700",
+    "mono": "400",
+    "accent": "400,700"
+   },
+   "head_weight": 400,
+   "head_tracking": "-0.01em",
+   "head_caps": false,
+   "feel": "Chunky warm serif over a quirky grotesque, with a handwritten note. Recipes, lists for the house."
+  },
+  {
+   "id": "limelight-jost",
+   "head": "limelight",
+   "body": "jost",
+   "mono": "courier-prime",
+   "weights": {
+    "head": "400",
+    "body": "400,500",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0.02em",
+   "head_caps": false,
+   "feel": "Theatre-marquee deco over a Futura-like sans. Postcards, travel, an evening out."
+  },
+  {
+   "id": "poiret-jost",
+   "head": "poiret-one",
+   "body": "jost",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "400",
+    "body": "400,500,700",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0.14em",
+   "head_caps": true,
+   "feel": "Hairline deco capitals over a geometric sans. 1930s travel posters. Set the head at 48px or more or it vanishes."
+  },
+  {
+   "id": "marcellus-vollkorn",
+   "head": "marcellus",
+   "body": "vollkorn",
+   "mono": "cutive-mono",
+   "weights": {
+    "head": "400",
+    "body": "400,400i,600",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0.08em",
+   "head_caps": true,
+   "feel": "Inscription capitals over a dark old-style. Atlas plates, sea charts, star charts."
+  },
+  {
+   "id": "saira-ticket",
+   "head": "saira-condensed",
+   "body": "ibm-plex-sans-condensed",
+   "mono": "martian-mono",
+   "weights": {
+    "head": "700,800",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 800,
+   "head_tracking": "0.04em",
+   "head_caps": true,
+   "feel": "Condensed everything, with a wide mono for codes. Tickets, boarding passes, anything with a stub."
+  },
+  {
+   "id": "elite-courier",
+   "head": "special-elite",
+   "body": "courier-prime",
+   "mono": "courier-prime",
+   "accent": "permanent-marker",
+   "weights": {
+    "head": "400",
+    "body": "400,400i,700",
+    "mono": "400",
+    "accent": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "A worn typewriter over a clean one, with a marker for shouting. Zines and notices."
+  },
+  {
+   "id": "pixelify-spacemono",
+   "head": "pixelify-sans",
+   "body": "space-mono",
+   "mono": "space-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,700",
+    "mono": "400,700"
+   },
+   "head_weight": 600,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "Pixel headings over a quirky mono. Handheld-console pages and score screens. Body at 16px or more."
+  },
+  {
+   "id": "jost-newsreader",
+   "head": "jost",
+   "body": "newsreader",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,400i,600",
+    "mono": "400"
+   },
+   "head_weight": 700,
+   "head_tracking": "-0.01em",
+   "head_caps": false,
+   "feel": "Futura-like headings over a news serif, the mix of 1950s textbooks and print ads."
+  },
+  {
+   "id": "fredoka-nunito",
+   "head": "fredoka",
+   "body": "nunito",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,700",
+    "mono": "400"
+   },
+   "head_weight": 600,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "Round and bouncy over round and readable. Children's pages, games, chore charts."
+  },
+  {
+   "id": "lilita-rubik",
+   "head": "lilita-one",
+   "body": "rubik",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "400",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "Fat cartoon headings over a soft-cornered sans. Board-game boxes and sticker charts."
+  },
+  {
+   "id": "josefin-spectral",
+   "head": "josefin-sans",
+   "body": "spectral",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "300,600",
+    "body": "400,400i,600",
+    "mono": "400"
+   },
+   "head_weight": 300,
+   "head_tracking": "0.2em",
+   "head_caps": true,
+   "feel": "Thin wide-set capitals over a light serif. Star charts, night pages, quiet luxury without the cliché."
+  },
+  {
+   "id": "stencil-bitter",
+   "head": "stardos-stencil",
+   "body": "bitter",
+   "mono": "overpass-mono",
+   "weights": {
+    "head": "700",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 700,
+   "head_tracking": "0.05em",
+   "head_caps": true,
+   "feel": "Crate stencil over a workmanlike slab. Workshops, tools, projects with parts lists."
+  },
+  {
+   "id": "ultra-caslon",
+   "head": "ultra",
+   "body": "libre-caslon-text",
+   "mono": "courier-prime",
+   "accent": "league-gothic",
+   "weights": {
+    "head": "400",
+    "body": "400,400i,700",
+    "mono": "400",
+    "accent": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "Fat wood type, a condensed gothic for the second line, Caslon for reading. Playbills and print-shop posters."
+  },
+  {
+   "id": "plexcond-plex",
+   "head": "ibm-plex-sans-condensed",
+   "body": "ibm-plex-sans",
+   "mono": "ibm-plex-mono",
+   "weights": {
+    "head": "600",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 600,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "One family in three widths. Datasheets, manuals, specifications."
+  },
+  {
+   "id": "oldstandard",
+   "head": "old-standard-tt",
+   "body": "old-standard-tt",
+   "mono": "cutive-mono",
+   "weights": {
+    "head": "700",
+    "body": "400,400i,700",
+    "mono": "400"
+   },
+   "head_weight": 700,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "The face of old textbooks and journals. Encyclopedia plates and figures with numbered parts."
+  },
+  {
+   "id": "yeseva-karla",
+   "head": "yeseva-one",
+   "body": "karla",
+   "mono": "dm-mono",
+   "accent": "kalam",
+   "weights": {
+    "head": "400",
+    "body": "400,700",
+    "mono": "400",
+    "accent": "400,700"
+   },
+   "head_weight": 400,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "Sign-painter serif over a plain sans, chalk hand for prices. Menus and market boards."
+  },
+  {
+   "id": "bricolage-instrument",
+   "head": "bricolage-grotesque",
+   "body": "instrument-sans",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 300,
+   "head_tracking": "-0.04em",
+   "head_caps": false,
+   "feel": "An odd, lively grotesque set large and light over a tidy sans. Monographs and one-big-answer pages."
+  },
+  {
+   "id": "chakra-overpass",
+   "head": "chakra-petch",
+   "body": "overpass",
+   "mono": "overpass-mono",
+   "weights": {
+    "head": "600",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 600,
+   "head_tracking": "0.06em",
+   "head_caps": true,
+   "feel": "Squared-off technical headings over the highway sans. Mission manuals, checklists, launch pages."
+  },
+  {
+   "id": "dmserif-newsreader",
+   "head": "dm-serif-display",
+   "body": "newsreader",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "400",
+    "body": "400,400i,600",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "-0.01em",
+   "head_caps": false,
+   "feel": "A friendly Didone over a news serif. Financial pages and long reports with figures."
+  },
+  {
+   "id": "syne-familjen",
+   "head": "syne",
+   "body": "familjen-grotesk",
+   "mono": "azeret-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 800,
+   "head_tracking": "-0.02em",
+   "head_caps": false,
+   "feel": "Wide, strange display sans over a compact grotesque. Cassette inlays, music, late-night pages."
+  },
+  {
+   "id": "martian-sometype",
+   "head": "martian-mono",
+   "body": "sometype-mono",
+   "mono": "sometype-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,700",
+    "mono": "400,700"
+   },
+   "head_weight": 700,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "Two monos: a wide heavy one for totals, a humanist one for lines. Receipts and tapes. Keep lines under 44 characters."
+  },
+  {
+   "id": "overpass-sign",
+   "head": "overpass",
+   "body": "overpass",
+   "mono": "overpass-mono",
+   "weights": {
+    "head": "800",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 800,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "The road-sign alphabet in three weights. Wayfinding, routes, directions."
+  },
+  {
+   "id": "epilogue-literata",
+   "head": "epilogue",
+   "body": "literata",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "800",
+    "body": "400,400i,600",
+    "mono": "400"
+   },
+   "head_weight": 800,
+   "head_tracking": "-0.03em",
+   "head_caps": false,
+   "feel": "A heavy modern grotesque over a book serif. Essays and reports with a point of view."
+  },
+  {
+   "id": "bodoni-hanken",
+   "head": "bodoni-moda",
+   "body": "hanken-grotesk",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 500,
+   "head_tracking": "-0.02em",
+   "head_caps": false,
+   "feel": "Sharp Didone at display size over a quiet sans. Magazine covers, one big headline."
+  },
+  {
+   "id": "gloock-worksans",
+   "head": "gloock",
+   "body": "work-sans",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "400",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "-0.01em",
+   "head_caps": false,
+   "feel": "Heavy sharp serif over an easy grotesque. Posters and a single big answer."
+  },
+  {
+   "id": "antonio-bitter",
+   "head": "antonio",
+   "body": "bitter",
+   "mono": "azeret-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,400i,600",
+    "mono": "400"
+   },
+   "head_weight": 700,
+   "head_tracking": "0.02em",
+   "head_caps": true,
+   "feel": "Tall condensed caps over a slab. Almanac of sport, freight, hardware."
+  },
+  {
+   "id": "alfa-zilla",
+   "head": "alfa-slab-one",
+   "body": "zilla-slab",
+   "mono": "ibm-plex-mono",
+   "weights": {
+    "head": "400",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "Stamp-heavy slab over a crisp one. Tickets, totals, tool pages."
+  },
+  {
+   "id": "abril-publicsans",
+   "head": "abril-fatface",
+   "body": "public-sans",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "400",
+    "body": "400,600",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "A fat face for one word or number over a civic sans. Notices and results."
+  },
+  {
+   "id": "anton-sourceserif",
+   "head": "anton",
+   "body": "source-serif-4",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "400",
+    "body": "400,400i,600",
+    "mono": "400"
+   },
+   "head_weight": 400,
+   "head_tracking": "0.01em",
+   "head_caps": true,
+   "feel": "Tabloid-heavy headline over an even serif. Results, verdicts, sports pages."
+  },
+  {
+   "id": "lexend-atkinson",
+   "head": "lexend",
+   "body": "atkinson-hyperlegible",
+   "mono": "b612-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,700",
+    "mono": "400"
+   },
+   "head_weight": 600,
+   "head_tracking": "-0.01em",
+   "head_caps": false,
+   "feel": "Two faces designed for reading ease. Use when the reader is young, tired or in a hurry."
+  },
+  {
+   "id": "schibsted-literata",
+   "head": "schibsted-grotesk",
+   "body": "literata",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,400i,600",
+    "mono": "400"
+   },
+   "head_weight": 800,
+   "head_tracking": "-0.02em",
+   "head_caps": false,
+   "feel": "A newsroom grotesque over a book serif. Digests and weekly reports."
+  },
+  {
+   "id": "commissioner-spectral",
+   "head": "commissioner",
+   "body": "spectral",
+   "mono": "dm-mono",
+   "weights": {
+    "head": "var",
+    "body": "400,400i,600",
+    "mono": "400"
+   },
+   "head_weight": 600,
+   "head_tracking": "0",
+   "head_caps": false,
+   "feel": "A low-contrast humanist sans over a light serif. Calm guides and reference pages."
+  }
+ ],
+ "verified": "2026-12-23"
+}

@@ -1,0 +1,48 @@
+# Checks every push and pull request on the public repository: typecheck, web build, tests, and an install
+# from the release download on Linux and macOS. It runs only there, so the private workshop spends no minutes.
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    if: github.repository == 'aschanken/miracle'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Tests, one file per process
+        shell: bash
+        run: |
+          git config --global user.name ci && git config --global user.email ci@example.invalid
+          failed=0
+          for f in test/*.test.ts; do
+            node --import tsx --test --test-force-exit "$f" > "/tmp/$(basename "$f").log" 2>&1 || { echo "FAILED $f"; tail -40 "/tmp/$(basename "$f").log"; failed=1; }
+          done
+          exit $failed
+      - name: Install from a release download, start, and check the first-run door
+        shell: bash
+        run: |
+          bash scripts/release-build.sh 0.0.0-ci
+          mkdir -p /tmp/try && tar xzf dist/miracle-0.0.0-ci.tar.gz -C /tmp/try
+          cd /tmp/try/miracle-0.0.0-ci && npm ci --omit=dev --no-audit --no-fund
+          export HOME=/tmp/try/home MIRACLE_PORT=17999
+          node bin/miracle.mjs start > /tmp/try/hub.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs 127.0.0.1:17999/api/auth/state && break; sleep 1; done
+          curl -fs 127.0.0.1:17999/api/auth/state | grep -q '"setupCode":true'
+          node bin/miracle.mjs setup-code
+          node bin/miracle.mjs doctor || true
